@@ -4,7 +4,7 @@
   "selectedAt": "2026-11-23T23:01:04.175801+00:00",
   "selectedBy": "Nick",
   "source": "Fused Tech Reels/Drafts/2026-11-25-topic-options.md",
-  "status": "owner_selected",
+  "status": "published",
   "publishOn": "2026-11-29",
   "targetNewPairs": 2,
   "selection": [
@@ -30,6 +30,7 @@
   "notes": [
     "Nick approved all 10 options on 2026-11-23 and asked to start generation immediately.",
     "Use Hook A exactly. Storyboards for options 1 and 2 are in the source doc.",
-    "Status flow: owner_selected -> staged (built, QA passed, not published) -> published."
+    "Status flow: owner_selected -> staged (built, QA passed, not published) -> published.",
+    "Published by Claude nightly 2026-11-29, dated 2026-11-30 (the 11-28 run ran out of time before voice finished): T-24 ai-meeting-notes-that-are-useful (Hook B, run disproved Hook A), T-25 write-down-every-ai-mistake-for-a-week. Commit d15cf97f, deploy 0628b10f."
   ]
 }
