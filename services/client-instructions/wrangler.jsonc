@@ -29,7 +29,7 @@
     }
   ],
   "vars": {
-    "C1994_WORKFLOW_SHA256": "f30aba17ca82f9083c7f07e31f8177a15357740023f77481baee5925a7caeafd",
+    "C1994_WORKFLOW_SHA256": "59f1b76935bf8c263d3cab7508dc374da7befaeb0b2c247a68a2b9029ddbfa07",
     "DAILY_RUN_LIMIT": "20",
     "MEDIA_BASE_URL": "https://fused-reel-media.luxraycoco.workers.dev"
   },
