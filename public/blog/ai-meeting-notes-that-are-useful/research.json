@@ -1,0 +1,7 @@
+{
+  "slug": "ai-meeting-notes-that-are-useful",
+  "accessedAt": "2026-11-29",
+  "sources": [],
+  "localEvidence": "Fused Tech Reels/Raw/evidence/T-24 - Meeting notes that are useful: run1 and run2 (transcript.txt, plain_prompt.txt, plain_reply.txt, owners_prompt.txt, owners_reply.txt, run.json). gemma-e2b,gpu on LiteRT :9379, temperature 0, max_tokens 500, 2026-11-28 23:57 PST. run2 identical. Script: tools/evidence-scripts/meeting_notes_test.py. Cards: tools/evidence-scripts/evidence_cards_t24_t25.py.",
+  "notes": "Built by Claude nightly 2026-11-28/29, published 2026-11-29 night dated 2026-11-30 (slate 2026-11-29 option 9). Hook B used: the run disproved Hook A. Transcript is a teaching example (fictional shop)."
+}

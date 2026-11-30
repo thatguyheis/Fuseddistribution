@@ -1,5 +1,35 @@
 [
   {
+    "slug": "ai-meeting-notes-that-are-useful",
+    "title": "AI Meeting Notes That Say Who Does What by When",
+    "date": "2026-11-30",
+    "excerpt": "We gave our AI one meeting transcript and two prompts. One buried who does what by when. The other made a list we could act on.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/ai-meeting-notes-that-are-useful/hero.jpg",
+    "imageAlt": "Our AI's reply listing decisions and action items with owners, due dates and a quote from the meeting under each line"
+  },
+  {
+    "slug": "write-down-every-ai-mistake-for-a-week",
+    "title": "Write Down Every AI Mistake for a Week. The Repeats Tell You What to Fix.",
+    "date": "2026-11-30",
+    "excerpt": "We logged every AI mistake from a week of our nightly reports. Six rows. The useful one was a mistake that happened twice.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/write-down-every-ai-mistake-for-a-week/hero.jpg",
+    "imageAlt": "Our AI mistake log for November 23 to 28 with six rows, two of them marked as the same repeated mistake"
+  },
+  {
     "slug": "local-ai-vs-cloud-ai",
     "title": "Some of Our AI Runs on a Desk, Not in the Cloud",
     "date": "2026-11-27",

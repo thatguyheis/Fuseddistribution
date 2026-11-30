@@ -1,0 +1,33 @@
+{
+  "title": "AI Meeting Notes That Say Who Does What by When",
+  "slug": "ai-meeting-notes-that-are-useful",
+  "brand": "tech",
+  "description": "We gave our AI one meeting transcript and two prompts. The plain summary buried the owners and dates. Asking for decisions, owners and a quote fixed it.",
+  "ogDescription": "Same meeting, same AI, two prompts. One buried who does what by when. The other made it a list you can act on.",
+  "date": "2026-11-30",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "Our AI's reply listing decisions and action items with owners, due dates and a quote from the meeting under each line",
+  "ctaLine": "Ask for decisions, owners, dates and open questions.",
+  "contentGraphic": {
+    "label": "One meeting, two prompts, November 28, 2026",
+    "rows": [
+      {
+        "condition": "\"Summarize this meeting.\"",
+        "action": "Three paragraphs, owners and dates buried"
+      },
+      {
+        "condition": "Decisions, owners, dates, quotes",
+        "action": "Three tasks, three owners, three dates"
+      },
+      {
+        "condition": "Price line \"89 to 119 to 109\"",
+        "action": "Quote settled it: \"Let's do 109.\""
+      }
+    ]
+  },
+  "author": "Nick"
+}

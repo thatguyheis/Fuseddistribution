@@ -1,0 +1,33 @@
+{
+  "title": "Write Down Every AI Mistake for a Week. The Repeats Tell You What to Fix.",
+  "slug": "write-down-every-ai-mistake-for-a-week",
+  "brand": "tech",
+  "description": "We logged every AI mistake from a week of our nightly reports. Six rows. The useful one was a repeat, and it became a new rule.",
+  "ogDescription": "Six AI mistakes in one week. One was big. The one that changed how we work was a mistake that happened twice.",
+  "date": "2026-11-30",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "Our AI mistake log for November 23 to 28 with six rows, two of them marked as the same repeated mistake",
+  "ctaLine": "A repeat means a rule is missing.",
+  "contentGraphic": {
+    "label": "Our AI mistake log, November 23 to 28, 2026",
+    "rows": [
+      {
+        "condition": "Mistakes logged",
+        "action": "6"
+      },
+      {
+        "condition": "Biggest",
+        "action": "Copied an old article into three posts, passed its own review at 90"
+      },
+      {
+        "condition": "Repeat",
+        "action": "Hook written before the evidence, twice. New rule added"
+      }
+    ]
+  },
+  "author": "Nick"
+}
