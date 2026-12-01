@@ -1,0 +1,14 @@
+{
+  "name": "fused-shipping-desk",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-09",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "fuseddistribution.com/shipping", "zone_name": "fuseddistribution.com" },
+    { "pattern": "fuseddistribution.com/shipping/*", "zone_name": "fuseddistribution.com" }
+  ],
+  "durable_objects": { "bindings": [{ "name": "SHIPPING", "class_name": "ShippingDesk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShippingDesk"] }],
+  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }]
+}

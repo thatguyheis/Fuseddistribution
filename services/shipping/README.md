@@ -1,0 +1,21 @@
+# Fused shipping desk
+
+The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
+
+## First shift
+
+1. Open the private owner invitation. In Team access, issue a personal invitation per teammate. Back office handles settlements and confirmed payments, shipping handles packing and carrier events, and live sales handles show activity and assigned clarifications. Revoking an invitation also invalidates its sessions.
+2. Create the show in Shows & hosts before importing orders that reference it. For a direct auction, use the auction platform’s sale ID as the show ID so lot numbers can match packing references.
+3. Download the settlement template from Orders. Map an authorized export into its columns and include stable order and line references. Each order reference represents one parcel in this pilot. For split shipments, use stable parcel-specific references in the import. Use a platform buyer or invoice reference in place of contact details. Keep addresses and original shipping labels in the source system.
+4. Import a closed sale and reconcile its lines, unpaid orders, pickups and cancellations. Check each line at the bench. A blocking case or ineligible settlement prevents dispatch. Record the carrier and tracking number at handoff.
+5. Enter opening stock by SKU and bin, reserve prizes for a show, then link each award and claim to its packing line. For a direct-auction add-on, back office records the permission reference, cutoff and verified external payment. Shipping confirms the added line when packing.
+
+## Connections
+
+The settlement import accepts the desk template. Native platform exports need column mapping. Shipping events can be entered manually for any carrier. FedEx can supply an on-demand status for an existing FedEx parcel when the shipping account has authorized its Basic Integrated Visibility API. Set `FEDEX_CLIENT_ID` and `FEDEX_CLIENT_SECRET` as Worker secrets. Use `FEDEX_ENV=sandbox` with sandbox credentials during onboarding. The lookup is read-only. The desk does not buy labels, send buyer messages, charge buyers or connect to Stamps.com in this release.
+
+## Access and deployment
+
+Set `SHIPPING_OWNER_HASH` to the lowercase SHA-256 hex digest of a cryptographically random 32-byte base64url invitation token. Deliver the original token only through the private owner link at `/shipping/login#<token>`. Keep raw invitations out of logs and Git. Rotation of this secret invalidates the previous owner link and its open sessions. Staff invitation hashes are stored separately and can be revoked individually.
+
+Run the tests with `node --test services/shipping/*.test.mjs` from the Fused repository root. For local development use a dedicated test owner hash in an ignored `.dev.vars` file and run `wrangler dev --config services/shipping/wrangler.jsonc`. Use the repository’s approved push and deploy procedure for this Worker. The desk starts empty.
