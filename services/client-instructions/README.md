@@ -99,7 +99,7 @@ Hosted verification passed: paid MCP and HTTPS generation, retired file `410`, r
 
 The active `c1994` client on the `c1994` publish profile can call `get_video_workflow_update` with no arguments on first use. For later checks, pass the exact `installed_version` returned when the last update was installed. Other clients cannot list this tool or use the download link. The existing four publishing tools operate separately.
 
-**Prompt for Sam**
+**Setup prompt for the production team**
 
 > Use fused_publish to check get_video_workflow_update for this coin project. If an update is available, download it from the same Fused MCP host with my existing FUSED_INSTRUCTIONS_TOKEN in the Authorization bearer header. Verify the SHA256 before extracting it into a new .fused-workflows folder named for the returned version. Read START-HERE.md, run the V3.1 check-env from the coin project in my Linux environment, and show me the Lot 870 V3.1 example contact sheet. From now on run lint and check before every render. Record the installed version after the check passes. Stop at preview.
 

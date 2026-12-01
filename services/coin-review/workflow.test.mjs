@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { ShiftLog } from './shift-log.js';
 
-test('Sam confirms a specific release and sees a subsequent MCP update across shifts', async () => {
+test('Production confirms a specific release and sees a subsequent MCP update across shifts', async () => {
   const records = new Map();
   const storage = {sql:{exec(){}}, get:key=>records.get(key), put:(key,value)=>records.set(key,value)};
   let latest = 'v3.1-abc';

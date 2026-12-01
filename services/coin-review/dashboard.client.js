@@ -29,7 +29,7 @@ if (invite) {
   $('day').value = [field('year'),field('month'),field('day')].join('-');
 
   function draw() {
-    $('role').textContent = role === 'reviewer' ? 'Nick · Reviewer' : 'Sam · Production';
+    $('role').textContent = role === 'reviewer' ? 'Reviewer' : 'Production';
     $('groups').replaceChildren();
     for (const [start,end,name] of [[1,5,'Primary auction videos'],[6,8,'Specialized projects']]) {
       const group = make('div', '', 'group');
@@ -214,7 +214,7 @@ function enableWorkflowUpdates() {
     check.classList.toggle('available', available);
     check.textContent = available ? 'Update available · Get setup instructions' : 'Check for updates';
     $('workflowSummary').textContent = available
-      ? data.version + ' is ready to download.' + (data.installed ? ' Last confirmed: ' + data.installed + '.' : ' First installation for Sam.')
+      ? data.version + ' is ready to download.' + (data.installed ? ' Last confirmed: ' + data.installed + '.' : ' Setup has not been confirmed for the production desk.')
       : data.version + ' is confirmed installed.';
     $('workflowVersion').textContent = data.version;
     $('workflowChanges').textContent = data.changes;
@@ -259,7 +259,7 @@ function enableWorkflowUpdates() {
       const response = await fetch(base+'workflow',{method:'POST',headers:{'If-Match':release.version}});
       if (!response.ok) throw Error(await response.text());
       display(await response.json());
-      $('workflowFeedback').textContent = 'Installation confirmed for Sam’s desk.';
+      $('workflowFeedback').textContent = 'Installation confirmed for the production desk.';
     } catch (error) { $('workflowFeedback').textContent = error.message; }
     finally { $('confirmInstall').disabled = false; }
   };

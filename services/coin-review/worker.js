@@ -112,7 +112,7 @@ export default {
     }
     if (!role) return respond('Open your full invitation link to continue.', 403);
     if (path === root + 'workflow' || path === root + 'workflow/archive') {
-      if (role !== 'worker') return respond('Sam’s submission link is required.', 403);
+      if (role !== 'worker') return respond('Open the production link to access the video workflow.', 403);
       try {
         let result;
         if (path.endsWith('/archive') && method === 'GET') {
