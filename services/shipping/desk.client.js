@@ -199,7 +199,7 @@ function openOrder(id){
     const pick=input('checkbox',{checked:!!l.picked,disabled:!canShip()||locked||!isReleased(o),'aria-label':'Picked '+l.description});
     pick.onchange=async()=>{
       pick.disabled=true;
-      try{await act('line.pick',{id:l.id,picked:pick.checked});openOrder(id);}catch(e){pick.checked=!!l.picked;pick.disabled=false;fail(e);}
+      try{await act('line.pick',{id:l.id,picked:pick.checked});if(activeOrderId===id&&dialog.open)openOrder(id);}catch(e){pick.checked=!!l.picked;pick.disabled=false;fail(e);}
     };
     return [pick,el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
   });
