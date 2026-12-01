@@ -1,0 +1,33 @@
+{
+  "title": "Our AI Job Had a Five Hour Limit. It Ran for Twelve.",
+  "slug": "test-the-time-limit-on-your-ai-job",
+  "brand": "tech",
+  "description": "Our nightly AI job has a five hour limit. Twice it ran over eleven hours. The power log showed why, and the log line hid it. How to test a time limit.",
+  "ogDescription": "A five hour limit, two runs over eleven hours, and a log that said exit 0 every night.",
+  "date": "2026-12-01",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "Seven nights of start and end times from our nightly AI job, with two runs that went far past the five hour limit marked in red",
+  "ctaLine": "A limit you've never seen fire is a guess.",
+  "contentGraphic": {
+    "label": "Our nightly AI job, November 23 to 29, 2026",
+    "rows": [
+      {
+        "condition": "Time limit",
+        "action": "5 hours"
+      },
+      {
+        "condition": "Longest run",
+        "action": "12.6 hours, Mac asleep on battery for 12.4"
+      },
+      {
+        "condition": "Log said",
+        "action": "exit 0 every night, even when the limit fired"
+      }
+    ]
+  },
+  "author": "Nick"
+}

@@ -1,5 +1,35 @@
 [
   {
+    "slug": "check-ai-voice-against-the-script",
+    "title": "Check Your AI Voice Against the Script. A Flag Means Listen, Not Redo.",
+    "date": "2026-12-01",
+    "excerpt": "Our AI voice check said the voice added seven words. The audio was nearly silent. How we check AI narration, and why a flag means listen.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/check-ai-voice-against-the-script/hero.jpg",
+    "imageAlt": "Script line next to the transcript of an AI voice take, with seven extra words the checker heard highlighted in red"
+  },
+  {
+    "slug": "test-the-time-limit-on-your-ai-job",
+    "title": "Our AI Job Had a Five Hour Limit. It Ran for Twelve.",
+    "date": "2026-12-01",
+    "excerpt": "Our nightly AI job has a five hour limit. Twice it ran over eleven hours. The power log showed why, and the log line hid it.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/test-the-time-limit-on-your-ai-job/hero.jpg",
+    "imageAlt": "Seven nights of start and end times from our nightly AI job, with two runs that went far past the five hour limit marked in red"
+  },
+  {
     "slug": "ai-meeting-notes-that-are-useful",
     "title": "AI Meeting Notes That Say Who Does What by When",
     "date": "2026-11-30",

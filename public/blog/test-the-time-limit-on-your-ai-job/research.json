@@ -1,0 +1,7 @@
+{
+  "slug": "test-the-time-limit-on-your-ai-job",
+  "accessedAt": "2026-11-30",
+  "sources": [],
+  "localEvidence": "Fused Tech Reels/Raw/evidence/T-27 - Test the time limit/ (tests_1_2.txt, test_3b.txt, test_4_exit_code.txt, awake_time.txt, pmset_run_windows.txt; tools/evidence-scripts/awake_time_t27.py). Runner: Fused Tech Reels/tools/claude_nightly_pass.sh. Logs: Fused Tech Reels/Daily/2026-11-2*/runner.log.",
+  "notes": "Built by Claude nightly 2026-11-30 for 2026-12-01. No slate; topic expansion seed 'Stop repeated AI failures' (case file, our own job). Timer counting awake time is inferred from the power log, not tested by forcing sleep; the post says so. Runner fixes recommended to Nick, not applied (script was running)."
+}

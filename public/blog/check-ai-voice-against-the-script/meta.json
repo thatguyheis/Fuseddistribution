@@ -1,0 +1,33 @@
+{
+  "title": "Check Your AI Voice Against the Script. A Flag Means Listen, Not Redo.",
+  "slug": "check-ai-voice-against-the-script",
+  "brand": "tech",
+  "description": "Our AI check said the voice added seven words. The audio was nearly silent. How we check AI narration line by line, and why a flag means listen.",
+  "ogDescription": "A transcript said our AI voice added seven words. They fit in a quarter second of near silence.",
+  "date": "2026-12-01",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "Script line next to the transcript of an AI voice take, with seven extra words the checker heard highlighted in red",
+  "ctaLine": "A flag tells you where to listen.",
+  "contentGraphic": {
+    "label": "Our AI voice check, November 23 to 29, 2026",
+    "rows": [
+      {
+        "condition": "Lines checked",
+        "action": "144 across 14 reels"
+      },
+      {
+        "condition": "Sent back",
+        "action": "18 lines, 22 takes"
+      },
+      {
+        "condition": "Checker's own mistake",
+        "action": "7 extra words in 0.22 seconds of near silence"
+      }
+    ]
+  },
+  "author": "Nick"
+}

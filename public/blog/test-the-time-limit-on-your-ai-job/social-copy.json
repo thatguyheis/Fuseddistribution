@@ -1,0 +1,14 @@
+{
+  "discussion_question": "Comment \"grow\" for the example SOPs. Have you ever seen your job's time limit fire?",
+  "slug": "test-the-time-limit-on-your-ai-job",
+  "blog_url": "https://fuseddistribution.com/blog/test-the-time-limit-on-your-ai-job/",
+  "reel": {
+    "x": "Our AI job had a five hour limit. Twice it ran for over eleven hours. Here's what the power log showed. https://fuseddistribution.com/blog/test-the-time-limit-on-your-ai-job/",
+    "instagram": "Our nightly AI job has a five hour time limit. Twice it ran for more than eleven hours. The limit worked in a three second test. The power log showed why: the laptop was asleep on battery, and the timer only counted awake time. Comment \"grow\" and I'll send you the example SOPs.\nfuseddistribution.com",
+    "youtube": "A five hour limit, a twelve hour run, and a log that said exit 0 every night. How to test the time limit on a scheduled AI job. https://fuseddistribution.com/blog/test-the-time-limit-on-your-ai-job/",
+    "facebook": "Our nightly AI job has a five hour time limit. Twice it ran for more than eleven hours. The limit worked in a three second test. The power log showed why: the laptop was asleep on battery, and the timer only counted awake time. Comment \"grow\" and I'll send you the example SOPs.\nfuseddistribution.com"
+  },
+  "article": {
+    "x": "Our AI job had a five hour limit. It ran for twelve. https://fuseddistribution.com/blog/test-the-time-limit-on-your-ai-job/"
+  }
+}
