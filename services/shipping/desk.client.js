@@ -1,3 +1,4 @@
+import {el} from './ui.client.js';
 import {renderAccess} from './access.client.js';
 import {casePhotos} from './evidence.client.js';
 import {renderAddons,renderInventory} from './inventory.client.js';
@@ -5,7 +6,7 @@ import {renderAddons,renderInventory} from './inventory.client.js';
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
 const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'};
-const roles={owner:'Owner',office:'Back office',shipping:'Shipping',host:'Live sales'};
+const roles={owner:'Owner',office:'Back office',shipping:'Shipping',host:'Live sales',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access'};
@@ -15,20 +16,15 @@ const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'n
 const filters={orders:{text:'',channel:'',status:''},cases:{text:'',status:'open'}};
 let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
 const canOffice=()=>['office','owner'].includes(state.actor.role);
-const canShip=()=>state.actor.role!=='host';
-const allowed=key=>Object.hasOwn(tabs,key) && (key!=='access'||state.actor.role==='owner') && (key!=='addons'||canOffice());
-function el(tag,attrs={},...children){
-  const node=document.createElement(tag);
-  for(const [key,value] of Object.entries(attrs||{})){
-    if(value===null||value===undefined||value===false)continue;
-    if(key.startsWith('on')&&typeof value==='function')node.addEventListener(key.slice(2).toLowerCase(),value);
-    else if(key==='class'||key==='className')node.className=value;
-    else if(['value','checked','disabled','readOnly','required','selected','hidden','multiple','maxLength'].includes(key))node[key]=value;
-    else node.setAttribute(key,String(value));
-  }
-  for(const item of children.flat(Infinity))if(item!=null&&item!==false)node.append(item instanceof Node?item:String(item));
-  return node;
-}
+const canShip=()=>['owner','office','shipping'].includes(state.actor.role);
+const views={
+  owner:['today','orders','cases','inventory','shows','addons','access'],
+  office:['today','orders','cases','inventory','shows','addons'],
+  shipping:['today','orders','cases','inventory','shows'],
+  host:['today','orders','cases','inventory','shows'],
+  trader:['orders','cases','shows']
+};
+const allowed=key=>views[state.actor.role]?.includes(key);
 function human(v){return v?String(v).replace(/^./,s=>s.toUpperCase()):'—';}
 function when(v){return v&&Number.isFinite(Date.parse(v))?fmt.format(new Date(v)):'—';}
 function dateValue(iso){
@@ -53,7 +49,7 @@ function field(label,ctrl,name,wide=false){if(name)ctrl.name=name;return el('lab
 function dueField(label,value,required=false){return field(label+' ('+tz+')',input('datetime-local',{required,value:dateValue(value)}),'due');}
 function dtList(items){return el('dl',{class:'detail-grid'},items.map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value||'—'))));}
 function openDialog(title,...content){$('dialog-title').textContent=title;$('dialog-body').replaceChildren(el('p',{id:'dialog-error',role:'alert',class:'dialog-error'}),...content);if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
-function closeDialog(){dialog.close();activeOrderId=null;}
+function closeDialog(){if(dialog.open)dialog.close();activeOrderId=null;}
 $('close-dialog').onclick=closeDialog;
 dialog.addEventListener('close',()=>{activeOrderId=null;});
 function signIn(){location.replace('/shipping/login');}
@@ -110,7 +106,7 @@ function orderTone(o){return orderLabel(o)==='On hold'?'warn':o.status==='delive
 function orderRow(o){
   const show=state.shows.find(s=>s.id===o.showId);
   return [button(o.ref,()=>openOrder(o.id),'plain'),el('div',{},channels[o.channel],show?el('small',{},show.name+' · '+show.host):null),
-    when(o.due),badge(orderLabel(o),orderTone(o)),o.tracking||'—'];
+    when(o.due),badge(orderLabel(o),orderTone(o)),...(state.actor.role==='trader'?[]:[o.tracking||'—'])];
 }
 function issueRow(c){
   const order=state.orders.find(o=>o.id===c.orderId);
@@ -131,7 +127,7 @@ function showToday(){
 function orderPage(){
   const actions=canOffice()?el('div',{class:'actions'},button('Add packing line',()=>orderForm(),'secondary'),button('Import settlement',importDialog)):null;
   view.append(head(tabs.orders,actions));
-  const f=filters.orders,query=input('search',{value:f.text,placeholder:'Order, lot, tracking, host…'}),ch=select({'':'All channels',...channels},f.channel),st=select({'':'All statuses',ready:'Ready to pack',hold:'On hold',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'},f.status);
+  const f=filters.orders,query=input('search',{value:f.text,placeholder:state.actor.role==='trader'?'Order, lot, host…':'Order, lot, tracking, host…'}),ch=select({'':'All channels',...channels},f.channel),st=select({'':'All statuses',ready:'Ready to pack',hold:'On hold',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'},f.status);
   const results=el('div',{});
   function fill(){
     const key=f.text.trim().toLowerCase(),list=state.orders.filter(o=>{
@@ -140,9 +136,9 @@ function orderPage(){
       if(f.status&&f.status!=='hold'&&(o.status!==f.status||(f.status==='ready'&&orderLabel(o)==='On hold')))return false;
       if(!key)return true;
       const show=state.shows.find(s=>s.id===o.showId);
-      return [o.ref,o.tracking,o.buyerRef,show?.name,show?.host,...state.lines.filter(l=>l.orderId===o.id).map(l=>[l.lot,l.sku,l.bin,l.description].join(' '))].join(' ').toLowerCase().includes(key);
+      return [o.ref,...(state.actor.role==='trader'?[]:[o.tracking,o.buyerRef]),show?.name,show?.host,...state.lines.filter(l=>l.orderId===o.id).map(l=>[l.lot,l.sku,l.bin,l.description].join(' '))].join(' ').toLowerCase().includes(key);
     });
-    results.replaceChildren(list.length?table(['Order','Source / show','Ship by','Packing status','Tracking'],list.map(orderRow)):empty(state.orders.length?'No matching orders':'No orders yet',state.orders.length?'Change a filter or search term.':canOffice()?'Add the first packing line or import an authorized settlement.':'Back office can add orders from an authorized settlement.'));
+    results.replaceChildren(list.length?table(['Order','Source / show','Ship by','Packing status',...(state.actor.role==='trader'?[]:['Tracking'])],list.map(orderRow)):empty(state.orders.length?'No matching orders':'No orders yet',state.orders.length?'Change a filter or search term.':canOffice()?'Add the first packing line or import an authorized settlement.':'Back office can add orders from an authorized settlement.'));
   }
   query.oninput=()=>{f.text=query.value;fill();};ch.onchange=()=>{f.channel=ch.value;fill();};st.onchange=()=>{f.status=st.value;fill();};
   view.append(el('section',{class:'panel'},el('div',{class:'toolbar'},field('Search orders',query),field('Channel',ch),field('Packing status',st)),results));fill();
@@ -194,16 +190,17 @@ function openOrder(id){
   activeOrderId=id;
   const lines=state.lines.filter(l=>l.orderId===id),issues=state.cases.filter(c=>c.orderId===id);
   const locked=['dispatched','delivered'].includes(o.status),holds=openHolds(id).length>0;
-  const meta=dtList([['Channel',channels[o.channel]],['Show / host',state.shows.filter(s=>s.id===o.showId).map(s=>s.name+' · '+s.host).join('')],['Buyer reference',o.buyerRef],['Settlement',human(o.settlement)],['Ship by',when(o.due)],['Parcel status',badge(orderLabel(o),orderTone(o))]]);
+  const meta=dtList([['Channel',channels[o.channel]],['Show / host',state.shows.filter(s=>s.id===o.showId).map(s=>s.name+' · '+s.host).join('')],...(state.actor.role==='trader'?[]:[['Buyer reference',o.buyerRef],['Settlement',human(o.settlement)]]),['Ship by',when(o.due)],['Parcel status',badge(orderLabel(o),orderTone(o))]]);
   const rows=lines.map(l=>{
-    const pick=input('checkbox',{checked:!!l.picked,disabled:!canShip()||locked||!isReleased(o),'aria-label':'Picked '+l.description});
+    const pick=input('checkbox',{checked:!!l.picked,disabled:locked||!isReleased(o),'aria-label':'Picked '+l.description});
     pick.onchange=async()=>{
       pick.disabled=true;
       try{await act('line.pick',{id:l.id,picked:pick.checked});if(activeOrderId===id&&dialog.open)openOrder(id);}catch(e){pick.checked=!!l.picked;pick.disabled=false;fail(e);}
     };
-    return [pick,el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
+    return [canShip()?pick:(l.picked?'Yes':'No'),el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
   });
-  const tools=el('div',{class:'actions'},button('Report a problem',()=>caseForm(o),'secondary'));
+  const tools=el('div',{class:'actions'});
+  tools.append(button(state.actor.role==='trader'?'Request lot clarification':'Report a problem',()=>caseForm(o),'secondary'));
   if(canOffice()&&o.status==='ready'&&o.settlement!=='prize')tools.append(button('Add packing line',()=>orderForm(o),'secondary'));
   if(canShip()&&o.status==='ready'){
     const pack=actionButton('Mark packed','order.advance',{id,status:'packed'},()=>openOrder(id));
@@ -228,11 +225,11 @@ function openOrder(id){
   }else tracker.append(el('small',{},'Carrier events are entered manually.'));
   if(events.length)tracker.append(table(['Event','Carrier note','Recorded'],events.map(t=>[human(t.event),t.detail||'—',when(t.createdAt)])));
   const content=el('div',{class:'stack'},meta,holds?el('p',{class:'message'},'Shipping hold. Resolve the blocking exception before dispatch.'):null,
-    !isReleased(o)?el('p',{class:'message'},'Shipping is held for settlement: '+human(o.settlement)+'.'):null,
+    !isReleased(o)&&state.actor.role!=='trader'?el('p',{class:'message'},'Shipping is held for settlement: '+human(o.settlement)+'.'):null,
     el('section',{class:'stack unit'},el('h3',{},'Packing list'),rows.length?table(['Picked','Item','Qty','Bin'],rows):empty('No packing lines'),tools),
-    issues.length?el('section',{class:'stack unit'},el('h3',{},'Order exceptions'),table(['Case','Order','Next action / owner','Due','Status'],issues.map(issueRow))):null,tracker);
+    issues.length?el('section',{class:'stack unit'},el('h3',{},'Order exceptions'),table(['Case','Order','Next action / owner','Due','Status'],issues.map(issueRow))):null,state.actor.role==='trader'?null:tracker);
   const subjects=new Set([id,o.ref,...lines.map(l=>l.id),...issues.map(c=>c.id)]),recent=(state.activity||[]).filter(a=>subjects.has(a.subject));
-  if(recent.length)content.append(el('section',{class:'stack unit'},el('h3',{},'Recent activity'),timeline(recent)));
+  if(recent.length&&state.actor.role!=='trader')content.append(el('section',{class:'stack unit'},el('h3',{},'Recent activity'),timeline(recent)));
   openDialog('Order '+o.ref,content);
 }
 function trackingForm(o,handoff){
@@ -246,20 +243,21 @@ function trackingForm(o,handoff){
 }
 function caseForm(o){
   const pre=['ready','packed'].includes(o.status),show=state.shows.find(s=>s.id===o.showId);
-  const hold=input('checkbox',{checked:pre,disabled:!pre});
-  formDialog('Report an order problem',[
-    field('Case type',select(kinds,'clarification'),'kind'),field('Assign to',input('text',{required:true,maxLength:100,value:show?.host||state.actor.name}),'owner'),
+  const trader=state.actor.role==='trader';
+  const hold=input('checkbox',{checked:pre&&!trader,disabled:!pre});
+  formDialog(trader?'Request lot clarification':'Report an order problem',[
+    trader?null:field('Case type',select(kinds,'clarification'),'kind'),field('Assign to',input('text',{required:true,maxLength:100,value:show?.host||state.actor.name}),'owner'),
     field('What happened?',el('textarea',{required:true,rows:3,maxLength:600}),'detail',true),
     field('Next action',input('text',{required:true,maxLength:320}),'nextAction',true),dueField('Follow up by','',true),
-    el('label',{class:'field'},hold,'Hold parcel at packing bench')
-  ],'Open exception',async d=>{await act('case.open',{orderId:o.id,...d,due:iso(d.due),blocking:hold.checked});return 'Exception opened.';},()=>openOrder(o.id));
+    trader?null:el('label',{class:'field'},hold,'Hold parcel at packing bench')
+  ],trader?'Request clarification':'Open exception',async d=>{await act('case.open',{orderId:o.id,kind:'clarification',...d,due:iso(d.due),blocking:!trader&&hold.checked});return 'Exception opened.';},()=>openOrder(o.id));
 }
 function caseDetail(id){
   const c=state.cases.find(x=>x.id===id);if(!c)return;activeOrderId=null;
-  const o=state.orders.find(x=>x.id===c.orderId),edit=c.status==='open'&&(canShip()||c.kind==='clarification'&&c.owner===state.actor.name);
+  const o=state.orders.find(x=>x.id===c.orderId),edit=c.status==='open'&&(canShip()||state.actor.role==='host'&&c.kind==='clarification'&&c.owner===state.actor.name);
   const content=el('div',{class:'stack'},dtList([['Order',o?.ref],['Status',c.status==='open'&&c.blocking?'Open · shipping hold':human(c.status)],['Assigned to',c.owner],['Follow up by',when(c.due)],['Reported by',c.createdBy],['Opened',when(c.createdAt)]]),
     el('div',{},el('h3',{},'Reported problem'),el('p',{},c.detail)),el('div',{},el('h3',{},'Next action'),el('p',{},c.nextAction)));
-  content.append(casePhotos(c,state,{...api,act:async(action,data)=>{const result=await act(action,data);caseDetail(id);return result;}}));
+  if(state.actor.role!=='trader')content.append(casePhotos(c,state,{...api,act:async(action,data)=>{const result=await act(action,data);caseDetail(id);return result;}}));
   if(c.resolution)content.append(el('div',{},el('h3',{},'Resolution'),el('p',{},c.resolution),el('small',{},[c.resolvedBy,when(c.resolvedAt)].join(' · '))));
   content.append(el('div',{class:'actions'},edit?button('Resolve exception',()=>formDialog('Resolve exception',[field('Resolution',el('textarea',{rows:3,required:true,maxLength:600}),'resolution',true)],'Save resolution',async d=>{await act('case.resolve',{id,...d});return 'Exception resolved.';},()=>caseDetail(id))):null,
     edit?button('Edit follow-up',()=>formDialog('Edit exception follow-up',[field('Assigned to',input('text',{value:c.owner,required:true}),'owner'),dueField('Follow up by',c.due,true),field('Next action',input('text',{value:c.nextAction,required:true,maxLength:320}),'nextAction',true)],'Save follow-up',async d=>{await act('case.update',{id,...d,due:iso(d.due)});return 'Follow-up updated.';},()=>caseDetail(id)),'secondary'):null,
@@ -271,7 +269,7 @@ function casesPage(){
   const results=el('div',{}),f=filters.cases,q=input('search',{value:f.text,placeholder:'Order, owner or action'}),s=select({'':'All cases',open:'Open',resolved:'Resolved'},f.status);
   function fill(){
     const k=f.text.trim().toLowerCase(),items=state.cases.filter(c=>(!f.status||f.status===c.status)&&[c.owner,c.detail,c.nextAction,c.kind,state.orders.find(o=>o.id===c.orderId)?.ref].join(' ').toLowerCase().includes(k));
-    results.replaceChildren(items.length?table(['Case','Order','Next action / owner','Due','Status'],items.map(issueRow)):empty('No matching exceptions','Use “Report a problem” on an order to open a case.'));
+    results.replaceChildren(items.length?table(['Case','Order','Next action / owner','Due','Status'],items.map(issueRow)):empty('No matching exceptions',state.actor.role==='trader'?'Open an order and request lot clarification.':'Use “Report a problem” on an order to open a case.'));
   }
   q.oninput=()=>{f.text=q.value;fill();};s.onchange=()=>{f.status=s.value;fill();};
   view.append(el('section',{class:'panel'},el('div',{class:'toolbar'},field('Find a case',q),field('Status',s)),results));fill();
@@ -290,8 +288,10 @@ function showsPage(){
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}
 function render(){
-  const key=location.hash.slice(1);tab=allowed(key)?key:'today';
-  $('nav').replaceChildren(...Object.entries(tabs).filter(([k])=>allowed(k)).map(([k,text])=>el('a',{class:'nav-link',href:'#'+k,'aria-current':tab===k?'page':null},text)));
+  if(state.actor.role==='service'){location.replace('/customer-service/');return;}
+  const key=location.hash.slice(1);tab=allowed(key)?key:views[state.actor.role][0];
+  $('nav').replaceChildren(...views[state.actor.role].map(key=>el('a',{class:'nav-link',href:'#'+key,'aria-current':tab===key?'page':null},tabs[key])));
+  if(canOffice())$('nav').append(el('a',{class:'nav-link',href:'/customer-service/'},'Open customer service'));
   const roleName=roles[state.actor.role]||state.actor.role;
   $('identity').textContent=state.actor.name===roleName?roleName:state.actor.name+' · '+roleName;
   view.replaceChildren();view.setAttribute('aria-busy','false');

@@ -4,11 +4,15 @@ The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLit
 
 ## First shift
 
-1. Open the private owner invitation. In Team access, issue a personal invitation per teammate. Back office handles settlements and confirmed payments, shipping handles packing and carrier events, and live sales handles show activity and assigned clarifications. Revoking an invitation also invalidates its sessions.
+1. Open the private owner invitation. In Team access, issue a personal invitation per teammate. Back office handles settlements and confirmed payments, shipping handles packing and carrier events, and live sales handles show activity and assigned clarifications. Traders can look up lots and open nonblocking clarification requests. Customer service invitations open the standalone customer service dashboard directly. Revoking an invitation also invalidates its sessions.
 2. Create the show in Shows & hosts before importing orders that reference it. For a direct auction, use the auction platform’s sale ID as the show ID so lot numbers can match packing references.
 3. Download the settlement template from Orders. Map an authorized export into its columns and include stable order and line references. Each order reference represents one parcel in this pilot. For split shipments, use stable parcel-specific references in the import. Use a platform buyer or invoice reference in place of contact details. Keep addresses and original shipping labels in the source system.
 4. Import a closed sale and reconcile its lines, unpaid orders, pickups and cancellations. Check each line at the bench. A blocking case or ineligible settlement prevents dispatch. Record the carrier and tracking number at handoff.
 5. Enter opening stock by SKU and bin, reserve prizes for a show, then link each award and claim to its packing line. For a direct-auction add-on, back office records the permission reference, cutoff and verified external payment. Shipping confirms the added line when packing.
+
+## Customer service handoffs
+
+Customer service has its own entry point at `/customer-service/`, personal invitation links and API namespace. Customer service staff, back office and the owner can log calls and other contacts, enter private notes and tracking, set follow-ups and link an order. **Send to shipping** creates one exception on that order. Shipping sees the handoff summary, assignment, next action and deadline. The original service ticket shows the shipping resolution. A packing hold is optional until carrier handoff.
 
 ## Connections
 
@@ -18,4 +22,4 @@ The settlement import accepts the desk template. Native platform exports need co
 
 Set `SHIPPING_OWNER_HASH` to the lowercase SHA-256 hex digest of a cryptographically random 32-byte base64url invitation token. Deliver the original token only through the private owner link at `/shipping/login#<token>`. Keep raw invitations out of logs and Git. Rotation of this secret invalidates the previous owner link and its open sessions. Staff invitation hashes are stored separately and can be revoked individually.
 
-Run the tests with `node --test services/shipping/*.test.mjs` from the Fused repository root. For local development use a dedicated test owner hash in an ignored `.dev.vars` file and run `wrangler dev --config services/shipping/wrangler.jsonc`. Use the repository’s approved push and deploy procedure for this Worker. The desk starts empty.
+Run the tests with `node --test services/shipping/*.test.mjs services/customer-service/*.test.mjs` from the Fused repository root. For local development use a dedicated test owner hash in an ignored `.dev.vars` file and run `wrangler dev --config services/shipping/wrangler.jsonc`. Use the repository’s approved push and deploy procedure for this Worker. The desk starts empty.

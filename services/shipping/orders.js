@@ -247,6 +247,16 @@ function recordTracking(sql, order, event, carrier, tracking, detail, actor) {
   return id;
 }
 
+export function createShippingCase(sql,data,actor) {
+  const order=getOrder(sql,data.orderId);
+  const kind=choice(data.kind,['clarification','packing','carrier','other'],'case type');
+  if (typeof data.blocking!=='boolean') fail('Choose whether this case blocks dispatch.');
+  if (data.blocking && handedOff(order)) fail('A dispatched parcel requires a follow-up case without a packing hold.',409);
+  const item={kind,owner:text(data.owner,'assignee',100,true), detail:text(data.detail,'case details',600,true),
+    nextAction:text(data.nextAction,'next action',320,true),due:date(data.due,true),blocking:data.blocking};
+  return {id:caseRecord(sql,order.id,item,actor)};
+}
+
 export function handleOrders(sql, action, data, actor) {
   switch (action) {
     case 'show.save':
@@ -309,14 +319,11 @@ export function handleOrders(sql, action, data, actor) {
       return {id:recordTracking(sql,order,event,carrier,tracking,text(data.detail,'tracking note',600),actor)};
     }
     case 'case.open': {
-      permitted(actor,[...fulfillment,'host']);
-      const order=getOrder(sql,data.orderId);
-      const kind=choice(data.kind,['clarification','packing','carrier','other'],'case type');
-      if (typeof data.blocking!=='boolean') fail('Choose whether this case blocks dispatch.');
-      if (data.blocking && handedOff(order)) fail('A dispatched parcel requires a follow-up case without a packing hold.',409);
-      const item={kind,owner:text(data.owner,'assignee',100,true), detail:text(data.detail,'case details',600,true),
-        nextAction:text(data.nextAction,'next action',320,true),due:date(data.due,true),blocking:data.blocking};
-      return {id:caseRecord(sql,order.id,item,actor)};
+      permitted(actor,[...fulfillment,'host','trader']);
+      if (actor.role==='trader' && (data.kind!=='clarification' || data.blocking!==false)) {
+        fail('Traders can request a lot clarification without placing a shipping hold.',403);
+      }
+      return createShippingCase(sql,data,actor);
     }
     case 'case.update':
     case 'case.resolve': {

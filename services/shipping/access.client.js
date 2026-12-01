@@ -1,4 +1,4 @@
-const roleLabels = {office:'Back office', shipping:'Shipping', host:'Live sales'};
+const roleLabels = {office:'Back office', shipping:'Shipping', host:'Live sales', service:'Customer service', trader:'Trader'};
 function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -12,12 +12,13 @@ export function renderAccess(container, state, api) {
   form.addEventListener('submit', async event=>{
     event.preventDefault(); submit.disabled = true;
     try {
+      const invitedRole = role.value;
       const key = makeKey();
       const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
       const digest = Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-      await act('access.create',{name:name.value.trim(),role:role.value,digest});
+      await act('access.create',{name:name.value.trim(),role:invitedRole,digest});
       const dialog=el('dialog',{},el('h2',{},'Private staff invitation'),el('p',{},'Copy this link and give it directly to the staff member.'));
-      const url=new URL('/shipping/login',location.origin);url.hash=key;
+      const url=new URL(invitedRole==='service'?'/customer-service/login':'/shipping/login',location.origin);url.hash=key;
       const input=el('input',{type:'text',readOnly:true,'aria-label':'Private invitation link'});input.value=url.href;
       const copy=el('button',{type:'button',class:'button'},'Copy link');
       copy.onclick=async()=>{try {await navigator.clipboard.writeText(url.href);copy.textContent='Copied';} catch {input.select();}};

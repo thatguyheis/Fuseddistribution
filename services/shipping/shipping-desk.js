@@ -1,3 +1,4 @@
+import {initService,serviceState,handleService,canUseService} from '../customer-service/service.js';
 import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
@@ -5,10 +6,11 @@ import {lookupFedEx} from './fedex.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
-const roles = ['office','shipping','host'];
+const roles = ['office','shipping','host','service','trader'];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
+const serviceCookie = '__Secure-customer_service_session';
 const lifetime = 12 * 60 * 60;
 function problem(status,message) {return Object.assign(new Error(message),{status});}
 export function digest(text) {
@@ -19,12 +21,13 @@ function randomKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
-function cookie(value,age) {
-  return sessionCookie+'='+value+'; Path=/shipping/; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
+function cookie(value,age,service=false) {
+  const path=service ? '/customer-service/' : '/shipping/';
+  return (service ? serviceCookie : sessionCookie)+'='+value+'; Path='+path+'; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
 }
-function readCookie(request) {
-  const pair=(request.headers.get('Cookie') || '').split(';').find(v=>v.trimStart().startsWith(sessionCookie+'='));
-  return pair?.trim().slice(sessionCookie.length+1) || '';
+function readCookie(request,key) {
+  const pair=(request.headers.get('Cookie') || '').split(';').find(v=>v.trimStart().startsWith(key+'='));
+  return pair?.trim().slice(key.length+1) || '';
 }
 async function readJSON(request,max) {
   if (request.headers.get('content-type')?.split(';')[0] !== 'application/json') throw problem(415,'Send a JSON request.');
@@ -53,7 +56,7 @@ export class ShippingDesk {
       'CREATE INDEX IF NOT EXISTS requests_by_time ON requests(at)'
     ];
     for(const query of schema) this.sql.exec(query);
-    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);
+    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);
   }
   one(query,...args) {return this.sql.exec(query,...args).toArray()[0];}
   revision() {return this.one('SELECT coalesce(max(id),0) AS n FROM activity').n;}
@@ -67,15 +70,18 @@ export class ShippingDesk {
     const actor=row && this.identity(row.credential);
     return actor?.id===row?.staffId ? actor : null;
   }
-  async login(request) {
+  async login(request,isService) {
     const body=await readJSON(request,500);
     if (!tokenFormat.test(body?.key || '')) throw problem(403,'Invalid invitation.');
     const credential=await digest(body.key), token=randomKey(), hash=await digest(token);
     const actor=this.identity(credential);
-    if (!actor) throw problem(403,'Invalid invitation.');
+    if (!actor || (isService && !canUseService(actor))) throw problem(403,'Invalid invitation for this desk.');
     this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
     this.sql.exec('INSERT INTO sessions VALUES(?,?,?,?)',hash,actor.id,credential,Date.now()+lifetime*1000);
-    return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime)}});
+    const headers=new Headers();
+    headers.append('Set-Cookie',cookie(token,lifetime));
+    headers.append('Set-Cookie',canUseService(actor) ? cookie(token,lifetime,true) : cookie('',0,true));
+    return new Response(null,{status:204,headers});
   }
   access(action,data,actor) {
     if (!action.startsWith('access.')) return undefined;
@@ -103,7 +109,7 @@ export class ShippingDesk {
         return JSON.parse(receipt.reply);
       }
       if (expected!==String(this.revision())) throw problem(409,'Another team member changed the desk. Review the latest data and retry.');
-      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor);
+      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
       if (!result) throw problem(400,'Unknown shipping action.');
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
       const note=String(action==='access.create'?data.name:action==='order.import'?'Settlement import':'').slice(0,110);
@@ -117,15 +123,20 @@ export class ShippingDesk {
   async fetch(request) {
     try {
       const path=new URL(request.url).pathname, method=request.method;
-      if(path==='/shipping/api/session' && method==='POST') return await this.login(request);
-      const token=readCookie(request);
+      const isService=path.startsWith('/customer-service/api/');
+      const api=isService ? '/customer-service/api/' : '/shipping/api/';
+      if(path===api+'session' && method==='POST') return await this.login(request,isService);
+      const token=readCookie(request,isService ? serviceCookie : sessionCookie);
       const hash=tokenFormat.test(token) ? await digest(token) : '';
-      if(path==='/shipping/api/session' && method==='DELETE') {
+      if(path===api+'session' && method==='DELETE') {
         this.sql.exec('DELETE FROM sessions WHERE hash=?',hash);
-        return new Response(null,{status:204,headers:{'Set-Cookie':cookie('',0)}});
+        const headers=new Headers();
+        headers.append('Set-Cookie',cookie('',0));
+        headers.append('Set-Cookie',cookie('',0,true));
+        return new Response(null,{status:204,headers});
       }
       let body, fingerprint;
-      if (path==='/shipping/api/action' && method==='POST') {
+      if (path===api+'action' && method==='POST') {
         if (!this.resolveSession(hash)) throw problem(401,'Open your shipping invitation to sign in.');
         body=await readJSON(request,600000);
         if (!record(body) || typeof body.action!=='string' || body.action.length>50 || !record(body.data)) throw problem(400,'Invalid shipping action.');
@@ -133,17 +144,33 @@ export class ShippingDesk {
       }
       const actor=this.resolveSession(hash);
       if (!actor) throw problem(401,'Open your shipping invitation to sign in.');
-      if (path==='/shipping/api/session' && method==='GET') return Response.json({actor});
+      if (isService && !canUseService(actor)) throw problem(403,'Customer service access is required.');
+      if (path==='/shipping/api/open-service' && method==='POST') {
+        if (!canUseService(actor)) throw problem(403,'Customer service access is required.');
+        return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,true)}});
+      }
+      if (path===api+'session' && method==='GET') return Response.json({actor});
+      if (!isService && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
+      if (isService && path===api+'state' && method==='GET') {
+        const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
+        return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
+      }
       if (path==='/shipping/api/state' && method==='GET') {
         const staff=actor.role==='owner' ? this.sql.exec('SELECT id,name,role,revoked FROM staff ORDER BY revoked,name').toArray() : [];
-        const activity=this.sql.exec('SELECT * FROM activity ORDER BY id DESC LIMIT 100').toArray().filter(item=>actor.role==='owner' || !item.action.startsWith('access.'));
+        if (actor.role==='trader') {
+          const {orders,lines,shows,cases}=ordersState(this.sql);
+          return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
+            orders:orders.map(({id,channel,ref,showId,due,status,settlement})=>({id,channel,ref,showId,due,status,settlement})),
+            activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false}});
+        }
+        const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
         return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
       }
       const evidence=path.match(/^\/shipping\/api\/evidence\/([a-f0-9-]{36})$/i);
       if (method==='GET' && evidence) return readEvidence(this.sql,evidence[1],actor);
       const carrier=path.match(/^\/shipping\/api\/orders\/([a-f0-9-]{36})\/carrier$/i);
       if (method==='GET' && carrier) {
-        if (actor.role==='host') throw problem(403,'Shipping access is required.');
+        if (!['owner','office','shipping'].includes(actor.role)) throw problem(403,'Shipping access is required.');
         const parcel=this.one('SELECT carrier,tracking FROM orders WHERE id=?',carrier[1]);
         if (!parcel || !/^fed\s*ex\b/i.test(parcel.carrier) || !parcel.tracking) throw problem(404,'No FedEx shipment recorded for this order.');
         if (!this.env.FEDEX_CLIENT_ID || !this.env.FEDEX_CLIENT_SECRET) throw problem(409,'FedEx tracking is not connected.');
@@ -154,6 +181,7 @@ export class ShippingDesk {
         }
       }
       if (body) {
+        if (isService!==body.action.startsWith('service.')) throw problem(403,'This action belongs to the other desk.');
         const requestId=request.headers.get('Idempotency-Key'), expected=(request.headers.get('If-Match') || '').replace(/^"(\d+)"$/,'$1');
         if(!uuid.test(requestId || '') || !/^\d+$/.test(expected)) throw problem(400,'Missing change revision or request ID.');
         return Response.json(this.change(body.action,body.data,actor,expected,requestId,fingerprint));

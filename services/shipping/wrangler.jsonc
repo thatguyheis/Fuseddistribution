@@ -5,6 +5,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
+    { "pattern": "fuseddistribution.com/customer-service", "zone_name": "fuseddistribution.com" },
+    { "pattern": "fuseddistribution.com/customer-service/*", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/shipping", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/shipping/*", "zone_name": "fuseddistribution.com" }
   ],
