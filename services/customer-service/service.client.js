@@ -7,7 +7,7 @@ const formatDate = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric
 let selectedId = '';
 let searchText = '';
 let statusFilter = 'active';
-const phone = matchMedia('(max-width: 700px)');
+const phone = matchMedia('(max-width: 760px)');
 let renderCurrentView;
 
 function focusQueueRow() {
@@ -258,7 +258,7 @@ export function renderService(container,state,api) {
     renderDetail(current);
     if(focusDetail){
       if(phoneTicket)focusTicketHeading();
-      else detail.querySelector('h2')?.focus({preventScroll:matchMedia('(min-width: 1051px)').matches});
+      else detail.querySelector('h2')?.focus({preventScroll:matchMedia('(min-width: 1101px)').matches});
     }
   }
   search.oninput=()=>{searchText=search.value;fill();};

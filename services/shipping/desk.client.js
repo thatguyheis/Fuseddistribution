@@ -10,6 +10,8 @@ const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Live sa
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access'};
+// Short labels for the phone tab bar.
+const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',access:'Team'};
 const columns='channel,ref,lineRef,description,qty,settlement,showId,buyerRef,due,sku,lot,bin';
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -84,25 +86,38 @@ async function act(action,data){
     return result;
   }finally{busy=false;}
 }
-const api={el,act,notify,fail,render};
+const api={el,act,notify,fail,render,openDialog,closeDialog,button};
 const nav=$('nav');
-const menu=button('Menu',()=>setMenuOpen(menu.getAttribute('aria-expanded')!=='true'),'desk-menu');
-menu.setAttribute('aria-controls',nav.id);
-menu.setAttribute('aria-label','Desk menu');
+// Phone: the nav becomes a bottom tab bar. When a role has more than four views,
+// the first three stay on the bar and the rest open from "More".
+const menu=button('More',()=>setMenuOpen(menu.getAttribute('aria-expanded')!=='true'),'desk-menu');
+menu.setAttribute('aria-controls','nav-extra');
 function setMenuOpen(open){
   menu.setAttribute('aria-expanded',String(open));
   nav.classList.toggle('menu-open',open);
 }
 setMenuOpen(false);
-nav.before(menu);
-nav.addEventListener('click',event=>{
-  if(event.target.closest('a'))setMenuOpen(false);
+nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenuOpen(false);});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){setMenuOpen(false);menu.focus();}
 });
-nav.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
-    setMenuOpen(false);menu.focus();
-  }
+document.addEventListener('click',event=>{
+  if(menu.getAttribute('aria-expanded')==='true' && !nav.contains(event.target))setMenuOpen(false);
 });
+function navLink(key){
+  return el('a',{class:'nav-link',href:'#'+key,'aria-label':tabs[key],'aria-current':tab===key?'page':null},
+    el('span',{class:'nav-full','aria-hidden':'true'},tabs[key]),el('span',{class:'nav-short','aria-hidden':'true'},shortTabs[key]));
+}
+function renderNav(){
+  const keys=views[state.actor.role];
+  const links=keys.map(navLink);
+  if(canOffice())links.push(el('a',{class:'nav-link nav-out',href:'/customer-service/','aria-label':'Customer service'},el('span',{class:'nav-full','aria-hidden':'true'},'Customer service'),el('span',{class:'nav-short','aria-hidden':'true'},'Service')));
+  const split=links.length>4?3:links.length;
+  const primary=el('div',{class:'nav-group primary'},links.slice(0,split));
+  const extra=el('div',{class:'nav-group extra',id:'nav-extra'},links.slice(split));
+  menu.classList.toggle('current',keys.slice(split).includes(tab));
+  nav.replaceChildren(primary,...(split<links.length?[menu,extra]:[]));
+}
 function navigate(key){if(location.hash==='#'+key){render();return;}location.hash=key;}
 window.addEventListener('hashchange',()=>{if(state){closeDialog();setMenuOpen(false);render();$('main').focus({preventScroll:true});}});
 $('logout').onclick=async()=>{try{const r=await fetch('/shipping/api/session',{method:'DELETE'});if(!r.ok&&r.status!==401)throw Error('Sign out failed. Please try again.');signIn();}catch(e){fail(e);}};
@@ -143,8 +158,10 @@ function showToday(){
   view.append(el('div',{class:'stats'},counts.map(([label,count])=>el('div',{class:'stat'},el('span',{},label),el('strong',{},count)))));
   const work=orders.filter(o=>['ready','packed'].includes(o.status));
   const q=panel('Outbound queue',work.length?table(['Order','Source / show','Ship by','Packing status','Tracking'],work.slice(0,12).map(orderRow)):empty('No parcels waiting to ship',canOffice()?'Import a settled sale or enter a packing line to start the queue.':'Orders appear here when data entry imports a settlement.'));
+  if(work.length>12)q.append(el('p',{class:'more-note'},'Showing 12 of '+work.length+' parcels waiting. View all orders to see the rest.'));
   q.append(el('div',{class:'actions'},canOffice()?button('Import settlement',importDialog):null,button('View all orders',()=>navigate('orders'),'secondary')));
   const e=panel('Exceptions to follow up',issues.length?table(['Case','Order','Next action / owner','Due','Status'],issues.slice(0,6).map(issueRow)):empty('No open exceptions','Report a problem from its order to assign follow-up.'));
+  if(issues.length>6)e.append(el('p',{class:'more-note'},'Showing 6 of '+issues.length+' open exceptions.'),el('div',{class:'actions'},button('View all exceptions',()=>navigate('cases'),'secondary')));
   view.append(el('div',{class:'stack'},q,e));
 }
 function orderPage(){
@@ -313,8 +330,7 @@ function timeline(items){return el('ul',{class:'scroll-list compact'},items.slic
 function render(){
   if(state.actor.role==='service'){location.replace('/customer-service/');return;}
   const key=location.hash.slice(1);tab=allowed(key)?key:views[state.actor.role][0];
-  $('nav').replaceChildren(...views[state.actor.role].map(key=>el('a',{class:'nav-link',href:'#'+key,'aria-current':tab===key?'page':null},tabs[key])));
-  if(canOffice())$('nav').append(el('a',{class:'nav-link',href:'/customer-service/'},'Open customer service'));
+  renderNav();
   const roleName=roles[state.actor.role]||state.actor.role;
   $('identity').textContent=state.actor.name===roleName?roleName:state.actor.name+' · '+roleName;
   view.replaceChildren();view.setAttribute('aria-busy','false');

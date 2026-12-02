@@ -1,17 +1,49 @@
 const message=document.getElementById('message');
+const save=document.getElementById('save');
 const service=location.pathname.startsWith('/customer-service/');
 const base=service ? '/customer-service/' : '/shipping/';
 const key=location.hash.slice(1);
+
+// The personal link is the permanent way back in. After the first sign-in on a device,
+// show it once so the teammate can save it. Only a short fingerprint of the link is kept
+// on the device, never the link itself, so a new link from the owner prompts again.
+async function fingerprint(value){
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fused-desk-link:'+value));
+  return Array.from(new Uint8Array(bytes).slice(0,6),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function node(tag,attrs={},...children){
+  const el=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  el.append(...children);return el;
+}
+function offerSave(link,flag){
+  message.textContent='You are signed in. Save this personal link so you can get back in from any device.';
+  const field=node('input',{type:'text',readonly:'','aria-label':'Your personal link'});field.value=link;
+  const copy=node('button',{type:'button',class:'primary'},'Copy link');
+  const open=node('button',{type:'button',class:'ghost'},'I saved it, open the desk');
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(link);copy.textContent='Copied';}
+    catch{field.focus();field.select();copy.textContent='Select and copy';}
+  };
+  open.onclick=()=>{try{localStorage.setItem(flag,'1');}catch{}location.replace(base);};
+  save.replaceChildren(
+    node('ol',{},node('li',{},'Copy the link below.'),node('li',{},'Save it in Notes, a password manager, or as a home screen bookmark.'),node('li',{},'Keep it private. It works like a key.')),
+    field,node('div',{class:'save-actions'},copy,open));
+  save.hidden=false;field.focus();field.select();
+}
 if(key){
+  const link=location.origin+location.pathname+'#'+key;
   history.replaceState(null,'',location.pathname);
   try{
-    message.textContent='Checking your invitation…';
+    message.textContent='Checking your link…';
     const response=await fetch(base+'api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
-    if(!response.ok)throw Error(response.status===403?'This invitation is invalid or unavailable for this desk. Ask your desk owner for a new link.':'Sign-in is unavailable. Reopen your invitation to try again.');
-    location.replace(base);
+    if(!response.ok)throw Error(response.status===403?'This link is no longer active for this desk. Ask the desk owner for a new link.':'Sign-in is unavailable right now. Open your link again in a minute.');
+    const flag='fused-desk-link-saved:'+await fingerprint(key);
+    let saved=false;try{saved=localStorage.getItem(flag)==='1';}catch{}
+    if(saved)location.replace(base);else offerSave(link,flag);
   }catch(error){message.textContent=error.message;}
 }else if(service && location.pathname===base){
-  // Staff already signed into shipping before the service dashboard launched can open it directly.
+  // Staff already signed into shipping can open customer service without a second link.
   try{const bridge=await fetch('/shipping/api/open-service',{method:'POST'});if(bridge.ok)location.replace(base);}catch{}
 }else if(location.pathname.endsWith('/login')){
   document.getElementById('open').hidden=false;

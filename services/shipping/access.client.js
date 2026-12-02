@@ -3,36 +3,98 @@ function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
+async function sha256(text) {
+  const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function linkFor(role,key) {
+  const url = new URL(role==='service' ? '/customer-service/login' : '/shipping/login', location.origin);
+  url.hash = key;
+  return url.href;
+}
 export function renderAccess(container, state, api) {
-  const {el, act, fail} = api;
-  const name = el('input', {required:true, maxLength:72, name:'name', autocomplete:'off'});
+  const {el, act, fail, notify, openDialog, closeDialog, button} = api;
+
+  // Shows a personal link once. The desk stores only its hash, so it cannot be shown again later.
+  function showLink(name,role,href,isNew) {
+    const input = el('input',{type:'text',readOnly:true,'aria-label':'Personal link for '+name});
+    input.value = href;
+    const copy = button('Copy link',async()=>{
+      try {await navigator.clipboard.writeText(href);copy.textContent='Copied';}
+      catch {input.focus();input.select();copy.textContent='Select and copy';}
+    });
+    openDialog(isNew ? 'Personal link for '+name : 'New link for '+name,
+      el('div',{class:'stack'},
+        el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+(role==='service'?'customer service dashboard':'shipping desk')+' as '+roleLabels[role]+'.'),
+        el('div',{class:'link-box'},input,copy),
+        el('p',{class:'callout'},'Ask them to save it in Notes or a password manager. It keeps working until you revoke it or issue a new link. After 30 days without a visit they will need to open it again.'),
+        isNew ? null : el('p',{class:'muted compact'},'Their old link and any signed-in devices stopped working just now.'),
+        el('div',{class:'actions'},button('Done',closeDialog,'secondary'))));
+    input.select();
+  }
+  function confirmStep(title,text,label,run) {
+    const go = button(label,async()=>{
+      go.disabled = true;
+      try {await run();} catch(error) {fail(error);go.disabled=false;}
+    },'danger');
+    openDialog(title,el('div',{class:'stack'},el('p',{},text),el('div',{class:'actions'},go,button('Cancel',closeDialog,'secondary'))));
+  }
+  function reissue(user) {
+    confirmStep('New link for '+user.name,
+      'This makes a new personal link for '+user.name+'. Their current link stops working and any signed-in phone or computer is signed out.',
+      'Make new link',async()=>{
+        const key = makeKey();
+        await act('access.reissue',{id:user.id,digest:await sha256(key)});
+        showLink(user.name,user.role,linkFor(user.role,key),false);
+      });
+  }
+  function revoke(user) {
+    confirmStep('Revoke '+user.name,
+      user.name+' will be signed out everywhere and their link will stop working. You can invite them again later.',
+      'Revoke access',async()=>{
+        await act('access.revoke',{id:user.id});
+        closeDialog();notify(user.name+' no longer has access.');
+      });
+  }
+
+  const name = el('input',{required:true, maxLength:72, name:'name', autocomplete:'off'});
   const role = el('select',{name:'role'}, ...Object.entries(roleLabels).map(([value,title])=>el('option',{value},title)));
-  const submit = el('button',{type:'submit',class:'button'},'Create invitation');
-  const form = el('form',{class:'form-grid'},el('label',{class:'field'},'Staff name',name),el('label',{class:'field'},'Desk role',role),submit);
+  const submit = el('button',{type:'submit',class:'button'},'Create personal link');
+  const form = el('form',{class:'form-grid'},
+    el('label',{class:'field'},'Team member name',name),
+    el('label',{class:'field'},'Role',role),
+    el('div',{class:'actions wide'},submit));
   form.addEventListener('submit', async event=>{
     event.preventDefault(); submit.disabled = true;
     try {
-      const invitedRole = role.value;
-      const key = makeKey();
-      const bytes = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key));
-      const digest = Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
-      await act('access.create',{name:name.value.trim(),role:invitedRole,digest});
-      const dialog=el('dialog',{},el('h2',{},'Private staff invitation'),el('p',{},'Copy this link and give it directly to the staff member.'));
-      const url=new URL(invitedRole==='service'?'/customer-service/login':'/shipping/login',location.origin);url.hash=key;
-      const input=el('input',{type:'text',readOnly:true,'aria-label':'Private invitation link'});input.value=url.href;
-      const copy=el('button',{type:'button',class:'button'},'Copy link');
-      copy.onclick=async()=>{try {await navigator.clipboard.writeText(url.href);copy.textContent='Copied';} catch {input.select();}};
-      const done=el('button',{type:'button',class:'secondary'},'Done'); done.onclick=()=>dialog.close();
-      dialog.append(input,copy,done);document.body.append(dialog);dialog.onclose=()=>dialog.remove();dialog.showModal();input.select();
+      const invitedName = name.value.trim(), invitedRole = role.value, key = makeKey();
+      await act('access.create',{name:invitedName,role:invitedRole,digest:await sha256(key)});
+      showLink(invitedName,invitedRole,linkFor(invitedRole,key),true);
     } catch(error) {fail(error);} finally {submit.disabled=false;}
   });
-  const list=el('div',{class:'stack'});
-  for(const user of state.staff || []) {
-    const revoke=el('button',{type:'button',class:'secondary'},'Revoke');
-    revoke.onclick=async()=>{if(!confirm('Revoke the invitation and active sessions for '+user.name+'?'))return;revoke.disabled=true;try{await act('access.revoke',{id:user.id});}catch(error){fail(error);revoke.disabled=false;}};
-    const line=el('p',{},el('strong',{},user.name),' · '+(roleLabels[user.role] || user.role)+' ');
-    line.append(user.revoked ? ' · Revoked' : revoke); list.append(line);
-  }
-  if (!list.childElementCount) list.append(el('p',{},'No staff invitations issued.'));
-  container.append(el('section',{class:'panel stack'},el('h2',{},'Invite a team member'),form),el('section',{class:'panel stack'},el('h2',{},'Staff invitations'),list));
+
+  const staff = state.staff || [];
+  const active = staff.filter(user=>!user.revoked), revoked = staff.filter(user=>user.revoked);
+  const rows = active.map(user=>el('tr',{},
+    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Name'),el('div',{class:'cell-value'},el('strong',{},user.name))),
+    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Role'),el('div',{class:'cell-value'},roleLabels[user.role] || user.role)),
+    el('td',{},el('span',{class:'mobile-label'}),el('div',{class:'cell-value actions'},
+      button('New link',()=>reissue(user),'secondary'),button('Revoke',()=>revoke(user),'danger')))));
+  const list = active.length
+    ? el('div',{class:'table-wrap desk-records staff-list'},el('table',{},
+        el('thead',{},el('tr',{},el('th',{scope:'col'},'Name'),el('th',{scope:'col'},'Role'),el('th',{scope:'col'},'Link'))),
+        el('tbody',{},rows)))
+    : el('div',{class:'empty'},el('h3',{},'No team links yet'),el('p',{},'Create a personal link for each team member above.'));
+
+  container.append(
+    el('section',{class:'panel stack'},
+      el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
+      el('p',{class:'muted compact'},'Each person gets their own private link. They open it once on each device and save it. Data entry handles settlements and payments, Shipping packs and hands off parcels, Live sales handles shows, Traders look up lots, and Customer service opens the service dashboard.'),
+      form),
+    el('section',{class:'panel stack'},
+      el('div',{class:'panel-head'},el('h2',{},'Team links')),
+      el('p',{class:'muted compact'},'Lost a link? Use New link. The old one stops working right away.'),
+      list,
+      revoked.length ? el('details',{},el('summary',{},'Revoked ('+revoked.length+')'),
+        el('ul',{class:'scroll-list compact'},revoked.map(user=>el('li',{},user.name+' · '+(roleLabels[user.role] || user.role))))) : null));
 }

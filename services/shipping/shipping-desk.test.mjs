@@ -40,3 +40,55 @@ test('sessions, named roles, revisions, safe retries, and immediate staff revoca
   env.SHIPPING_OWNER_HASH=await digest(randomBytes(32).toString('base64url'));
   assert.equal((await call('state','GET',admin)).status,401);
 });
+
+test('sessions last 30 days, renew on use, and a reissued link replaces the old one',async()=>{
+  const key=randomBytes(32).toString('base64url'), oldKey=randomBytes(32).toString('base64url'), newKey=randomBytes(32).toString('base64url');
+  const env={SHIPPING_OWNER_HASH:await digest(key)};
+  const desk=new ShippingDesk({storage:store()},env);
+  const call=(path,method,session,data,extra={})=>desk.fetch(new Request('https://desk.test/shipping/api/'+path,{
+    method,headers:{Cookie:session || '', 'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined
+  }));
+  const login=async key=>(await call('session','POST',null,{key})).headers.get('Set-Cookie')?.split(';')[0];
+  const update=(session,revision,action,data)=>call('action','POST',session,{action,data},{'If-Match':String(revision),'Idempotency-Key':crypto.randomUUID()});
+  const loginResponse=await call('session','POST',null,{key});
+  assert.match(loginResponse.headers.get('Set-Cookie'),/Max-Age=2592000/);
+  const admin=loginResponse.headers.get('Set-Cookie').split(';')[0];
+  // A fresh session is not rewritten on every request.
+  assert.equal((await call('state','GET',admin)).headers.get('Set-Cookie'),null);
+  // Two days later the next visit pushes the expiry out again.
+  const realNow=Date.now;
+  try {
+    Date.now=()=>realNow()+2*86400000;
+    const renewed=await call('state','GET',admin);
+    assert.equal(renewed.status,200);
+    assert.match(renewed.headers.get('Set-Cookie'),/Max-Age=2592000/);
+    Date.now=()=>realNow()+31*86400000;
+    assert.equal((await call('state','GET',admin)).status,200);
+    Date.now=()=>realNow()+70*86400000;
+    assert.equal((await call('state','GET',admin)).status,401);
+  } finally {Date.now=realNow;}
+  const owner=await login(key);
+  const created=await (await update(owner,0,'access.create',{name:'Bench 2',role:'shipping',digest:await digest(oldKey)})).json();
+  const bench=await login(oldKey);
+  assert.equal((await update(bench,created.revision,'access.reissue',{id:created.id,digest:await digest(newKey)})).status,403);
+  const reissued=await update(owner,created.revision,'access.reissue',{id:created.id,digest:await digest(newKey)});
+  assert.equal(reissued.status,200);
+  assert.equal((await call('state','GET',bench)).status,401);
+  assert.equal(await login(oldKey),undefined);
+  const fresh=await login(newKey);
+  assert.equal((await (await call('state','GET',fresh)).json()).actor.name,'Bench 2');
+  // Customer service renews both cookies, each on its own path.
+  const serviceKey=randomBytes(32).toString('base64url');
+  const rev=(await (await call('state','GET',owner)).json()).revision;
+  assert.equal((await update(owner,rev,'access.create',{name:'Desk 3',role:'service',digest:await digest(serviceKey)})).status,200);
+  const serviceLogin=await desk.fetch(new Request('https://desk.test/customer-service/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:serviceKey})}));
+  const serviceCookie=serviceLogin.headers.getSetCookie().find(c=>c.startsWith('__Secure-customer_service_session=')).split(';')[0];
+  try {
+    Date.now=()=>realNow()+3*86400000;
+    const renewed=await desk.fetch(new Request('https://desk.test/customer-service/api/state',{headers:{Cookie:serviceCookie}}));
+    assert.equal(renewed.status,200);
+    const cookies=renewed.headers.getSetCookie();
+    assert.ok(cookies.some(c=>/^__Secure-shipping_session=.*Path=\/shipping\/.*Max-Age=2592000/.test(c)));
+    assert.ok(cookies.some(c=>/^__Secure-customer_service_session=.*Path=\/customer-service\/.*Max-Age=2592000/.test(c)));
+  } finally {Date.now=realNow;}
+});

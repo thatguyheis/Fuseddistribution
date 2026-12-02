@@ -11,7 +11,9 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
 const serviceCookie = '__Secure-customer_service_session';
-const lifetime = 12 * 60 * 60;
+// Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
+const lifetime = 30 * 24 * 60 * 60;
+const renewAfter = 24 * 60 * 60 * 1000;
 function problem(status,message) {return Object.assign(new Error(message),{status});}
 export function digest(text) {
   return crypto.subtle.digest('SHA-256',encoder.encode(text)).then(bytes=>
@@ -70,6 +72,30 @@ export class ShippingDesk {
     const actor=row && this.identity(row.credential);
     return actor?.id===row?.staffId ? actor : null;
   }
+  renew(hash,token,actor) {
+    const row=this.one('SELECT expires FROM sessions WHERE hash=?',hash);
+    if (!row || row.expires-Date.now()>lifetime*1000-renewAfter) return null;
+    this.sql.exec('UPDATE sessions SET expires=? WHERE hash=?',Date.now()+lifetime*1000,hash);
+    const headers=new Headers();
+    headers.append('Set-Cookie',cookie(token,lifetime));
+    if (canUseService(actor)) headers.append('Set-Cookie',cookie(token,lifetime,true));
+    return headers;
+  }
+  state(isService,actor) {
+    if (isService) {
+      const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
+      return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
+    }
+    const staff=actor.role==='owner' ? this.sql.exec('SELECT id,name,role,revoked FROM staff ORDER BY revoked,name').toArray() : [];
+    if (actor.role==='trader') {
+      const {orders,lines,shows,cases}=ordersState(this.sql);
+      return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
+        orders:orders.map(({id,channel,ref,showId,due,status,settlement})=>({id,channel,ref,showId,due,status,settlement})),
+        activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false}});
+    }
+    const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
+    return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
+  }
   async login(request,isService) {
     const body=await readJSON(request,500);
     if (!tokenFormat.test(body?.key || '')) throw problem(403,'Invalid invitation.');
@@ -100,6 +126,14 @@ export class ShippingDesk {
       this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
       return {id:data.id};
     }
+    if (action==='access.reissue') {
+      if (!uuid.test(data.id || '') || !/^[a-f0-9]{64}$/.test(data.digest || '')) throw problem(400,'Choose a staff member to reissue.');
+      if (!this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
+      if (this.one('SELECT id FROM staff WHERE digest=?',data.digest)) throw problem(409,'Generate a new link and try again.');
+      this.sql.exec('UPDATE staff SET digest=? WHERE id=?',data.digest,data.id);
+      this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
+      return {id:data.id};
+    }
   }
   change(action,data,actor,expected,requestId,fingerprint) {
     return this.store.transactionSync(()=>{
@@ -112,7 +146,7 @@ export class ShippingDesk {
       const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
       if (!result) throw problem(400,'Unknown shipping action.');
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
-      const note=String(action==='access.create'?data.name:action==='order.import'?'Settlement import':'').slice(0,110);
+      const note=String(action==='access.create'?data.name:action==='access.reissue'?'New link issued':action==='order.import'?'Settlement import':'').slice(0,110);
       this.sql.exec('INSERT INTO activity(at,actor,action,subject,note) VALUES(?,?,?,?,?)',new Date().toISOString(),actor.name,action,subject,note);
       const reply={...result,revision:this.revision()};
       this.sql.exec('DELETE FROM requests WHERE at<?',Date.now()-7*86400000);
@@ -151,20 +185,11 @@ export class ShippingDesk {
       }
       if (path===api+'session' && method==='GET') return Response.json({actor});
       if (!isService && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
-      if (isService && path===api+'state' && method==='GET') {
-        const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
-        return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
-      }
-      if (path==='/shipping/api/state' && method==='GET') {
-        const staff=actor.role==='owner' ? this.sql.exec('SELECT id,name,role,revoked FROM staff ORDER BY revoked,name').toArray() : [];
-        if (actor.role==='trader') {
-          const {orders,lines,shows,cases}=ordersState(this.sql);
-          return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
-            orders:orders.map(({id,channel,ref,showId,due,status,settlement})=>({id,channel,ref,showId,due,status,settlement})),
-            activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false}});
-        }
-        const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
-        return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
+      if (path===api+'state' && method==='GET') {
+        const response=this.state(isService,actor);
+        const renewed=this.renew(hash,token,actor);
+        if (renewed) for (const value of renewed.getSetCookie()) response.headers.append('Set-Cookie',value);
+        return response;
       }
       const evidence=path.match(/^\/shipping\/api\/evidence\/([a-f0-9-]{36})$/i);
       if (method==='GET' && evidence) return readEvidence(this.sql,evidence[1],actor);
