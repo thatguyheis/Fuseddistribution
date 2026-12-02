@@ -1,6 +1,6 @@
 # Fused Dashboard
 
-The Fused Dashboard has two parts: the **Fused Shipping Dashboard** at `/shipping/` and the **Fused Customer Service Dashboard** at `/customer-service/`.
+The Fused Dashboard has three parts: the **Fused Shipping Dashboard** at `/shipping/`, the **Fused Customer Service Dashboard** at `/customer-service/` and the **Fused Trader Dashboard** at `/traders/`. Each has its own sign-in page, cookie and API namespace over one shared store. The owner link works on all three (`/traders/login#<owner key>`); anyone signed into shipping with access can open the others without a second link.
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
@@ -30,6 +30,6 @@ Run the tests with `node --test services/shipping/*.test.mjs services/customer-s
 
 ## Spot & add-ons (traders)
 
-Owner and Trader roles get a **Spot & add-ons** page. It reads the site's daily silver and gold spot from `/api/spot` (one snapshot per day; anyone can type their own price), and quotes common coins by fine metal weight. Each person sets their own % over spot (default 10%), saved on their device; any coin can have its own %. The call list shows paid live auction buyers whose parcel has not shipped, plus past buyers for later catalogue emails. Buyer references are IDs only; contact details stay on the auction platform.
+The **Fused Trader Dashboard** (`/traders/`, owner and Trader roles; trader links open it directly) has Quotes, Call list, Inventory and Sales. It reads the site's daily silver and gold spot from `/api/spot` (one snapshot per day; anyone can type their own price), and quotes common coins by fine metal weight. Each person sets their own % over spot (default 10%), saved on their device; any coin can have its own %. The call list shows paid live auction buyers whose parcel has not shipped, plus past buyers for later catalogue emails. Buyer references are IDs only; contact details stay on the auction platform.
 
 Trader inventory (`trader_stock`) is separate from giveaway inventory. **Sell as add-on** records a sale on an open parcel and holds the units. Shipping sees it on the order as awaiting payment. The owner or Data entry confirms payment under Buyer add-ons, which adds the coin to the packing list and deducts trader stock.

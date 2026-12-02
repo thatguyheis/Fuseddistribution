@@ -2,7 +2,7 @@ import {el} from './ui.client.js';
 import {renderAccess} from './access.client.js';
 import {casePhotos} from './evidence.client.js';
 import {renderAddons,renderInventory} from './inventory.client.js';
-import {renderTrader,renderTraderPayments,saleDisplayStatus,coinName} from './trader.client.js';
+import {renderTraderPayments,saleDisplayStatus,coinName} from './trader.client.js';
 
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
@@ -21,11 +21,11 @@ let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
 const canOffice=()=>['office','owner'].includes(state.actor.role);
 const canShip=()=>['owner','office','shipping'].includes(state.actor.role);
 const views={
-  owner:['today','orders','cases','spot','inventory','shows','addons','access'],
+  owner:['today','orders','cases','inventory','shows','addons','access'],
   office:['today','orders','cases','inventory','shows','addons'],
   shipping:['today','orders','cases','inventory','shows'],
   host:['today','orders','cases','inventory','shows'],
-  trader:['spot','orders','cases','shows']
+  trader:['orders','cases','shows']
 };
 const allowed=key=>views[state.actor.role]?.includes(key);
 function human(v){return v?String(v).replace(/^./,s=>s.toUpperCase()):'—';}
@@ -112,6 +112,7 @@ function navLink(key){
 function renderNav(){
   const keys=views[state.actor.role];
   const links=keys.map(navLink);
+  if(['owner','trader'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/traders/','aria-label':'Trader Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Trader Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Traders')));
   if(canOffice())links.push(el('a',{class:'nav-link nav-out',href:'/customer-service/','aria-label':'Customer service'},el('span',{class:'nav-full','aria-hidden':'true'},'Customer service'),el('span',{class:'nav-short','aria-hidden':'true'},'Service')));
   const split=links.length>4?3:links.length;
   const primary=el('div',{class:'nav-group primary'},links.slice(0,split));
@@ -341,7 +342,7 @@ function render(){
   if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
   else{
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
-    ({inventory:renderInventory,addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess,spot:renderTrader})[tab](content,state,api);
+    ({inventory:renderInventory,addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);
   }
   document.title=tabs[tab]+' | Fused Shipping Dashboard';
 }

@@ -12,6 +12,15 @@ const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
 const serviceCookie = '__Secure-customer_service_session';
+const traderCookie = '__Secure-trader_session';
+// Three dashboards share one store and session table. Each has its own path, cookie and API namespace.
+const desks = {
+  shipping:{api:'/shipping/api/',path:'/shipping/',cookie:sessionCookie},
+  service:{api:'/customer-service/api/',path:'/customer-service/',cookie:serviceCookie},
+  trader:{api:'/traders/api/',path:'/traders/',cookie:traderCookie}
+};
+export function canUseTrader(actor) {return ['owner','trader'].includes(actor?.role);}
+function deskFor(path) {return path.startsWith(desks.service.api) ? 'service' : path.startsWith(desks.trader.api) ? 'trader' : 'shipping';}
 // Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
 const lifetime = 30 * 24 * 60 * 60;
 const renewAfter = 24 * 60 * 60 * 1000;
@@ -24,9 +33,8 @@ function randomKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 }
-function cookie(value,age,service=false) {
-  const path=service ? '/customer-service/' : '/shipping/';
-  return (service ? serviceCookie : sessionCookie)+'='+value+'; Path='+path+'; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
+function cookie(value,age,desk='shipping') {
+  return desks[desk].cookie+'='+value+'; Path='+desks[desk].path+'; HttpOnly; Secure; SameSite=Strict; Max-Age='+age;
 }
 function readCookie(request,key) {
   const pair=(request.headers.get('Cookie') || '').split(';').find(v=>v.trimStart().startsWith(key+'='));
@@ -79,11 +87,19 @@ export class ShippingDesk {
     this.sql.exec('UPDATE sessions SET expires=? WHERE hash=?',Date.now()+lifetime*1000,hash);
     const headers=new Headers();
     headers.append('Set-Cookie',cookie(token,lifetime));
-    if (canUseService(actor)) headers.append('Set-Cookie',cookie(token,lifetime,true));
+    if (canUseService(actor)) headers.append('Set-Cookie',cookie(token,lifetime,'service'));
+    if (canUseTrader(actor)) headers.append('Set-Cookie',cookie(token,lifetime,'trader'));
     return headers;
   }
-  state(isService,actor) {
-    if (isService) {
+  state(desk,actor) {
+    if (desk==='trader') {
+      const {orders,lines,shows}=ordersState(this.sql);
+      // Traders see buyer references (IDs only, never contact details) for the call list and add-ons.
+      return Response.json({revision:this.revision(),actor,lines:lines.map(({id,orderId,source,description,qty})=>({id,orderId,source,description,qty})),shows,
+        orders:orders.map(({id,channel,ref,showId,due,status,settlement,buyerRef})=>({id,channel,ref,showId,due,status,settlement,buyerRef})),
+        ...traderState(this.sql,actor)});
+    }
+    if (desk==='service') {
       const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
       return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
     }
@@ -99,17 +115,18 @@ export class ShippingDesk {
     const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
     return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
   }
-  async login(request,isService) {
+  async login(request,desk) {
     const body=await readJSON(request,500);
     if (!tokenFormat.test(body?.key || '')) throw problem(403,'Invalid invitation.');
     const credential=await digest(body.key), token=randomKey(), hash=await digest(token);
     const actor=this.identity(credential);
-    if (!actor || (isService && !canUseService(actor))) throw problem(403,'Invalid link for this dashboard.');
+    if (!actor || (desk==='service' && !canUseService(actor)) || (desk==='trader' && !canUseTrader(actor))) throw problem(403,'Invalid link for this dashboard.');
     this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
     this.sql.exec('INSERT INTO sessions VALUES(?,?,?,?)',hash,actor.id,credential,Date.now()+lifetime*1000);
     const headers=new Headers();
     headers.append('Set-Cookie',cookie(token,lifetime));
-    headers.append('Set-Cookie',canUseService(actor) ? cookie(token,lifetime,true) : cookie('',0,true));
+    headers.append('Set-Cookie',canUseService(actor) ? cookie(token,lifetime,'service') : cookie('',0,'service'));
+    headers.append('Set-Cookie',canUseTrader(actor) ? cookie(token,lifetime,'trader') : cookie('',0,'trader'));
     return new Response(null,{status:204,headers});
   }
   access(action,data,actor) {
@@ -160,16 +177,15 @@ export class ShippingDesk {
   async fetch(request) {
     try {
       const path=new URL(request.url).pathname, method=request.method;
-      const isService=path.startsWith('/customer-service/api/');
-      const api=isService ? '/customer-service/api/' : '/shipping/api/';
-      if(path===api+'session' && method==='POST') return await this.login(request,isService);
-      const token=readCookie(request,isService ? serviceCookie : sessionCookie);
+      const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader';
+      const api=desks[desk].api;
+      if(path===api+'session' && method==='POST') return await this.login(request,desk);
+      const token=readCookie(request,desks[desk].cookie);
       const hash=tokenFormat.test(token) ? await digest(token) : '';
       if(path===api+'session' && method==='DELETE') {
         this.sql.exec('DELETE FROM sessions WHERE hash=?',hash);
         const headers=new Headers();
-        headers.append('Set-Cookie',cookie('',0));
-        headers.append('Set-Cookie',cookie('',0,true));
+        for (const name of Object.keys(desks)) headers.append('Set-Cookie',cookie('',0,name));
         return new Response(null,{status:204,headers});
       }
       let body, fingerprint;
@@ -182,18 +198,24 @@ export class ShippingDesk {
       const actor=this.resolveSession(hash);
       if (!actor) throw problem(401,'Open your shipping invitation to sign in.');
       if (isService && !canUseService(actor)) throw problem(403,'Customer service access is required.');
+      if (isTrader && !canUseTrader(actor)) throw problem(403,'Trader access is required.');
       if (path==='/shipping/api/open-service' && method==='POST') {
         if (!canUseService(actor)) throw problem(403,'Customer service access is required.');
-        return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,true)}});
+        return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'service')}});
+      }
+      if (path==='/shipping/api/open-trader' && method==='POST') {
+        if (!canUseTrader(actor)) throw problem(403,'Trader access is required.');
+        return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'trader')}});
       }
       if (path===api+'session' && method==='GET') return Response.json({actor});
-      if (!isService && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
+      if (desk==='shipping' && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
       if (path===api+'state' && method==='GET') {
-        const response=this.state(isService,actor);
+        const response=this.state(desk,actor);
         const renewed=this.renew(hash,token,actor);
         if (renewed) for (const value of renewed.getSetCookie()) response.headers.append('Set-Cookie',value);
         return response;
       }
+      if (desk!=='shipping' && !body) throw problem(404,'Unknown request.');
       const evidence=path.match(/^\/shipping\/api\/evidence\/([a-f0-9-]{36})$/i);
       if (method==='GET' && evidence) return readEvidence(this.sql,evidence[1],actor);
       const carrier=path.match(/^\/shipping\/api\/orders\/([a-f0-9-]{36})\/carrier$/i);
@@ -209,7 +231,10 @@ export class ShippingDesk {
         }
       }
       if (body) {
-        if (isService!==body.action.startsWith('service.')) throw problem(403,'This action belongs to the other desk.');
+        // Each dashboard sends only its own actions. Payment confirmation for trader sales stays on shipping.
+        const own=isService ? body.action.startsWith('service.') : isTrader ? ['trader.sale','trader.stock','trader.decline'].includes(body.action) :
+          !body.action.startsWith('service.') && !['trader.sale','trader.stock'].includes(body.action);
+        if (!own) throw problem(403,'This action belongs to another dashboard.');
         const requestId=request.headers.get('Idempotency-Key'), expected=(request.headers.get('If-Match') || '').replace(/^"(\d+)"$/,'$1');
         if(!uuid.test(requestId || '') || !/^\d+$/.test(expected)) throw problem(400,'Missing change revision or request ID.');
         return Response.json(this.change(body.action,body.data,actor,expected,requestId,fingerprint));

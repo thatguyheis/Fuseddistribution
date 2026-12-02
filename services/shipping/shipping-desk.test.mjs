@@ -92,3 +92,35 @@ test('sessions last 30 days, renew on use, and a reissued link replaces the old 
     assert.ok(cookies.some(c=>/^__Secure-customer_service_session=.*Path=\/customer-service\/.*Max-Age=2592000/.test(c)));
   } finally {Date.now=realNow;}
 });
+
+test('the trader dashboard has its own cookie, API and actions; owner and traders only',async()=>{
+  const ownerKey=randomBytes(32).toString('base64url'), traderKey=randomBytes(32).toString('base64url'), shipKey=randomBytes(32).toString('base64url');
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey)});
+  const call=(path,method='GET',cookie='',data,extra={})=>desk.fetch(new Request('https://desk.test'+path,{method,headers:{Cookie:cookie,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined}));
+  const cookies=res=>Object.fromEntries(res.headers.getSetCookie().map(c=>c.split(';')[0].split('=')).filter(([,v])=>v));
+  const ownerLogin=await call('/traders/api/session','POST','',{key:ownerKey});
+  assert.equal(ownerLogin.status,204);
+  assert.ok(ownerLogin.headers.getSetCookie().some(c=>/^__Secure-trader_session=.+Path=\/traders\//.test(c)));
+  const owner=cookies(ownerLogin);
+  const ownerTrader='__Secure-trader_session='+owner['__Secure-trader_session'], ownerShip='__Secure-shipping_session='+owner['__Secure-shipping_session'];
+  let state=await (await call('/traders/api/state','GET',ownerTrader)).json();
+  assert.ok(state.bullion.length>10);assert.ok(Array.isArray(state.traderStock));
+  const change=(path,cookie,action,data)=>call(path,'POST',cookie,{action,data},{'If-Match':String(state.revision),'Idempotency-Key':crypto.randomUUID()});
+  assert.equal((await change('/shipping/api/action',ownerShip,'access.create',{name:'Rae',role:'trader',digest:await digest(traderKey)})).status,200);
+  state=await (await call('/traders/api/state','GET',ownerTrader)).json();
+  assert.equal((await change('/shipping/api/action',ownerShip,'access.create',{name:'Bench',role:'shipping',digest:await digest(shipKey)})).status,200);
+  state=await (await call('/traders/api/state','GET',ownerTrader)).json();
+  // Shipping staff cannot sign in to the trader dashboard.
+  assert.equal((await call('/traders/api/session','POST','',{key:shipKey})).status,403);
+  const rae=cookies(await call('/traders/api/session','POST','',{key:traderKey}));
+  const raeTrader='__Secure-trader_session='+rae['__Secure-trader_session'];
+  // Trader stock changes only from the trader dashboard; shipping actions are refused there.
+  assert.equal((await change('/traders/api/action',raeTrader,'trader.stock',{coinKey:'ag-1oz',onHand:5,bin:'T1'})).status,200);
+  state=await (await call('/traders/api/state','GET',raeTrader)).json();
+  assert.equal(state.traderStock[0].onHand,5);
+  assert.equal((await change('/traders/api/action',raeTrader,'show.save',{id:'X',channel:'auction',name:'X',host:'X'})).status,403);
+  assert.equal((await change('/shipping/api/action',ownerShip,'trader.stock',{coinKey:'ag-1oz',onHand:9,bin:''})).status,403);
+  // An owner signed into shipping can open the trader dashboard without a second link.
+  const bridge=await call('/shipping/api/open-trader','POST',ownerShip);
+  assert.equal(bridge.status,204);assert.match(bridge.headers.get('Set-Cookie'),/^__Secure-trader_session=.+Path=\/traders\//);
+});

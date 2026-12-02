@@ -35,7 +35,7 @@ export function saleDisplayStatus(sale,state){
 }
 export function coinName(state,key){return (state.bullion||[]).find(c=>c.key===key)?.name||key;}
 
-export function renderTrader(container,state,api){
+export function renderTrader(container,state,api,section='quotes'){
   const {el,act,notify,fail,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select}=api;
   const prefs=loadPrefs(state.actor);
   const stock=new Map((state.traderStock||[]).map(s=>[s.coinKey,s]));
@@ -184,27 +184,32 @@ export function renderTrader(container,state,api){
       st==='offered'?button('Cancel sale',async ev=>{ev.currentTarget.disabled=true;try{await act('trader.decline',{id:s.id});notify('Sale cancelled. Stock released.');}catch(e){fail(e);}},'plain'):(s.actor||'')];
   });
 
-  container.append(
-    el('section',{class:'panel stack'},
-      el('div',{class:'panel-head'},el('h2',{},'Spot price'),button('Refresh spot',async()=>{spotFeed=null;await loadSpot();renderSpot();recalc();},'secondary')),
-      el('p',{class:'muted compact'},'Daily silver and gold spot from fuseddistribution.com. Type a price to quote from your own number instead.'),
-      spotBox),
-    el('section',{class:'panel stack'},
-      el('div',{class:'panel-head'},el('h2',{},'Quick quotes'),
-        el('label',{class:'field premium-field'},'My % over spot',el('div',{class:'pct-cell'},premium,el('span',{'aria-hidden':'true'},'%')))),
-      el('p',{class:'muted compact'},'Your % covers fees and commission. It is saved on this device just for you. Set a different % on any coin to override it.'),
-      calc),
-    panel('Call list: open live auction parcels',
+  const sections={
+    quotes:()=>[
+      el('section',{class:'panel stack'},
+        el('div',{class:'panel-head'},el('h2',{},'Spot price'),button('Refresh spot',async()=>{spotFeed=null;await loadSpot();renderSpot();recalc();},'secondary')),
+        el('p',{class:'muted compact'},'Daily silver and gold spot from fuseddistribution.com. Type a price to quote from your own number instead.'),
+        spotBox),
+      el('section',{class:'panel stack'},
+        el('div',{class:'panel-head'},el('h2',{},'Quick quotes'),
+          el('label',{class:'field premium-field'},'My % over spot',el('div',{class:'pct-cell'},premium,el('span',{'aria-hidden':'true'},'%')))),
+        el('p',{class:'muted compact'},'Your % covers fees and commission. It is saved on this device just for you. Set a different % on any coin to override it.'),
+        calc)],
+    calls:()=>[panel('Open live auction parcels',
       el('p',{class:'muted compact'},'Paid live auction buyers whose parcel has not shipped. An add-on goes in the same box. Look up their contact details on the auction platform.'),
-      callRows.length?table(['Buyer','Show','Won','Ships','Add-ons',''],callRows):empty('No open live auction parcels','Buyers appear here when a paid live auction sale is imported.'),
-      past.length?el('details',{},el('summary',{},'Past live auction buyers ('+past.length+')'),
+      callRows.length?table(['Buyer','Show','Won','Ships','Add-ons',''],callRows):empty('No open live auction parcels','Buyers appear here when a paid live auction sale is imported.')),
+      panel('Past live auction buyers',
         el('p',{class:'muted compact'},'Parcels already shipped. Kept for catalogue offers by email later.'),
-        table(['Buyer','Orders','Items won'],past.map(p=>[p.buyer,p.orders.join(', '),el('small',{},p.items.slice(0,4).join(', ')+(p.items.length>4?' +'+(p.items.length-4)+' more':''))]))):null),
-    panel('Trader inventory',
+        past.length?table(['Buyer','Orders','Items won'],past.map(p=>[p.buyer,p.orders.join(', '),el('small',{},p.items.slice(0,4).join(', ')+(p.items.length>4?' +'+(p.items.length-4)+' more':''))])):empty('No past buyers yet'))],
+    stock:()=>[panel('Trader inventory',
       el('p',{class:'muted compact'},'Separate from giveaway inventory. Units in an unpaid add-on are held until payment or cancellation.'),
-      table(['Coin','On hand','Held','Available','Bin',''],stockRows)),
-    panel('Add-on sales',recent.length?table(['Buyer','Coin','Price','Total','Status',''],recent):empty('No add-on sales yet','Use Sell as add-on on any coin.'))
-  );
+      table(['Coin','On hand','Held','Available','Bin',''],stockRows))],
+    sales:()=>[panel('Add-on sales',
+      el('p',{class:'muted compact'},'Shipping sees each sale on the order. The owner or Data entry confirms payment on the Shipping Dashboard, which puts it on the packing list.'),
+      recent.length?table(['Buyer','Coin','Price','Total','Status',''],recent):empty('No add-on sales yet','Use Sell as add-on on any coin in Quotes.'))]
+  };
+  container.append(...(sections[section]||sections.quotes)());
+  // Quotes need the calculator rows even when another section is shown (Sell add-on from the call list).
   renderSpot();recalc();
   if(!spotFeed)loadSpot().then(()=>{renderSpot();recalc();});
 }

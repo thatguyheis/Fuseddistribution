@@ -1,7 +1,8 @@
 const message=document.getElementById('message');
 const save=document.getElementById('save');
 const service=location.pathname.startsWith('/customer-service/');
-const base=service ? '/customer-service/' : '/shipping/';
+const traders=location.pathname.startsWith('/traders/');
+const base=service ? '/customer-service/' : traders ? '/traders/' : '/shipping/';
 const key=location.hash.slice(1);
 
 // The personal link is the permanent way back in. After the first sign-in on a device,
@@ -42,9 +43,9 @@ if(key){
     let saved=false;try{saved=localStorage.getItem(flag)==='1';}catch{}
     if(saved)location.replace(base);else offerSave(link,flag);
   }catch(error){message.textContent=error.message;}
-}else if(service && location.pathname===base){
-  // Staff already signed into shipping can open customer service without a second link.
-  try{const bridge=await fetch('/shipping/api/open-service',{method:'POST'});if(bridge.ok)location.replace(base);}catch{}
+}else if((service || traders) && location.pathname===base){
+  // Staff already signed into shipping can open customer service or the trader dashboard without a second link.
+  try{const bridge=await fetch(service?'/shipping/api/open-service':'/shipping/api/open-trader',{method:'POST'});if(bridge.ok)location.replace(base);}catch{}
 }else if(location.pathname.endsWith('/login')){
   document.getElementById('open').hidden=false;
 }
