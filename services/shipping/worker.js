@@ -13,11 +13,12 @@ import evidence from './evidence.client.js';
 import login from './login.html';
 import loginClient from './login.client.js';
 import loginCss from './login.css';
+import caLogo from './ca-logo.png';
 export {ShippingDesk} from './shipping-desk.js';
 
 const commonAssets=[
   ['ui.client.js',[ui,'text/javascript']],['desk.css',[css,'text/css']],
-  ['login.css',[loginCss,'text/css']],['login.client.js',[loginClient,'text/javascript']]
+  ['login.css',[loginCss,'text/css']],['ca-logo.png',[caLogo,'image/png']],['login.client.js',[loginClient,'text/javascript']]
 ];
 const serviceAssets=new Map([...commonAssets,['service.css',[serviceCss,'text/css']],
   ['app.client.js',[serviceApp,'text/javascript']],['service.client.js',[serviceClient,'text/javascript']]]);
@@ -40,7 +41,7 @@ function secure(response) {
   return out;
 }
 function page(body,type='text/html',status=200) {
-  return new Response(body,{status,headers:{'Content-Type':type+'; charset=utf-8'}});
+  return new Response(body,{status,headers:{'Content-Type':type.startsWith('image/')?type:type+'; charset=utf-8'}});
 }
 async function route(request,env) {
   const url=new URL(request.url), path=url.pathname,method=request.method;

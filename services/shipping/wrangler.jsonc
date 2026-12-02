@@ -12,5 +12,5 @@
   ],
   "durable_objects": { "bindings": [{ "name": "SHIPPING", "class_name": "ShippingDesk" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShippingDesk"] }],
-  "rules": [{ "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }]
+  "rules": [{ "type": "Data", "globs": ["**/*.png"], "fallthrough": true }, { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }]
 }

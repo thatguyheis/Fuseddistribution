@@ -72,7 +72,8 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 
 .workspace { min-width: 0; }
 .top { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(18px, 4vw, 56px); background: var(--paper); border-bottom: 1px solid var(--line); }
-.org { font-family: var(--serif); font-weight: 700; font-size: 15px; }
+.org { display: flex; align-items: center; }
+.client-logo { display: block; height: 42px; width: auto; mix-blend-mode: multiply; }
 .user { display: flex; align-items: center; gap: 14px; font-size: 13px; min-width: 0; }
 .user span { color: var(--muted); overflow-wrap: anywhere; }
 main { max-width: 1480px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 56px) 70px; }
@@ -206,8 +207,8 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
   .rail .brand { padding: 0; font-size: 19px; gap: 8px; }
   .rail .mark { transform: scale(.78); transform-origin: left center; width: 26px; }
   .brand-sub { display: none; }
-  .desk-name { display: none; }
-  .rail-foot, .org { display: none; }
+  .desk-name { margin: 0; font-size: 10px; color: var(--gold); }
+  .rail-foot { display: none; }
 
   /* Bottom tab bar */
   .rail nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 2px; padding: 6px max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); background: var(--night); border-top: 1px solid var(--night-line); }
@@ -225,11 +226,11 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
   .nav-group.extra .nav-link { min-height: 48px; border-left: 0; }
   .nav-link.nav-out { margin: 0; border-top: 0; padding-top: 10px; border-radius: 8px; }
 
-  /* Name and sign out sit inside the black top bar instead of a second white bar. */
-  .top { position: fixed; top: 0; right: 0; z-index: 16; min-height: 0; height: 54px; padding: 0 max(14px, env(safe-area-inset-right)) 0 0; background: transparent; border: 0; }
-  .user { gap: 10px; font-size: 12px; }
-  .user span { color: var(--chrome-muted); max-width: 40vw; }
-  .top .plain { color: var(--gold); min-height: 44px; }
+  /* Cream client bar: Coins & Auctions logo, name and sign out. */
+  .top { min-height: 0; padding: 4px max(14px, env(safe-area-inset-right)) 4px max(14px, env(safe-area-inset-left)); }
+  .client-logo { height: 34px; }
+  .user { gap: 8px; font-size: 12px; }
+  .user span { max-width: 34vw; }
   .rail { min-height: 54px; }
   main { padding: 18px 12px 40px; }
   .page-head { margin-bottom: 14px; align-items: flex-start; }

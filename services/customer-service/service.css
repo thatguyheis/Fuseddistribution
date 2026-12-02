@@ -7,7 +7,7 @@
 .service-top .secondary { background: transparent; color: var(--cream); border-color: rgba(240, 236, 228, .35); }
 .service-top .secondary:hover:not(:disabled) { background: var(--night-2); border-color: var(--gold); }
 .service-app main { width: 100%; max-width: 1420px; margin: auto; padding: 30px clamp(14px, 4vw, 56px) 60px; }
-.service-org { margin: 0 0 6px; color: var(--gold-dark); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.service-app .page-head .client-logo { height: 44px; margin-bottom: 10px; }
 .service-app .page-head { align-items: center; }
 .service-app .skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 #sync-status { margin: 0 0 12px; }
@@ -67,7 +67,7 @@
   .service-app main { padding: 14px 12px max(24px, env(safe-area-inset-bottom)); }
   .service-app .page-head { gap: 6px; margin-bottom: 12px; }
   .service-app .page-head h1 { font-size: clamp(25px, 7vw, 32px); }
-  .service-org { font-size: 11px; }
+  .service-app .page-head .client-logo { height: 34px; margin-bottom: 6px; }
   .service-app .page-head button, .sc-workspace button, .sc-dialog button { min-height: 44px; }
   #service-content { gap: 10px; }
 
