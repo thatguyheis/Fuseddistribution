@@ -6,7 +6,7 @@ import {renderAddons,renderInventory} from './inventory.client.js';
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
 const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'};
-const roles={owner:'Owner',office:'Back office',shipping:'Shipping',host:'Live sales',service:'Customer service',trader:'Trader'};
+const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Live sales',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access'};
@@ -142,7 +142,7 @@ function showToday(){
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
   view.append(el('div',{class:'stats'},counts.map(([label,count])=>el('div',{class:'stat'},el('span',{},label),el('strong',{},count)))));
   const work=orders.filter(o=>['ready','packed'].includes(o.status));
-  const q=panel('Outbound queue',work.length?table(['Order','Source / show','Ship by','Packing status','Tracking'],work.slice(0,12).map(orderRow)):empty('No parcels waiting to ship',canOffice()?'Import a settled sale or enter a packing line to start the queue.':'Orders appear here when back office imports a settlement.'));
+  const q=panel('Outbound queue',work.length?table(['Order','Source / show','Ship by','Packing status','Tracking'],work.slice(0,12).map(orderRow)):empty('No parcels waiting to ship',canOffice()?'Import a settled sale or enter a packing line to start the queue.':'Orders appear here when data entry imports a settlement.'));
   q.append(el('div',{class:'actions'},canOffice()?button('Import settlement',importDialog):null,button('View all orders',()=>navigate('orders'),'secondary')));
   const e=panel('Exceptions to follow up',issues.length?table(['Case','Order','Next action / owner','Due','Status'],issues.slice(0,6).map(issueRow)):empty('No open exceptions','Report a problem from its order to assign follow-up.'));
   view.append(el('div',{class:'stack'},q,e));
@@ -161,7 +161,7 @@ function orderPage(){
       const show=state.shows.find(s=>s.id===o.showId);
       return [o.ref,...(state.actor.role==='trader'?[]:[o.tracking,o.buyerRef]),show?.name,show?.host,...state.lines.filter(l=>l.orderId===o.id).map(l=>[l.lot,l.sku,l.bin,l.description].join(' '))].join(' ').toLowerCase().includes(key);
     });
-    results.replaceChildren(list.length?table(['Order','Source / show','Ship by','Packing status',...(state.actor.role==='trader'?[]:['Tracking'])],list.map(orderRow)):empty(state.orders.length?'No matching orders':'No orders yet',state.orders.length?'Change a filter or search term.':canOffice()?'Add the first packing line or import an authorized settlement.':'Back office can add orders from an authorized settlement.'));
+    results.replaceChildren(list.length?table(['Order','Source / show','Ship by','Packing status',...(state.actor.role==='trader'?[]:['Tracking'])],list.map(orderRow)):empty(state.orders.length?'No matching orders':'No orders yet',state.orders.length?'Change a filter or search term.':canOffice()?'Add the first packing line or import an authorized settlement.':'Data entry can add orders from an authorized settlement.'));
   }
   query.oninput=()=>{f.text=query.value;fill();};ch.onchange=()=>{f.channel=ch.value;fill();};st.onchange=()=>{f.status=st.value;fill();};
   view.append(el('section',{class:'panel'},el('div',{class:'toolbar'},field('Search orders',query),field('Channel',ch),field('Packing status',st)),results));fill();
@@ -306,7 +306,7 @@ function showForm(s){
   ],'Save show',async d=>{await act('show.save',d);return 'Show roster saved.';});
 }
 function showsPage(){
-  view.append(head(tabs.shows,canOffice()?button('Add a show',()=>showForm()):null),panel('Show roster',state.shows.length?table(['Show','Channel','Host / cohosts','Fulfillment contact',''],state.shows.map(s=>[el('div',{},el('strong',{},s.name),el('small',{},s.id)),channels[s.channel],el('div',{},s.host,el('small',{},s.cohosts||'')),s.contact||'—',canOffice()?button('Edit',()=>showForm(s),'plain'):null])):empty('No shows in the roster',canOffice()?'Add the show reference and the host who can clarify lots.':'Show hosts and contacts appear here once entered by back office.')));
+  view.append(head(tabs.shows,canOffice()?button('Add a show',()=>showForm()):null),panel('Show roster',state.shows.length?table(['Show','Channel','Host / cohosts','Fulfillment contact',''],state.shows.map(s=>[el('div',{},el('strong',{},s.name),el('small',{},s.id)),channels[s.channel],el('div',{},s.host,el('small',{},s.cohosts||'')),s.contact||'—',canOffice()?button('Edit',()=>showForm(s),'plain'):null])):empty('No shows in the roster',canOffice()?'Add the show reference and the host who can clarify lots.':'Show hosts and contacts appear here once entered by data entry.')));
 }
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}

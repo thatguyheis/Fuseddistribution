@@ -58,7 +58,7 @@ export function renderInventory(container,state,api) {
   const labels={awarded:'Awaiting claim',issued:'Issued to packing',unclaimed:'Unclaimed'};
   const stockPanel=block('Stock on hand',table(['SKU and product','Bin','On hand','Reserved','Available','Catalog price'],
     inventory.map(i=>[i.sku+' · '+i.name,i.bin,String(i.onHand),String(i.onHand-i.available),String(i.available),i.unitCents==null?'—':money(i.unitCents)]),
-    'Stock items appear here after back office adds a SKU and records an opening count.'));
+    'Stock items appear here after data entry adds a SKU and records an opening count.'));
   if(office) stockPanel.append(details('Add or edit a stock item', form('stock.save',[
     text('sku','SKU',80),text('name','Product name'),text('bin','Storage bin',80),
     el('label',{class:'field'},'Catalog price in USD (optional)',el('input',{type:'number',min:'0.01',max:'9999999.99',step:'0.01',name:'price'}))],'Save item')));

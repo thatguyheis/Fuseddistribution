@@ -176,7 +176,7 @@ function applySale(sql,row,actor) {
     const correctionKey = 'settlement:'+row.lineRef;
     const existing = first(sql,"SELECT detail FROM cases WHERE orderId=? AND caseKey=? ORDER BY rowid DESC LIMIT 1",id,correctionKey);
     if (existing?.detail !== mismatch) {
-      const caseId = caseRecord(sql,id,{kind:'packing',owner:'Back office',detail:mismatch,nextAction:'Reconcile the corrected invoice with the dispatched parcel.',due:new Date().toISOString(),blocking:false},actor,correctionKey);
+      const caseId = caseRecord(sql,id,{kind:'packing',owner:'Data entry',detail:mismatch,nextAction:'Reconcile the corrected invoice with the dispatched parcel.',due:new Date().toISOString(),blocking:false},actor,correctionKey);
       sql.exec('UPDATE cases SET detail=? WHERE id=?',mismatch,caseId);
     }
     return id;

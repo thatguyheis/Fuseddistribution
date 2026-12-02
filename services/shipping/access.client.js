@@ -1,4 +1,4 @@
-const roleLabels = {office:'Back office', shipping:'Shipping', host:'Live sales', service:'Customer service', trader:'Trader'};
+const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Live sales', service:'Customer service', trader:'Trader'};
 function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
