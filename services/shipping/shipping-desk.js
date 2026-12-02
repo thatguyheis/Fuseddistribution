@@ -3,6 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
+import {initTrader,traderState,handleTrader} from './trader.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
@@ -58,7 +59,7 @@ export class ShippingDesk {
       'CREATE INDEX IF NOT EXISTS requests_by_time ON requests(at)'
     ];
     for(const query of schema) this.sql.exec(query);
-    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);
+    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);initTrader(this.sql);
   }
   one(query,...args) {return this.sql.exec(query,...args).toArray()[0];}
   revision() {return this.one('SELECT coalesce(max(id),0) AS n FROM activity').n;}
@@ -90,11 +91,13 @@ export class ShippingDesk {
     if (actor.role==='trader') {
       const {orders,lines,shows,cases}=ordersState(this.sql);
       return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
-        orders:orders.map(({id,channel,ref,showId,due,status,settlement})=>({id,channel,ref,showId,due,status,settlement})),
-        activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false}});
+        // Traders see buyer references (IDs only, never contact details) for the call list and add-ons.
+        orders:orders.map(({id,channel,ref,showId,due,status,settlement,buyerRef})=>({id,channel,ref,showId,due,status,settlement,buyerRef})),
+        activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false},
+        ...traderState(this.sql,actor)});
     }
     const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
-    return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
+    return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
   }
   async login(request,isService) {
     const body=await readJSON(request,500);
@@ -143,7 +146,7 @@ export class ShippingDesk {
         return JSON.parse(receipt.reply);
       }
       if (expected!==String(this.revision())) throw problem(409,'Another team member changed the dashboard. Review the latest data and retry.');
-      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
+      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleTrader(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
       if (!result) throw problem(400,'Unknown shipping action.');
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
       const note=String(action==='access.create'?data.name:action==='access.reissue'?'New link issued':action==='order.import'?'Settlement import':'').slice(0,110);

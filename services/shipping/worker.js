@@ -10,6 +10,7 @@ import client from './desk.client.js';
 import inventory from './inventory.client.js';
 import access from './access.client.js';
 import evidence from './evidence.client.js';
+import trader from './trader.client.js';
 import login from './login.html';
 import loginClient from './login.client.js';
 import loginCss from './login.css';
@@ -25,7 +26,8 @@ const serviceAssets=new Map([...commonAssets,['service.css',[serviceCss,'text/cs
 const shippingAssets=new Map([...commonAssets,
   ['desk.client.js',[client,'text/javascript']],
   ['access.client.js',[access,'text/javascript']],['inventory.client.js',[inventory,'text/javascript']],
-  ['evidence.client.js',[evidence,'text/javascript']]
+  ['evidence.client.js',[evidence,'text/javascript']],
+  ['trader.client.js',[trader,'text/javascript']]
 ]);
 const policy={
   'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow, noarchive',

@@ -2,6 +2,7 @@ import {el} from './ui.client.js';
 import {renderAccess} from './access.client.js';
 import {casePhotos} from './evidence.client.js';
 import {renderAddons,renderInventory} from './inventory.client.js';
+import {renderTrader,renderTraderPayments,saleDisplayStatus,coinName} from './trader.client.js';
 
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
@@ -9,9 +10,9 @@ const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'
 const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Live sales',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
-const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access'};
+const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access',spot:'Spot & add-ons'};
 // Short labels for the phone tab bar.
-const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',access:'Team'};
+const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',access:'Team',spot:'Spot'};
 const columns='channel,ref,lineRef,description,qty,settlement,showId,buyerRef,due,sku,lot,bin';
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -20,11 +21,11 @@ let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
 const canOffice=()=>['office','owner'].includes(state.actor.role);
 const canShip=()=>['owner','office','shipping'].includes(state.actor.role);
 const views={
-  owner:['today','orders','cases','inventory','shows','addons','access'],
+  owner:['today','orders','cases','spot','inventory','shows','addons','access'],
   office:['today','orders','cases','inventory','shows','addons'],
   shipping:['today','orders','cases','inventory','shows'],
   host:['today','orders','cases','inventory','shows'],
-  trader:['orders','cases','shows']
+  trader:['spot','orders','cases','shows']
 };
 const allowed=key=>views[state.actor.role]?.includes(key);
 function human(v){return v?String(v).replace(/^./,s=>s.toUpperCase()):'—';}
@@ -86,7 +87,7 @@ async function act(action,data){
     return result;
   }finally{busy=false;}
 }
-const api={el,act,notify,fail,render,openDialog,closeDialog,button};
+const api={el,act,notify,fail,render,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select};
 const nav=$('nav');
 // Phone: the nav becomes a bottom tab bar. When a role has more than four views,
 // the first three stay on the bar and the rest open from "More".
@@ -141,10 +142,12 @@ function openHolds(id){return openCases().filter(c=>c.orderId===id&&c.blocking);
 function isReleased(o){return ['paid','prize'].includes(o.settlement);}
 function orderLabel(o){if(o.status==='ready'&&(!isReleased(o)||openHolds(o.id).length))return 'On hold';return statuses[o.status]||human(o.status);}
 function orderTone(o){return orderLabel(o)==='On hold'?'warn':o.status==='delivered'?'ok':'';}
+function pendingAddons(id){return (state.traderSales||[]).filter(s=>s.orderId===id&&saleDisplayStatus(s,state)==='offered');}
 function orderRow(o){
   const show=state.shows.find(s=>s.id===o.showId);
+  const pending=pendingAddons(o.id).length;
   return [button(o.ref,()=>openOrder(o.id),'plain'),el('div',{},channels[o.channel],show?el('small',{},show.name+' · '+show.host):null),
-    when(o.due),badge(orderLabel(o),orderTone(o)),...(state.actor.role==='trader'?[]:[o.tracking||'—'])];
+    when(o.due),el('div',{},badge(orderLabel(o),orderTone(o)),pending?el('small',{},pending+' add-on'+(pending>1?'s':'')+' awaiting payment'):null),...(state.actor.role==='trader'?[]:[o.tracking||'—'])];
 }
 function issueRow(c){
   const order=state.orders.find(o=>o.id===c.orderId);
@@ -266,6 +269,7 @@ function openOrder(id){
   if(events.length)tracker.append(table(['Event','Carrier note','Recorded'],events.map(t=>[human(t.event),t.detail||'—',when(t.createdAt)])));
   const content=el('div',{class:'stack'},meta,holds?el('p',{class:'message'},'Shipping hold. Resolve the blocking exception before dispatch.'):null,
     !isReleased(o)&&state.actor.role!=='trader'?el('p',{class:'message'},'Shipping is held for settlement: '+human(o.settlement)+'.'):null,
+    pendingAddons(id).length?el('div',{class:'message'},el('strong',{},'Add-on sold, awaiting payment. '),pendingAddons(id).map(s=>s.qty+' × '+coinName(state,s.coinKey)+' (sold by '+s.actor+')').join('; ')+'. It joins the packing list once payment is confirmed. Hold the parcel if it is about to ship.'):null,
     el('section',{class:'stack unit'},el('h3',{},'Packing list'),rows.length?table(['Picked','Item','Qty','Bin'],rows):empty('No packing lines'),tools),
     issues.length?el('section',{class:'stack unit'},el('h3',{},'Order exceptions'),table(['Case','Order','Next action / owner','Due','Status'],issues.map(issueRow))):null,state.actor.role==='trader'?null:tracker);
   const subjects=new Set([id,o.ref,...lines.map(l=>l.id),...issues.map(c=>c.id)]),recent=(state.activity||[]).filter(a=>subjects.has(a.subject));
@@ -337,7 +341,7 @@ function render(){
   if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
   else{
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
-    ({inventory:renderInventory,addons:renderAddons,access:renderAccess})[tab](content,state,api);
+    ({inventory:renderInventory,addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess,spot:renderTrader})[tab](content,state,api);
   }
   document.title=tabs[tab]+' | Fused Shipping Dashboard';
 }

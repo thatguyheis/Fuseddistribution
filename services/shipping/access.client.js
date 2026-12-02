@@ -89,7 +89,7 @@ export function renderAccess(container, state, api) {
   container.append(
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
-      el('p',{class:'muted compact'},'Each person gets their own private link. They open it once on each device and save it. Data entry handles settlements and payments, Shipping packs and hands off parcels, Live sales handles shows, Traders look up lots, and Customer service opens the service dashboard.'),
+      el('p',{class:'muted compact'},'Each person gets their own private link. They open it once on each device and save it. Data entry handles settlements and payments, Shipping packs and hands off parcels, Live sales handles shows, Traders get Spot & add-ons (quotes, call list, trader inventory) and look up lots, and Customer service opens the service dashboard.'),
       form),
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Team links')),

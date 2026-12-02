@@ -27,3 +27,9 @@ The settlement import accepts the desk template. Native platform exports need co
 Set `SHIPPING_OWNER_HASH` to the lowercase SHA-256 hex digest of a cryptographically random 32-byte base64url invitation token. Deliver the original token only through the private owner link at `/shipping/login#<token>`. Keep raw invitations out of logs and Git. Rotation of this secret invalidates the previous owner link and its open sessions. Staff invitation hashes are stored separately and can be revoked individually.
 
 Run the tests with `node --test services/shipping/*.test.mjs services/customer-service/*.test.mjs` from the Fused repository root. For local development use a dedicated test owner hash in an ignored `.dev.vars` file and run `wrangler dev --config services/shipping/wrangler.jsonc`. Use the repository’s approved push and deploy procedure for this Worker. The desk starts empty.
+
+## Spot & add-ons (traders)
+
+Owner and Trader roles get a **Spot & add-ons** page. It reads the site's daily silver and gold spot from `/api/spot` (one snapshot per day; anyone can type their own price), and quotes common coins by fine metal weight. Each person sets their own % over spot (default 10%), saved on their device; any coin can have its own %. The call list shows paid live auction buyers whose parcel has not shipped, plus past buyers for later catalogue emails. Buyer references are IDs only; contact details stay on the auction platform.
+
+Trader inventory (`trader_stock`) is separate from giveaway inventory. **Sell as add-on** records a sale on an open parcel and holds the units. Shipping sees it on the order as awaiting payment. The owner or Data entry confirms payment under Buyer add-ons, which adds the coin to the packing list and deducts trader stock.

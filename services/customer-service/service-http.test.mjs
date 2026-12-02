@@ -93,7 +93,9 @@ test('Trader sees shipping references and can request only nonblocking lot clari
   const result=await (await call(shipping+'state','GET',trader.shippingCookie)).json();
   assert.deepEqual(result.cases.map(c=>c.id),[clarification.id]);
   const row=result.orders[0];
-  for(const field of ['buyerRef','carrier','tracking'])assert.ok(!Object.hasOwn(row,field));
+  // Traders see buyer references (approved 2026-12-02) but never carrier or tracking details.
+  for(const field of ['carrier','tracking'])assert.ok(!Object.hasOwn(row,field));
+  assert.ok(Object.hasOwn(row,'buyerRef'));
   for(const field of ['activity','trackingEvents','inventory','photos','staff'])assert.deepEqual(result[field],[]);
   assert.equal(result.lines[0].description,'Test lot');
 });

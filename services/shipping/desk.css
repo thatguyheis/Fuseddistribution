@@ -265,3 +265,25 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
   .desk-records button.plain { justify-content: flex-start; max-width: 100%; padding: 6px 0; white-space: normal; text-align: left; overflow-wrap: anywhere; }
   .desk-records .badge { white-space: normal; }
 }
+
+/* Trader dashboard: spot cards and calculator */
+.spot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.spot-card { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--line); border-top: 3px solid var(--silver-dark, #7e8a96); border-radius: 10px; background: var(--paper); }
+.spot-card.gold { border-top-color: var(--gold-dark); }
+.spot-label { font-weight: 700; color: var(--muted); font-size: 13px; }
+.spot-input { display: flex; align-items: center; gap: 6px; font-family: var(--serif); font-size: 26px; font-weight: 700; }
+.spot-input input { font-family: var(--serif); font-size: 24px; font-weight: 700; padding: 4px 8px; max-width: 220px; }
+.spot-card .plain { justify-self: start; padding: 2px 0; }
+.premium-field { grid-template-columns: auto; justify-items: end; }
+.pct-cell { display: inline-flex; align-items: center; gap: 4px; }
+.pct-cell input { width: 84px; }
+.calc input.qty { width: 76px; }
+.calc td strong { font-size: 14px; }
+@media (max-width: 760px) {
+  .spot-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .spot-card { padding: 10px; }
+  .spot-input input { font-size: 20px; }
+  .premium-field { justify-items: start; }
+  .calc .pct-cell input, .calc input.qty { width: 100%; max-width: 120px; }
+}
+.calc .secondary { white-space: nowrap; }
