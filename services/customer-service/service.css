@@ -20,3 +20,43 @@
 @media(max-width:540px){.service-top{align-items:flex-start}.service-top nav{gap:9px}#identity{font-size:12px}.service-app main{padding-top:20px}}
 
 #service-content{display:grid;gap:16px}.service-app .skip:not(:focus){clip-path:inset(50%);height:1px;width:1px;overflow:hidden;padding:0}
+
+.sc-back{display:none}
+@media(max-width:700px){
+  .service-top{padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center}
+  .service-top nav{gap:3px 10px;line-height:1.2;min-width:0;text-align:right}
+  .service-top #identity{overflow-wrap:anywhere}
+  .service-top nav a,.service-top button,.service-app .page-head button,.sc-workspace button,.sc-dialog button{min-height:44px}
+  .service-top nav a,.sc-back,.sc-callback{align-items:center}
+  .service-top nav a,.sc-callback{display:inline-flex}
+  .service-app main{padding:14px 12px max(24px,env(safe-area-inset-bottom))}
+  .service-app .page-head{gap:6px;align-items:center;margin-bottom:14px}
+  .service-app .page-head h1{font-size:clamp(25px,6vw,32px)}
+  .service-app .service-org{margin:0 0 4px;font-size:12px}
+  #service-content{gap:10px}
+  .sc-stats{gap:5px}
+  .sc-stat{min-width:0;padding:7px;gap:4px}
+  .sc-stat strong{font-size:21px}
+  .sc-index{padding:13px}
+  .sc-index .panel-head{margin-bottom:10px}
+  .sc-filters{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;margin-bottom:11px}
+  .sc-queue{max-height:none;overflow:visible}
+  .sc-workspace .sc-detail,.sc-ticket-open .sc-stats,.sc-ticket-open .sc-index{display:none}
+  .sc-ticket-open .sc-detail{display:grid}
+  .sc-back{display:inline-flex;justify-self:start}
+  .sc-back::before{content:'‹';font-size:1.35em;margin-right:.4em}
+  .sc-detail-head>div,.sc-workspace [class^="sc-"],.sc-history li{min-width:0;overflow-wrap:anywhere}
+  .sc-detail .detail-grid dd{min-width:0}
+  .sc-callback{color:var(--teal);min-height:44px;max-width:100%;overflow-wrap:anywhere;display:grid;align-items:center}
+  .service-app .field :is(input:not([type=checkbox]),select,textarea){font-size:16px;min-height:44px}
+  .sc-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr);position:fixed;inset:var(--sc-viewport-top,0px) 0 auto;margin:0 auto;width:100%;max-width:100%;max-height:min(100dvh,var(--sc-viewport-height,100dvh));border-radius:0 0 10px 10px;overflow:hidden}
+  .sc-dialog .dialog-bar{padding:5px 14px;min-width:0}
+  .sc-dialog .dialog-bar h2{font-size:19px;overflow-wrap:anywhere}
+  .sc-dialog form{display:grid;min-height:0;overflow:hidden;grid-template-rows:minmax(0,1fr) auto;gap:0;padding:0}
+  .sc-dialog form:has(.dialog-error:not(:empty)){grid-template-rows:auto minmax(0,1fr) auto}
+  .sc-dialog form .dialog-error:not(:empty){padding:7px 14px}
+  .sc-dialog form .form-grid{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:12px;padding:12px 14px 17px}
+  .sc-dialog form .actions{margin:0;padding:7px 14px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper);flex-wrap:nowrap}
+  .sc-dialog form .actions button:first-child{flex:1}
+  .sc-dialog .field:has(input[type=checkbox]){min-height:44px}
+}

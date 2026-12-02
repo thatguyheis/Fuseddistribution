@@ -7,6 +7,38 @@ const formatDate = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric
 let selectedId = '';
 let searchText = '';
 let statusFilter = 'active';
+const phone = matchMedia('(max-width: 700px)');
+let renderCurrentView;
+
+function focusQueueRow() {
+  const row = document.querySelector('.sc-ticket[aria-current="true"]') || document.querySelector('.sc-index h2');
+  row?.focus({preventScroll:true});
+  window.scrollTo(0,history.state?.serviceQueueScroll || 0);
+}
+function focusTicketHeading() {
+  document.querySelector('.sc-detail h2')?.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',()=>{
+  document.querySelector('.sc-dialog[open]')?.close();
+  if (!renderCurrentView || !phone.matches) return;
+  renderCurrentView();
+  requestAnimationFrame(history.state?.serviceTicketId ? focusTicketHeading : focusQueueRow);
+});
+phone.addEventListener('change',()=>renderCurrentView?.());
+
+function callbackHref(contact) {
+  const value=(contact || '').trim();
+  if (/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+$/i.test(value)) {
+    const split=value.lastIndexOf('@');
+    return 'mailto:'+encodeURIComponent(value.slice(0,split))+'@'+value.slice(split+1);
+  }
+  if (/^\+?[0-9 ()-]+$/.test(value)) {
+    const number=value.replace(/[^+0-9]/g,'');
+    if (/^\+?\d{7,15}$/.test(number)) return 'tel:'+number;
+  }
+  return '';
+}
 function when(value) {
   return value && Number.isFinite(Date.parse(value)) ? formatDate.format(new Date(value)) : '—';
 }
@@ -21,6 +53,16 @@ function orderLabel(order) { return [salesChannels[order.channel] || order.chann
 
 export function renderService(container,state,api) {
   const {el,act,notify} = api;
+  renderCurrentView = api.render;
+  function goToTicket(id) {
+    selectedId=id;
+    if (!phone.matches || history.state?.serviceTicketId===id) return;
+    const entry={...(history.state || {})};
+    if (!entry.serviceTicketId) {
+      history.replaceState({...entry,serviceQueueScroll:window.scrollY},'');
+      history.pushState({...entry,serviceTicketId:id},'');
+    } else history.replaceState({...entry,serviceTicketId:id},'');
+  }
   const tickets = state.serviceTickets || [];
   const notes = state.serviceNotes || [];
   const orders = new Map((state.orders || []).map(order=>[order.id,order]));
@@ -34,6 +76,7 @@ export function renderService(container,state,api) {
     return element;
   }
   function modal(title,fields,actionLabel,onSubmit) {
+    const opener=document.activeElement;
     const dialog=el('dialog',{class:'sc-dialog','aria-label':title});
     const save=el('button',{class:'button',type:'submit'},actionLabel);
     const error=el('p',{class:'dialog-error',role:'alert'});
@@ -44,7 +87,26 @@ export function renderService(container,state,api) {
     dialog.append(el('div',{class:'dialog-bar'},el('h2',{},title),close),form);
     const cancelPending=event=>{if(save.disabled)event.preventDefault();};
     dialog.addEventListener('cancel',cancelPending);
-    dialog.addEventListener('close',()=>dialog.remove(),{once:true});
+    function fitViewport() {
+      const viewport=window.visualViewport;
+      if (!viewport || !phone.matches) return;
+      dialog.style.setProperty('--sc-viewport-height',viewport.height+'px');
+      dialog.style.setProperty('--sc-viewport-top',viewport.offsetTop+'px');
+    }
+    window.addEventListener('resize',fitViewport);
+    window.visualViewport?.addEventListener('resize',fitViewport);
+    window.visualViewport?.addEventListener('scroll',fitViewport);
+    dialog.addEventListener('close',()=>{
+      window.removeEventListener('resize',fitViewport);
+      window.visualViewport?.removeEventListener('resize',fitViewport);
+      window.visualViewport?.removeEventListener('scroll',fitViewport);
+      dialog.remove();
+      if (opener?.isConnected && opener.checkVisibility?.()) return;
+      const buttons=Array.from(document.querySelectorAll('#service-content button'));
+      const sameAction=buttons.find(b=>b.textContent===opener?.textContent && b.getClientRects().length);
+      const next=sameAction || document.querySelector('.sc-detail h2');
+      if(next?.getClientRects().length)next.focus({preventScroll:true});
+    },{once:true});
     form.onsubmit=async event=>{
       event.preventDefault();
       if(save.disabled)return;
@@ -57,7 +119,7 @@ export function renderService(container,state,api) {
       } catch(e) {error.textContent=e.message || 'The change could not be saved.';}
       finally {save.disabled=false;close.disabled=false;cancel.disabled=false;}
     };
-    document.body.append(dialog);dialog.showModal();
+    document.body.append(dialog);fitViewport();dialog.showModal();
   }
   function orderField(ticket) {
     const linked=orders.get(ticket?.orderId);
@@ -94,9 +156,12 @@ export function renderService(container,state,api) {
       }
       for(const key of ['occurredAt','followUp']) if(key in data) data[key]=utc(data[key]);
       const result=await act(existing?'service.update':'service.create',data);
-      selectedId=result.id;
+      if(!existing)goToTicket(result.id);
+      else selectedId=result.id;
       if(!existing){searchText='';statusFilter='active';}
-      api.render();notify(existing?'Ticket updated.':'Contact logged.');
+      api.render();
+      if(!existing && phone.matches)requestAnimationFrame(focusTicketHeading);
+      notify(existing?'Ticket updated.':'Contact logged.');
     });
   }
   function noteForm(ticket) {
@@ -129,7 +194,7 @@ export function renderService(container,state,api) {
   const queue=el('div',{class:'sc-queue','aria-label':'Customer service tickets'});
   const detail=el('section',{class:'panel stack sc-detail','aria-label':'Selected ticket'});
   const workspace=el('div',{class:'sc-workspace'},el('section',{class:'panel sc-index'},
-    el('div',{class:'panel-head'},el('h2',{},'Ticket queue'),btn('Log contact',()=>contactForm(),'button')),
+    el('div',{class:'panel-head'},el('h2',{tabindex:'-1'},'Ticket queue'),btn('Log contact',()=>contactForm(),'button')),
     el('div',{class:'sc-filters'},field('Search tickets',search),field('Queue status',filter)),queue),detail);
   function metrics(label,count,kind='') {return el('div',{class:'sc-stat '+kind},el('span',{},label),el('strong',{},count));}
   const counters=el('div',{class:'sc-stats'},
@@ -143,14 +208,17 @@ export function renderService(container,state,api) {
       return;
     }
     const order=orders.get(t.orderId);
+    const href=callbackHref(t.contact);
+    const callback=href ? el('a',{class:'sc-callback',href},t.contact) : t.contact;
     const history=notes.filter(n=>n.ticketId===t.id).sort((a,b)=>b.at.localeCompare(a.at));
     const summary=el('dl',{class:'detail-grid'},[
-      ['Contact',t.caller],['Callback or email',t.contact],['Time of contact',when(t.occurredAt)],
+      ['Contact',t.caller],['Callback or email',callback],['Time of contact',when(t.occurredAt)],
       ['Linked order',order?orderLabel(order):'—'],['Reported tracking',[t.carrier,t.tracking].filter(Boolean).join(' · ')],
       ...(order && (order.tracking || order.carrier) ? [['Parcel tracking on file',[order.carrier,order.tracking].filter(Boolean).join(' · ')]] : []),
       ['Follow-up',t.followUp?when(t.followUp):'—']
     ].map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value || '—'))));
-    detail.append(el('div',{class:'sc-detail-head'},el('div',{},el('small',{},[directionNames[t.direction],channelNames[t.channel]].filter(Boolean).join(' · ')),el('h2',{tabindex:'-1'},t.subject)),el('span',{class:'badge '+(t.status==='closed'?'ok':'')},statusNames[t.status] || t.status)),
+    detail.append(btn('Back to ticket queue',()=>window.history.back(),'plain sc-back'),
+      el('div',{class:'sc-detail-head'},el('div',{},el('small',{},[directionNames[t.direction],channelNames[t.channel]].filter(Boolean).join(' · ')),el('h2',{tabindex:'-1'},t.subject)),el('span',{class:'badge '+(t.status==='closed'?'ok':'')},statusNames[t.status] || t.status)),
       summary,el('div',{class:'actions'},btn('Edit ticket',()=>contactForm(t))));
     const shipping=el('section',{class:'unit stack sc-block'},el('h3',{},'Shipping exception'));
     if(t.caseId) {
@@ -173,20 +241,25 @@ export function renderService(container,state,api) {
       const match= !query || [t.subject,t.caller,t.contact,t.tracking,t.carrier,orders.get(t.orderId)?.ref,orders.get(t.orderId)?.tracking].some(v=>v?.toLowerCase().includes(query));
       return matchesStatus && match;
     }).sort((a,b)=>Number(Boolean(overdue(b)))-Number(Boolean(overdue(a))) || b.updatedAt.localeCompare(a.updatedAt));
-    const current=filtered.find(t=>t.id===selectedId) || filtered[0];
+    const phoneTicket=phone.matches && tickets.find(t=>t.id===history.state?.serviceTicketId);
+    container.classList.toggle('sc-ticket-open',Boolean(phoneTicket));
+    const current=phoneTicket || filtered.find(t=>t.id===selectedId) || filtered[0];
     selectedId=current?.id || '';
     queue.replaceChildren();
     if(!filtered.length)queue.append(el('div',{class:'empty'},el('h3',{},tickets.length?'No matching tickets':'No contacts logged'),el('p',{},tickets.length?'Try another search or status.':'Log a call, email or chat to start the queue.')));
     for(const t of filtered) {
       const selected=t.id===selectedId;
       const title=el('strong',{},t.subject);
-      const row=el('button',{class:'sc-ticket',type:'button','aria-current':selected?'true':null,onclick:()=>{selectedId=t.id;fill(true);}},
+      const row=el('button',{class:'sc-ticket',type:'button','aria-current':selected?'true':null,onclick:()=>{goToTicket(t.id);fill(true);}},
         title,el('span',{class:'sc-ticket-meta'},[t.caller || channelNames[t.channel],when(t.occurredAt)].filter(Boolean).join(' · ')),
         el('span',{class:'sc-tags'},el('span',{class:'badge'},statusNames[t.status]),overdue(t)?el('span',{class:'badge warn'},'Follow-up due'):null,t.caseId?el('span',{class:'badge'},'Shipping'):null));
       queue.append(row);
     }
     renderDetail(current);
-    if(focusDetail)detail.querySelector('h2')?.focus({preventScroll:matchMedia('(min-width: 1051px)').matches});
+    if(focusDetail){
+      if(phoneTicket)focusTicketHeading();
+      else detail.querySelector('h2')?.focus({preventScroll:matchMedia('(min-width: 1051px)').matches});
+    }
   }
   search.oninput=()=>{searchText=search.value;fill();};
   filter.onchange=()=>{statusFilter=filter.value;fill();};

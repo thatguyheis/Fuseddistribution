@@ -35,7 +35,12 @@ function iso(s){return s?new Date(s).toISOString():'';}
 function notify(msg){clearTimeout(toastTimer);$('toast').textContent=msg;toastTimer=setTimeout(()=>$('toast').textContent='',6000);}
 function fail(error){const msg=error?.message||'The action could not be saved.';const target=dialog.open&&$('dialog-error');if(target)target.textContent=msg;else notify(msg);}
 function button(text,fn,cls='button'){return el('button',{type:'button',class:cls,onclick:fn},text);}
-function table(head,rows){return el('div',{class:'table-wrap'},el('table',{},el('thead',{},el('tr',{},head.map(v=>el('th',{scope:'col'},v)))),el('tbody',{},rows.map(row=>el('tr',{},row.map(v=>el('td',{},v)))))));}
+function table(head,rows){
+  const headers=el('thead',{role:'rowgroup'},el('tr',{role:'row'},head.map(label=>el('th',{scope:'col',role:'columnheader'},label))));
+  const body=el('tbody',{role:'rowgroup'},rows.map(row=>el('tr',{role:'row'},row.map((value,index)=>
+    el('td',{role:'cell'},el('span',{class:'mobile-label','aria-hidden':'true'},head[index]),el('div',{class:'cell-value'},value))))));
+  return el('div',{class:'table-wrap desk-records'},el('table',{role:'table'},headers,body));
+}
 function badge(text,tone=''){return el('span',{class:'badge '+tone},text);}
 function empty(title,detail){return el('div',{class:'empty'},el('h3',{},title),detail?el('p',{},detail):null);}
 function head(title,actions){return el('div',{class:'page-head'},el('div',{},el('h1',{},title),el('p',{class:'muted compact'},tab==='today'?new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date()):null)),actions);}
@@ -80,8 +85,26 @@ async function act(action,data){
   }finally{busy=false;}
 }
 const api={el,act,notify,fail,render};
+const nav=$('nav');
+const menu=button('Menu',()=>setMenuOpen(menu.getAttribute('aria-expanded')!=='true'),'desk-menu');
+menu.setAttribute('aria-controls',nav.id);
+menu.setAttribute('aria-label','Desk menu');
+function setMenuOpen(open){
+  menu.setAttribute('aria-expanded',String(open));
+  nav.classList.toggle('menu-open',open);
+}
+setMenuOpen(false);
+nav.before(menu);
+nav.addEventListener('click',event=>{
+  if(event.target.closest('a'))setMenuOpen(false);
+});
+nav.addEventListener('keydown',event=>{
+  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){
+    setMenuOpen(false);menu.focus();
+  }
+});
 function navigate(key){if(location.hash==='#'+key){render();return;}location.hash=key;}
-window.addEventListener('hashchange',()=>{if(state){closeDialog();render();}});
+window.addEventListener('hashchange',()=>{if(state){closeDialog();setMenuOpen(false);render();$('main').focus({preventScroll:true});}});
 $('logout').onclick=async()=>{try{const r=await fetch('/shipping/api/session',{method:'DELETE'});if(!r.ok&&r.status!==401)throw Error('Sign out failed. Please try again.');signIn();}catch(e){fail(e);}};
 function formDialog(title,fields,submitText,submit,after){
   activeOrderId=null;
@@ -197,7 +220,7 @@ function openOrder(id){
       pick.disabled=true;
       try{await act('line.pick',{id:l.id,picked:pick.checked});if(activeOrderId===id&&dialog.open)openOrder(id);}catch(e){pick.checked=!!l.picked;pick.disabled=false;fail(e);}
     };
-    return [canShip()?pick:(l.picked?'Yes':'No'),el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
+    return [canShip()?el('label',{class:'pick-target'},pick):(l.picked?'Yes':'No'),el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
   });
   const tools=el('div',{class:'actions'});
   tools.append(button(state.actor.role==='trader'?'Request lot clarification':'Report a problem',()=>caseForm(o),'secondary'));
@@ -265,7 +288,7 @@ function caseDetail(id){
   openDialog(kinds[c.kind]||'Order exception',content);
 }
 function casesPage(){
-  view.append(head(tabs.cases));
+  view.append(head(tabs.cases,button('Refresh exceptions',()=>load().catch(fail),'secondary')));
   const results=el('div',{}),f=filters.cases,q=input('search',{value:f.text,placeholder:'Order, owner or action'}),s=select({'':'All cases',open:'Open',resolved:'Resolved'},f.status);
   function fill(){
     const k=f.text.trim().toLowerCase(),items=state.cases.filter(c=>(!f.status||f.status===c.status)&&[c.owner,c.detail,c.nextAction,c.kind,state.orders.find(o=>o.id===c.orderId)?.ref].join(' ').toLowerCase().includes(k));

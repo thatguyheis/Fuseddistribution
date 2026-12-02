@@ -4,6 +4,7 @@ import {renderService} from './service.client.js';
 const root=document.getElementById('service-content');
 const refresh=document.getElementById('refresh');
 const base='/customer-service/api/';
+const syncStatus=document.getElementById('sync-status');
 let state,pending=false,retry,toastTimer,loadNumber=0;
 function notify(message){
   const toast=document.getElementById('toast');toast.textContent=message;
@@ -22,10 +23,11 @@ async function load(){
   if (response.status===401){location.replace('/customer-service/login');throw Error('Your session expired.');}
   if(!response.ok)throw Error('Could not load customer service. Refresh to try again.');
   const data=await response.json();
-  if (requestNumber===loadNumber) {state=data;render();root.setAttribute('aria-busy','false');}
+  if (requestNumber===loadNumber) {state=data;syncStatus.hidden=true;render();root.setAttribute('aria-busy','false');}
 }
 async function act(action,data){
   if(pending)throw Error('Wait for the current change to finish.');
+  if(!syncStatus.hidden)throw Error('Refresh the queue before making another change.');
   pending=true;refresh.disabled=true;
   const signature=JSON.stringify([state.revision,action,data]);
   if(retry?.signature!==signature)retry={signature,key:crypto.randomUUID()};
@@ -38,7 +40,10 @@ async function act(action,data){
       if(response.status===409)await load();
       throw Error(result.error || 'Could not save the change.');
     }
-    await load();retry=null;return result;
+    retry=null;
+    // The server has confirmed the write. A failed follow-up read must not invite resubmission.
+    try{await load();}catch{syncStatus.hidden=false;}
+    return result;
   }finally{pending=false;refresh.disabled=false;}
 }
 refresh.onclick=async()=>{refresh.disabled=true;try{await load();}catch(error){notify(error.message);}finally{refresh.disabled=false;}};
