@@ -101,7 +101,7 @@ export class ShippingDesk {
     if (!tokenFormat.test(body?.key || '')) throw problem(403,'Invalid invitation.');
     const credential=await digest(body.key), token=randomKey(), hash=await digest(token);
     const actor=this.identity(credential);
-    if (!actor || (isService && !canUseService(actor))) throw problem(403,'Invalid invitation for this desk.');
+    if (!actor || (isService && !canUseService(actor))) throw problem(403,'Invalid link for this dashboard.');
     this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
     this.sql.exec('INSERT INTO sessions VALUES(?,?,?,?)',hash,actor.id,credential,Date.now()+lifetime*1000);
     const headers=new Headers();
@@ -142,7 +142,7 @@ export class ShippingDesk {
         if(receipt.fingerprint!==fingerprint) throw problem(409,'This request ID was used for a different change.');
         return JSON.parse(receipt.reply);
       }
-      if (expected!==String(this.revision())) throw problem(409,'Another team member changed the desk. Review the latest data and retry.');
+      if (expected!==String(this.revision())) throw problem(409,'Another team member changed the dashboard. Review the latest data and retry.');
       const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
       if (!result) throw problem(400,'Unknown shipping action.');
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
@@ -215,7 +215,7 @@ export class ShippingDesk {
     } catch (e) {
       if (!Number.isInteger(e.status) || e.status<400 || e.status>499) {
         console.error('Shipping desk operation failed',e.name);
-        return Response.json({error:'The desk could not complete this operation.'},{status:500});
+        return Response.json({error:'The dashboard could not complete this operation.'},{status:500});
       }
       return Response.json({error:e.message},{status:e.status});
     }

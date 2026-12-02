@@ -53,7 +53,7 @@ test('escalation creates one linked shipping case and shares only the explicit h
   assert.equal(cases.length,1);
   assert.equal(cases[0].blocking,1);
   assert.equal(cases[0].orderId,orderId);
-  assert.equal(cases[0].detail,'Confirm the slab before dispatch');
+  assert.equal(cases[0].detail,'Case 1001: Confirm the slab before dispatch');
   assert.equal(cases[0].createdBy,service.name);
   assert.doesNotMatch(JSON.stringify(cases),/Private|callback|inquiry/);
   assert.throws(()=>act('service.update',{id,orderId:''}),hasStatus(409));
@@ -86,4 +86,30 @@ test('trader can open a nonblocking clarification only; service uses the linked 
   const {id}=act('case.open',data,trader);
   assert.throws(()=>act('case.resolve',{id,resolution:'Verified'},trader),hasStatus(403));
   assert.equal(ordersState(sql).cases.length,1);
+});
+
+test('case numbers count up from 1001 and tickets made before numbering get numbers oldest first',()=>{
+  const {act,sql}=store();
+  const first=act('service.create',{subject:'First',channel:'phone',direction:'inbound',occurredAt:now});
+  const second=act('service.create',{subject:'Second',channel:'email',direction:'inbound',occurredAt:now});
+  assert.equal(first.caseNumber,1001);assert.equal(second.caseNumber,1002);
+  act('service.update',{id:first.id,status:'closed'});
+  const closed=serviceState(sql,service).serviceTickets.find(t=>t.id===first.id);
+  assert.equal(closed.caseNumber,1001);assert.equal(closed.status,'closed');
+
+  // A desk created before case numbers existed.
+  const db=new DatabaseSync(':memory:');
+  const legacy={exec(query,...args) {const rows=db.prepare(query).all(...args);return {toArray:()=>rows};}};
+  initOrders(legacy);
+  db.exec(`CREATE TABLE service_tickets(id TEXT PRIMARY KEY,subject TEXT NOT NULL,channel TEXT NOT NULL,direction TEXT NOT NULL,
+    occurredAt TEXT NOT NULL,caller TEXT NOT NULL,contact TEXT NOT NULL,orderId TEXT NOT NULL DEFAULT '',carrier TEXT NOT NULL,
+    tracking TEXT NOT NULL,followUp TEXT NOT NULL,status TEXT NOT NULL,createdBy TEXT NOT NULL,createdAt TEXT NOT NULL,
+    updatedBy TEXT NOT NULL,updatedAt TEXT NOT NULL,caseId TEXT UNIQUE REFERENCES cases(id))`);
+  for (const [id,at] of [['newer','2026-11-02T00:00:00Z'],['older','2026-11-01T00:00:00Z']])
+    db.prepare(`INSERT INTO service_tickets VALUES(?,'Old','phone','inbound',?,'','','','','','','open','x',?,'x',?,NULL)`).run(id,at,at,at);
+  initService(legacy);initService(legacy);
+  const numbers=Object.fromEntries(db.prepare('SELECT id,caseNumber FROM service_tickets').all().map(r=>[r.id,r.caseNumber]));
+  assert.deepEqual(numbers,{older:1001,newer:1002});
+  const next=handleService(legacy,'service.create',{subject:'New',channel:'phone',direction:'inbound',occurredAt:now},service);
+  assert.equal(next.caseNumber,1003);
 });

@@ -47,6 +47,16 @@ export function initService(sql) {
     body TEXT NOT NULL,author TEXT NOT NULL,at TEXT NOT NULL
   )`);
   sql.exec('CREATE INDEX IF NOT EXISTS service_notes_by_ticket ON service_notes(ticketId,at)');
+  // Case numbers: plain sequential numbers from 1001. Tickets created before numbering
+  // existed are numbered once, oldest first, so every ticket can be looked up.
+  try {sql.exec('SELECT caseNumber FROM service_tickets LIMIT 1');}
+  catch {sql.exec('ALTER TABLE service_tickets ADD COLUMN caseNumber INTEGER');}
+  const missing=sql.exec('SELECT id FROM service_tickets WHERE caseNumber IS NULL ORDER BY createdAt,rowid').toArray();
+  for (const row of missing) sql.exec('UPDATE service_tickets SET caseNumber=? WHERE id=?',nextCaseNumber(sql),row.id);
+  sql.exec('CREATE UNIQUE INDEX IF NOT EXISTS service_tickets_by_case_number ON service_tickets(caseNumber)');
+}
+function nextCaseNumber(sql) {
+  return sql.exec('SELECT coalesce(max(caseNumber),1000)+1 AS n FROM service_tickets').toArray()[0].n;
 }
 
 export function serviceState(sql,actor) {
@@ -84,13 +94,13 @@ export function handleService(sql,action,data,actor) {
   if (action==='service.create') {
     const item=fields(sql,{...data,status:'open',occurredAt:data.occurredAt ?? at});
     const note=clean(data.note,'call notes',4000,{multiline:true});
-    const id=crypto.randomUUID();
+    const id=crypto.randomUUID(), caseNumber=nextCaseNumber(sql);
     sql.exec(`INSERT INTO service_tickets(id,subject,channel,direction,occurredAt,caller,contact,orderId,carrier,
-      tracking,followUp,status,createdBy,createdAt,updatedBy,updatedAt) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      tracking,followUp,status,createdBy,createdAt,updatedBy,updatedAt,caseNumber) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
       id,item.subject,item.channel,item.direction,item.occurredAt,item.caller,item.contact,item.orderId,item.carrier,
-      item.tracking,item.followUp,item.status,actor.name,at,actor.name,at);
+      item.tracking,item.followUp,item.status,actor.name,at,actor.name,at,caseNumber);
     if (note) addNote(sql,id,note,actor,at);
-    return {id};
+    return {id,caseNumber};
   }
 
   const id=clean(data.id,'service record',100,{required:true});
@@ -116,7 +126,7 @@ export function handleService(sql,action,data,actor) {
       if (ticket.caseId) return {id,caseId:ticket.caseId};
       if (ticket.status==='closed') fail('Reopen the service record before sending it to shipping.',409);
       if (!ticket.orderId) fail('Link a shipping order before opening its exception.',409);
-      const summary=clean(data.summary,'summary for shipping',600,{required:true,multiline:true}).replace(/\s+/g,' ');
+      const summary=('Case '+ticket.caseNumber+': '+clean(data.summary,'summary for shipping',580,{required:true,multiline:true}).replace(/\s+/g,' ')).slice(0,600);
       const nextAction=clean(data.nextAction,'next action',320,{multiline:true}).replace(/\s+/g,' ') || 'Review the customer service request and record the outcome.';
       const result=createShippingCase(sql,{
         orderId:ticket.orderId,kind:data.kind ?? 'other',detail:summary,owner:data.owner || 'Shipping lead',

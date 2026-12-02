@@ -56,13 +56,13 @@ async function route(request,env) {
   const store=env.SHIPPING.get(env.SHIPPING.idFromName('coins-shipping'));
   if (!name && (method==='GET' || method==='HEAD')) {
     const session=await store.fetch(new Request(new URL('api/session',url),{headers:{Cookie:request.headers.get('Cookie') || ''}}));
-    if(session.status!==200 && session.status!==401 && session.status!==403) return page('Shipping desk temporarily unavailable.','text/plain',503);
+    if(session.status!==200 && session.status!==401 && session.status!==403) return page('The Fused Dashboard is temporarily unavailable.','text/plain',503);
     if (!service && session.ok && (await session.json()).actor.role==='service') return Response.redirect(new URL('/customer-service/',url),302);
     const html=service ? (session.ok ? servicePage : serviceLogin) : (session.ok ? desk : login);
     return page(method==='HEAD'?null:html);
   }
   if(name.startsWith('api/')) {
-    if(method!=='GET' && request.headers.get('Origin')!==url.origin) return Response.json({error:'Open the shipping desk to make a change.'},{status:403});
+    if(method!=='GET' && request.headers.get('Origin')!==url.origin) return Response.json({error:'Open the Fused Dashboard to make a change.'},{status:403});
     return store.fetch(request);
   }
   return page('Not found','text/plain',404);
@@ -72,7 +72,7 @@ export default {
     try {return secure(await route(request,env));}
     catch(error) {
       console.error('Shipping service unavailable',error.name);
-      return secure(Response.json({error:'Shipping desk temporarily unavailable.'},{status:503}));
+      return secure(Response.json({error:'The Fused Dashboard is temporarily unavailable.'},{status:503}));
     }
   }
 };

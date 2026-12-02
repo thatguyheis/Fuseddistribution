@@ -68,7 +68,7 @@ test('separate desk cookies and API namespaces preserve private service records'
   assert.equal(ship.cases.length,0);
   await change(service,rep.serviceCookie,'service.escalate',{id:ticket.id,summary:'Check condition before dispatch.'});
   ship=await (await call(shipping+'state','GET',owner.shippingCookie)).json();
-  assert.equal(ship.cases.length,1);assert.equal(ship.cases[0].detail,'Check condition before dispatch.');
+  assert.equal(ship.cases.length,1);assert.equal(ship.cases[0].detail,'Case 1001: Check condition before dispatch.');
   assert.ok(!Object.hasOwn(ship,'serviceTickets'));assert.ok(!Object.hasOwn(ship,'serviceNotes'));
   for(const privateValue of [ticket.id,intake.subject,intake.note,intake.contact]) assert.ok(!JSON.stringify(ship).includes(privateValue));
   assert.ok(!ship.activity.some(item=>item.action.startsWith('service.')));

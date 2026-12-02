@@ -20,7 +20,7 @@ function offerSave(link,flag){
   message.textContent='You are signed in. Save this personal link so you can get back in from any device.';
   const field=node('input',{type:'text',readonly:'','aria-label':'Your personal link'});field.value=link;
   const copy=node('button',{type:'button',class:'primary'},'Copy link');
-  const open=node('button',{type:'button',class:'ghost'},'I saved it, open the desk');
+  const open=node('button',{type:'button',class:'ghost'},'I saved it, open the dashboard');
   copy.onclick=async()=>{
     try{await navigator.clipboard.writeText(link);copy.textContent='Copied';}
     catch{field.focus();field.select();copy.textContent='Select and copy';}
@@ -37,7 +37,7 @@ if(key){
   try{
     message.textContent='Checking your link…';
     const response=await fetch(base+'api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key})});
-    if(!response.ok)throw Error(response.status===403?'This link is no longer active for this desk. Ask the desk owner for a new link.':'Sign-in is unavailable right now. Open your link again in a minute.');
+    if(!response.ok)throw Error(response.status===403?'This link is no longer active for this dashboard. Ask the dashboard owner for a new link.':'Sign-in is unavailable right now. Open your link again in a minute.');
     const flag='fused-desk-link-saved:'+await fingerprint(key);
     let saved=false;try{saved=localStorage.getItem(flag)==='1';}catch{}
     if(saved)location.replace(base);else offerSave(link,flag);

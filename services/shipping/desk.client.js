@@ -63,7 +63,7 @@ function signIn(){location.replace('/shipping/login');}
 async function load(){
   const res=await fetch('/shipping/api/state',{cache:'no-store'});
   if(res.status===401){signIn();throw Error('Please sign in.');}
-  if(!res.ok)throw Error('Unable to load the shipping desk. Refresh to try again.');
+  if(!res.ok)throw Error('Unable to load the Shipping Dashboard. Refresh to try again.');
   state=await res.json();render();
 }
 async function act(action,data){
@@ -339,8 +339,8 @@ function render(){
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
     ({inventory:renderInventory,addons:renderAddons,access:renderAccess})[tab](content,state,api);
   }
-  document.title=tabs[tab]+' | Fused shipping desk';
+  document.title=tabs[tab]+' | Fused Shipping Dashboard';
 }
 load().catch(error=>{
-  view.setAttribute('aria-busy','false');view.replaceChildren(el('h1',{},'Shipping desk'),el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));
+  view.setAttribute('aria-busy','false');view.replaceChildren(el('h1',{},'Fused Shipping Dashboard'),el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));
 });

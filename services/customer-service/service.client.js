@@ -49,6 +49,7 @@ function localDate(value) {
 }
 function utc(value) { return value ? new Date(value).toISOString() : ''; }
 function overdue(ticket) { return ticket.status!=='closed' && ticket.followUp && Date.parse(ticket.followUp)<=Date.now(); }
+function caseLabel(ticket) { return ticket.caseNumber ? 'Case '+ticket.caseNumber : 'Case'; }
 function orderLabel(order) { return [salesChannels[order.channel] || order.channel,order.ref].filter(Boolean).join(' · '); }
 
 export function renderService(container,state,api) {
@@ -161,7 +162,7 @@ export function renderService(container,state,api) {
       if(!existing){searchText='';statusFilter='active';}
       api.render();
       if(!existing && phone.matches)requestAnimationFrame(focusTicketHeading);
-      notify(existing?'Ticket updated.':'Contact logged.');
+      notify(existing?'Ticket updated.':'Case '+result.caseNumber+' logged. Give the customer this number.');
     });
   }
   function noteForm(ticket) {
@@ -189,18 +190,50 @@ export function renderService(container,state,api) {
       notify('Shipping exception created.');
     });
   }
-  const search=input('serviceSearch',searchText,{type:'search',placeholder:'Subject, caller, order or tracking'});
-  const filter=select('serviceStatus',{active:'Open and waiting',open:'Open',waiting:'Waiting',closed:'Closed',all:'All statuses'},statusFilter);
+  const search=input('serviceSearch',searchText,{type:'search',placeholder:'Case number, subject, caller, order or tracking'});
+  const searchNote=el('p',{class:'sc-search-note muted compact',role:'status'});
+  if(!['active','closed','all'].includes(statusFilter))statusFilter='active';
+  const tabNames={active:'Active',closed:'Closed',all:'All'};
+  const tabCounts={active:tickets.filter(t=>t.status!=='closed').length,closed:tickets.filter(t=>t.status==='closed').length,all:tickets.length};
+  const filter=el('div',{class:'sc-tabs',role:'group','aria-label':'Show cases'},Object.entries(tabNames).map(([key,label])=>
+    el('button',{type:'button',class:'sc-tab','aria-pressed':String(statusFilter===key),onclick:()=>{statusFilter=key;api.render();}},
+      label,el('span',{class:'sc-count'},String(tabCounts[key])))));
+  const lookupInput=input('caseLookup','',{inputmode:'numeric',autocomplete:'off',placeholder:'e.g. 1004','aria-label':'Case number'});
+  const lookup=el('form',{class:'sc-lookup'},el('label',{class:'field'},'Look up a case number',el('div',{class:'sc-lookup-row'},lookupInput,el('button',{type:'submit',class:'secondary'},'Find'))));
+  lookup.onsubmit=event=>{
+    event.preventDefault();
+    const number=Number(lookupInput.value.replace(/\D/g,''));
+    const found=number && tickets.find(t=>t.caseNumber===number);
+    if(!found){notify(number?'No case '+number+' found.':'Enter a case number.');lookupInput.focus();return;}
+    searchText='';statusFilter=found.status==='closed'?'closed':'active';
+    goToTicket(found.id);api.render();
+    requestAnimationFrame(()=>{
+      document.querySelector('.sc-ticket[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+      if(phone.matches)focusTicketHeading();else document.querySelector('.sc-detail h2')?.focus({preventScroll:true});
+    });
+  };
   const queue=el('div',{class:'sc-queue','aria-label':'Customer service tickets'});
   const detail=el('section',{class:'panel stack sc-detail','aria-label':'Selected ticket'});
   const workspace=el('div',{class:'sc-workspace'},el('section',{class:'panel sc-index'},
     el('div',{class:'panel-head'},el('h2',{tabindex:'-1'},'Ticket queue'),btn('Log contact',()=>contactForm(),'button')),
-    el('div',{class:'sc-filters'},field('Search tickets',search),field('Queue status',filter)),queue),detail);
+    lookup,filter,el('div',{class:'sc-filters'},field('Search cases',search)),searchNote,queue),detail);
   function metrics(label,count,kind='') {return el('div',{class:'sc-stat '+kind},el('span',{},label),el('strong',{},count));}
   const counters=el('div',{class:'sc-stats'},
     metrics('Open tickets',tickets.filter(t=>t.status==='open').length),
     metrics('Follow-ups due',tickets.filter(overdue).length,'due'),
     metrics('Open shipping exceptions',tickets.filter(t=>t.caseStatus==='open').length,'escalated'));
+  function statusButton(t) {
+    const closing=t.status!=='closed';
+    const control=btn(closing?'Close case':'Reopen case',async()=>{
+      control.disabled=true;
+      try {
+        await act('service.update',{id:t.id,status:closing?'closed':'open'});
+        selectedId=t.id;statusFilter=closing?'closed':'active';api.render();
+        notify(caseLabel(t)+(closing?' closed.':' reopened.'));
+      } catch(error) {notify(error.message || 'The change could not be saved.');control.disabled=false;}
+    },closing?'secondary':'button');
+    return control;
+  }
   function renderDetail(t) {
     detail.replaceChildren();
     if(!t) {
@@ -218,8 +251,8 @@ export function renderService(container,state,api) {
       ['Follow-up',t.followUp?when(t.followUp):'—']
     ].map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value || '—'))));
     detail.append(btn('Back to ticket queue',()=>window.history.back(),'plain sc-back'),
-      el('div',{class:'sc-detail-head'},el('div',{},el('small',{},[directionNames[t.direction],channelNames[t.channel]].filter(Boolean).join(' · ')),el('h2',{tabindex:'-1'},t.subject)),el('span',{class:'badge '+(t.status==='closed'?'ok':'')},statusNames[t.status] || t.status)),
-      summary,el('div',{class:'actions'},btn('Edit ticket',()=>contactForm(t))));
+      el('div',{class:'sc-detail-head'},el('div',{},el('p',{class:'sc-case-number'},caseLabel(t)),el('small',{},[directionNames[t.direction],channelNames[t.channel]].filter(Boolean).join(' · ')),el('h2',{tabindex:'-1'},t.subject)),el('span',{class:'badge '+(t.status==='closed'?'ok':'')},statusNames[t.status] || t.status)),
+      summary,el('div',{class:'actions'},btn('Edit ticket',()=>contactForm(t)),statusButton(t)));
     const shipping=el('section',{class:'unit stack sc-block'},el('h3',{},'Shipping exception'));
     if(t.caseId) {
       const status=t.caseStatus==='resolved'?'Resolved':'Open';
@@ -237,10 +270,14 @@ export function renderService(container,state,api) {
   function fill(focusDetail=false) {
     const query=searchText.trim().toLowerCase();
     const filtered=tickets.filter(t=>{
-      const matchesStatus=statusFilter==='all'||(statusFilter==='active'?t.status!=='closed':t.status===statusFilter);
-      const match= !query || [t.subject,t.caller,t.contact,t.tracking,t.carrier,orders.get(t.orderId)?.ref,orders.get(t.orderId)?.tracking].some(v=>v?.toLowerCase().includes(query));
+      // A search looks across every status, so closed cases are never hidden from it.
+      const matchesStatus=query || statusFilter==='all'||(statusFilter==='active'?t.status!=='closed':t.status===statusFilter);
+      const number=query.replace(/^#/,'');
+      const match= !query || (t.caseNumber && String(t.caseNumber).startsWith(number) && /^\d+$/.test(number)) || [t.subject,t.caller,t.contact,t.tracking,t.carrier,orders.get(t.orderId)?.ref,orders.get(t.orderId)?.tracking].some(v=>v?.toLowerCase().includes(query));
       return matchesStatus && match;
     }).sort((a,b)=>Number(Boolean(overdue(b)))-Number(Boolean(overdue(a))) || b.updatedAt.localeCompare(a.updatedAt));
+    searchNote.textContent=query?(filtered.length+' matching '+(filtered.length===1?'case':'cases')+' across all statuses.'):'';
+    searchNote.hidden=!query;
     const phoneTicket=phone.matches && tickets.find(t=>t.id===history.state?.serviceTicketId);
     container.classList.toggle('sc-ticket-open',Boolean(phoneTicket));
     const current=phoneTicket || filtered.find(t=>t.id===selectedId) || filtered[0];
@@ -251,7 +288,7 @@ export function renderService(container,state,api) {
       const selected=t.id===selectedId;
       const title=el('strong',{},t.subject);
       const row=el('button',{class:'sc-ticket',type:'button','aria-current':selected?'true':null,onclick:()=>{goToTicket(t.id);fill(true);}},
-        title,el('span',{class:'sc-ticket-meta'},[t.caller || channelNames[t.channel],when(t.occurredAt)].filter(Boolean).join(' · ')),
+        title,el('span',{class:'sc-ticket-meta'},[caseLabel(t),t.caller || channelNames[t.channel],when(t.occurredAt)].filter(Boolean).join(' · ')),
         el('span',{class:'sc-tags'},el('span',{class:'badge'},statusNames[t.status]),overdue(t)?el('span',{class:'badge warn'},'Follow-up due'):null,t.caseId?el('span',{class:'badge'},'Shipping'):null));
       queue.append(row);
     }
@@ -262,6 +299,5 @@ export function renderService(container,state,api) {
     }
   }
   search.oninput=()=>{searchText=search.value;fill();};
-  filter.onchange=()=>{statusFilter=filter.value;fill();};
   container.append(counters,workspace);fill();
 }

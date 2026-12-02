@@ -1,4 +1,6 @@
-# Fused shipping desk
+# Fused Dashboard
+
+The Fused Dashboard has two parts: the **Fused Shipping Dashboard** at `/shipping/` and the **Fused Customer Service Dashboard** at `/customer-service/`.
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
@@ -14,7 +16,7 @@ Each personal link is permanent until revoked or replaced. The first time a link
 
 ## Customer service handoffs
 
-Customer service has its own entry point at `/customer-service/`, personal invitation links and API namespace. Customer service staff, data entry and the owner can log calls and other contacts, enter private notes and tracking, set follow-ups and link an order. **Send to shipping** creates one exception on that order. Shipping sees the handoff summary, assignment, next action and deadline. The original service ticket shows the shipping resolution. A packing hold is optional until carrier handoff.
+Customer service has its own entry point at `/customer-service/`, personal invitation links and API namespace. Customer service staff, data entry and the owner can log calls and other contacts, enter private notes and tracking, set follow-ups and link an order. Every customer service case gets a plain case number counting up from 1001; cases created before numbering were numbered oldest first. Staff can look a case up by number, and search covers closed cases too. **Send to shipping** creates one exception on that order. Shipping sees the handoff summary, assignment, next action and deadline. The original service ticket shows the shipping resolution. A packing hold is optional until carrier handoff.
 
 ## Connections
 

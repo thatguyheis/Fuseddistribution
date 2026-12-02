@@ -25,7 +25,7 @@ export function renderAccess(container, state, api) {
     });
     openDialog(isNew ? 'Personal link for '+name : 'New link for '+name,
       el('div',{class:'stack'},
-        el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+(role==='service'?'customer service dashboard':'shipping desk')+' as '+roleLabels[role]+'.'),
+        el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+(role==='service'?'Fused Customer Service Dashboard':'Fused Shipping Dashboard')+' as '+roleLabels[role]+'.'),
         el('div',{class:'link-box'},input,copy),
         el('p',{class:'callout'},'Ask them to save it in Notes or a password manager. It keeps working until you revoke it or issue a new link. After 30 days without a visit they will need to open it again.'),
         isNew ? null : el('p',{class:'muted compact'},'Their old link and any signed-in devices stopped working just now.'),
