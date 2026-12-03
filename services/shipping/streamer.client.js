@@ -114,7 +114,7 @@ export function reportRows(reports,api,showName,withStreamer){
 }
 function renderReports(container,state,api){
   const {el,act,notify,fail,openDialog,closeDialog,button,table,empty,panel,field,input,select}=api;
-  const shows=state.shows||[],reports=state.streamReports||[];
+  const shows=(state.shows||[]).filter(s=>s.kind!=='promo'),reports=state.streamReports||[];
   const showName=id=>shows.find(s=>s.id===id)?.name||id;
   const stock=(state.inventory||[]).filter(i=>i.available>0);
   const owner=state.actor.role==='owner';

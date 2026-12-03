@@ -77,6 +77,8 @@ export function initOrders(sql) {
     `CREATE TABLE IF NOT EXISTS trackingEvents(id TEXT PRIMARY KEY, orderId TEXT NOT NULL, event TEXT NOT NULL, detail TEXT NOT NULL, carrier TEXT NOT NULL, tracking TEXT NOT NULL, createdAt TEXT NOT NULL, createdBy TEXT NOT NULL)`
   ];
   for (const schema of schemas) sql.exec(schema);
+  // Sign up promotions are giveaway campaigns stored beside shows (kind 'promo').
+  if (!sql.exec('PRAGMA table_info(shows)').toArray().some(c => c.name === 'kind')) sql.exec("ALTER TABLE shows ADD COLUMN kind TEXT NOT NULL DEFAULT 'show'");
 }
 
 export function ordersState(sql) {

@@ -187,6 +187,21 @@ function awardAction(sql,d,actor,claim) {
     status,orderId,actor.name,now(),id);
   return {id,orderId};
 }
+// Sign up promotion: freebies given to new accounts. Stored as a promo "show" so the usual
+// reserve, award and claim steps send each freebie to packing and take it out of stock.
+function startPromo(sql,d,actor) {
+  allow(actor,office);
+  const name=value(d.name,'promotion name'), channel=value(d.channel,'sales channel',20);
+  if(!['auction','whatnot','tiktok'].includes(channel)) fail('Choose a sales channel.');
+  const sku=value(d.sku,'SKU',80), qty=quantity(d.qty,'freebie units');
+  if(findStock(sql,sku).available<qty) fail('Too few units available for that promotion.',409);
+  const id='signup-'+crypto.randomUUID().slice(0,8);
+  sql.exec(`INSERT INTO shows(id,channel,name,host,cohosts,contact,kind) VALUES(?,?,?,?,'',?,'promo')`,
+    id,channel,name,'New account sign ups',actor.name);
+  const reserveId=crypto.randomUUID();
+  sql.exec('INSERT INTO inventory_reserves(id,showId,sku,total,actor,at) VALUES(?,?,?,?,?,?)',reserveId,id,sku,qty,actor.name,now());
+  return {id,reserveId};
+}
 function release(sql,d,actor) {
   allow(actor,warehouse);
   const id=value(d.id,'reservation'), r=requireRecord(first(sql,prizeStock+' WHERE r.id=?',id),'Reservation');
@@ -240,6 +255,7 @@ export function handleInventory(sql, action, data, actor) {
   switch(action) {
     case 'stock.save':return stockSetup(sql,data,actor);
     case 'stock.adjust':return adjust(sql,data,actor);
+    case 'promo.start':return startPromo(sql,data,actor);
     case 'giveaway.reserve':return reserve(sql,data,actor);
     case 'giveaway.release':return release(sql,data,actor);
     case 'giveaway.award':return recordAward(sql,data,actor);

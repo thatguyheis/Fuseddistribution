@@ -183,3 +183,37 @@ test('the streamer dashboard tracks giveaways; owner and streamers only; winners
   const bridge=await call('/shipping/api/open-streamer','POST','__Secure-shipping_session='+jo['__Secure-shipping_session']);
   assert.equal(bridge.status,204);
 });
+
+test('a sign up promotion gives one freebie per new account from shipping stock and ships it',async()=>{
+  const ownerKey=randomBytes(32).toString('base64url'), hostKey=randomBytes(32).toString('base64url');
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey)});
+  const call=(path,method='GET',cookie='',data,extra={})=>desk.fetch(new Request('https://desk.test'+path,{method,headers:{Cookie:cookie,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined}));
+  const cookies=res=>Object.fromEntries(res.headers.getSetCookie().map(c=>c.split(';')[0].split('=')).filter(([,v])=>v));
+  const owner=cookies(await call('/shipping/api/session','POST','',{key:ownerKey}));
+  const ship='__Secure-shipping_session='+owner['__Secure-shipping_session'];
+  let state=await (await call('/shipping/api/state','GET',ship)).json();
+  const change=async(cookie,action,data,path='/shipping/api/action')=>{const res=await call(path,'POST',cookie,{action,data},{'If-Match':String(state.revision),'Idempotency-Key':crypto.randomUUID()});if(res.ok)state.revision=(await res.clone().json()).revision;return res;};
+  assert.equal((await change(ship,'stock.save',{sku:'FREE-CENT',name:'Wheat cent',bin:'F1'})).status,200);
+  assert.equal((await change(ship,'stock.adjust',{sku:'FREE-CENT',delta:3,ref:'R1',reason:'Count'})).status,200);
+  assert.equal((await change(ship,'promo.start',{name:'New account freebie',channel:'whatnot',sku:'FREE-CENT',qty:9})).status,409);
+  assert.equal((await change(ship,'promo.start',{name:'New account freebie',channel:'whatnot',sku:'FREE-CENT',qty:2})).status,200);
+  state=await (await call('/shipping/api/state','GET',ship)).json();
+  const promo=state.shows.find(s=>s.kind==='promo'), reserve=state.reserves.find(r=>r.showId===promo.id);
+  assert.equal(state.inventory[0].available,1);
+  // One freebie per account: the same sign up recorded twice is the same award, a third account runs out.
+  const signup=winnerRef=>change(ship,'giveaway.award',{reserveId:reserve.id,awardRef:'signup:'+winnerRef,winnerRef,qty:1});
+  assert.equal((await signup('newbie1')).status,200);
+  assert.equal((await signup('newbie1')).status,200);
+  assert.equal((await signup('newbie2')).status,200);
+  assert.equal((await signup('newbie3')).status,409);
+  state=await (await call('/shipping/api/state','GET',ship)).json();
+  const award=state.awards.find(a=>a.winnerRef==='newbie1');
+  assert.equal((await change(ship,'giveaway.claim',{id:award.id})).status,200);
+  state=await (await call('/shipping/api/state','GET',ship)).json();
+  assert.ok(state.orders.some(o=>o.showId===promo.id&&o.settlement==='prize'&&o.buyerRef==='newbie1'));
+  assert.equal(state.inventory[0].onHand,2);
+  // Promotions are not streams.
+  assert.equal((await change(ship,'access.create',{name:'Jo',role:'host',digest:await digest(hostKey)})).status,200);
+  const jo=cookies(await call('/streamers/api/session','POST','',{key:hostKey}));
+  assert.equal((await change('__Secure-streamer_session='+jo['__Secure-streamer_session'],'stream.report',{showId:promo.id,streamDate:'2026-12-01',salesCents:1,freebies:[]},'/streamers/api/action')).status,404);
+});

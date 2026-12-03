@@ -65,6 +65,26 @@ export function renderInventory(container,state,api) {
   if(ship && items.length) stockPanel.append(details('Receive or adjust stock',form('stock.adjust',[
     skuSelect(),amount('delta','Units to add or remove',{min:-100000}),text('ref','Receipt or count reference'),text('reason','Reason',240)
   ],'Record stock adjustment')));
+  // Sign up promotion: a freebie for each new account, shipped like any other giveaway prize.
+  const promos=shows.filter(s=>s.kind==='promo'), channelNames={auction:'Auction',whatnot:'Whatnot',tiktok:'TikTok'};
+  const promoReserves=reserves.filter(r=>promos.some(p=>p.id===r.showId));
+  const promoPanel=block('Sign up promotion',el('p',{class:'muted compact'},'New accounts get a freebie from stock. Record each sign up here; confirming the claim below sends the freebie to packing.'),
+    table(['Promotion','Freebie','Set aside','Sign ups waiting','Sent to packing','Left'],promoReserves.map(r=>{
+      const p=promos.find(x=>x.id===r.showId), list=awards.filter(a=>a.reserveId===r.id);
+      const sum=st=>String(list.filter(a=>a.status===st).reduce((n,a)=>n+a.qty,0));
+      return [el('div',{},el('strong',{},p.name),el('small',{},channelNames[p.channel]||p.channel)),
+        (inventory.find(i=>i.sku===r.sku)?.name||r.sku),String(r.total),sum('awarded'),sum('issued'),String(r.unassigned)];
+    }),'No sign up promotion running yet.'));
+  if(office && items.length) promoPanel.append(details('Start a sign up promotion',form('promo.start',[
+    text('name','Promotion name'),select('channel','Where accounts sign up',Object.entries(channelNames)),
+    select('sku','Freebie from stock',inventory.filter(i=>i.available>0).map(i=>[i.sku,i.name+' · '+i.available+' available'])),
+    amount('qty','Freebies to set aside')
+  ],'Start promotion')));
+  const openPromos=promoReserves.filter(r=>r.unassigned>0);
+  if(openPromos.length) promoPanel.append(details('Record a new sign up',form('giveaway.award',[
+    select('reserveId','Promotion',openPromos.map(r=>[r.id,(promos.find(p=>p.id===r.showId)?.name)+' · '+r.unassigned+' left'])),
+    text('winnerRef','New account username or ID',96)
+  ],'Record sign up',d=>({...d,awardRef:'signup:'+d.winnerRef.trim().toLowerCase(),qty:1}))));
   const reservations=block('Show reservations',table(['Show','SKU','Reserved at opening','Awaiting award','Issued','Released','Actions'],
     reserves.map(r=>[showName(r.showId),r.sku,String(r.total),String(r.unassigned),String(r.issued),String(r.released),
       ship&&r.unassigned ? actButton('Release unused','giveaway.release',{id:r.id}) : '—']),
@@ -77,7 +97,7 @@ export function renderInventory(container,state,api) {
     select('reserveId','Show and reserved SKU',approvedReserves.map(r=>[r.id,showName(r.showId)+' · '+r.sku+' · '+r.unassigned+' available'])),
     text('awardRef','Platform award reference'),text('winnerRef','Winner account reference',96),amount('qty','Units won',{max:9999})
   ],'Record award')));
-  awardsPanel.append(table(['Show and award','Winner reference','Prize','Status','Shipment or action'],awards.map(a=>{
+  awardsPanel.append(table(['Show or promotion and award','Winner reference','Prize','Status','Shipment or action'],awards.map(a=>{
     const r=reserves.find(x=>x.id===a.reserveId);
     const o=orders.find(x=>x.id===a.orderId);
     let action=o?.ref || '—';
@@ -92,7 +112,7 @@ export function renderInventory(container,state,api) {
   }),'Record each verified winner using the giveaway reference from the platform.'));
   const log=ship&&adjustments.length?details('Recent stock adjustments',table(['Reference','SKU','Quantity','Reason','Recorded by'],
     adjustments.map(a=>[a.ref,a.sku,String(a.delta),a.reason,a.actor+' · '+date(a.at)]),'')):null;
-  sum(container,[stockPanel,reservations,awardsPanel,log]);
+  sum(container,[stockPanel,promoPanel,reservations,awardsPanel,log]);
 }
 
 export function renderAddons(container,state,api) {

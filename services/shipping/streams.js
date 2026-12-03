@@ -43,7 +43,7 @@ export function handleStreams(sql,action,data,actor) {
   if (action!=='stream.report') return undefined;
   if (!streamers.includes(actor.role)) fail('Only streamers can post a stream report.',403);
   const showId=text(data.showId,'show',96), title=text(data.title,'stream name',120);
-  if (showId && !first(sql,'SELECT id FROM shows WHERE id=?',showId)) fail('Show not found.',404);
+  if (showId && !first(sql,"SELECT id FROM shows WHERE id=? AND kind<>'promo'",showId)) fail('Show not found.',404);
   if (!showId && !title) fail('Choose a show or enter the stream name.');
   const streamDate=text(data.streamDate,'stream date',10,true);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(streamDate) || !Number.isFinite(Date.parse(streamDate+'T00:00:00Z'))) fail('Enter a valid stream date.');

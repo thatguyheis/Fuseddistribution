@@ -34,6 +34,10 @@ The **Fused Trader Dashboard** (`/traders/`, owner and Trader roles; trader link
 
 Trader inventory (`trader_stock`) is separate from giveaway inventory. **Sell as add-on** records a sale on an open parcel and holds the units. Shipping sees it on the order as awaiting payment. The owner or Data entry confirms payment under Buyer add-ons, which adds the coin to the packing list and deducts trader stock.
 
+## Sign up promotion (freebies)
+
+Owner and data entry start a promotion under Giveaways & inventory: a name, the channel where accounts sign up, a freebie SKU and how many to set aside. The units are held from stock like a show reservation. Each new account is recorded once (`signup:<account>`), and confirming the claim puts the freebie on a prize parcel for packing and takes it out of stock. Promotions are stored as shows with `kind = 'promo'` and are kept out of stream reports.
+
 ## Giveaways (streamers)
 
 The **Fused Streamer Dashboard** (`/streamers/`, owner and Streamer roles; the Streamer role is the former Live sales role, and its new links open this dashboard directly) has Giveaways, Prizes and Estimator. Shipping reserves giveaway stock for a show; streamers record each winner (platform username, giveaway number, quantity) with `giveaway.award`, the only action this dashboard sends. Shipping sees each winner under Giveaways & inventory, confirms the claim and the prize goes on a packing list, in the winner's parcel for that show or a separate prize parcel. The tracker follows each prize: waiting for shipping, in packing, packed, shipped (with tracking), delivered or unclaimed. The Estimator is the trader spot calculator without stock or sales. Streamers see order references, status and tracking for prize parcels only, never buyer contact details. Both standalone dashboards share `dash-shell.client.js`.
