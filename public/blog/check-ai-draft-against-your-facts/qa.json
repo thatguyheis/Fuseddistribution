@@ -1,0 +1,22 @@
+{
+  "slug": "check-ai-draft-against-your-facts",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-03T14:12:47.839Z",
+  "review_notes": [
+    "Doticus editorial review: canonical/root-relative links, story facts, image and source attribution, exact voice and reviewed encoded frames, caption validation, and full hosted video hash checked by the release owner. Production helper reran qa-local and local hash/ffprobe validation before attesting these exact files."
+  ],
+  "artifactSha256": {
+    "verified.md": "46208b91fb779cfc3c05382757813420b65f4e7fb3fc62f1cdbc3337b57999bc",
+    "index.html": "4b09e513e43f888b36269979a973b76ee878800568aa6c6e78b133919b00c6b7",
+    "meta.json": "dfa17713a3e78aff43facb3712863f637eca33d47e5fbcb55977b255e7c695cd",
+    "research.json": "7cdbb6a1efb8657e711b2c75d39b03d498ca2c4d36f294edcc49d7808284aa32",
+    "hero.jpg": "94d49a78222570c1dd39b0383b3e459a31b3b6f0e0261754f96fb28b48e49643",
+    "photo-post.jpg": "36783cec574636386ca24ed1a91799555158f8506b913c48ce1a5e4023d4ce29",
+    "reel-script.md": "0354ffe1b3379318fec1f0d6bd357910993edd6c5c258d47e045ed1e0125a9f7",
+    "reel-data.md": "63cd4bdbc609fc5307207da8288c6afba028271ce0e44de255a558d9c448d11f",
+    "social-copy.json": "8f6dae699c5a1ec8c42cf3547340730807f030378f4312aff96ef6f3749d2f3a"
+  }
+}

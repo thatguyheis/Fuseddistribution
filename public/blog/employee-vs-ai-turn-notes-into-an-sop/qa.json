@@ -1,0 +1,22 @@
+{
+  "slug": "employee-vs-ai-turn-notes-into-an-sop",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-03T14:12:47.840Z",
+  "review_notes": [
+    "Doticus editorial review: canonical/root-relative links, story facts, image and source attribution, exact voice and reviewed encoded frames, caption validation, and full hosted video hash checked by the release owner. Production helper reran qa-local and local hash/ffprobe validation before attesting these exact files."
+  ],
+  "artifactSha256": {
+    "verified.md": "5ee5b6df0cb33084b2bbda95facd3214e7975b428f2b2a9bc514a7f8be38f65e",
+    "index.html": "f9ee077f10584b2ecd2384aa5c98e059bff5590ca33c2241ed8e8e91ac75fdfb",
+    "meta.json": "b3f99500d1b768435741983d7a87afea07b9c9f5789b8d77b32dcf6d2d9ab46f",
+    "research.json": "3a303b84d2dc90ffb5f2d69ce3316a1411765ae568bf20da7b1fd85fda50b104",
+    "hero.jpg": "7703867f614b26c1dd934b9e7b8e8e38a2f16ca247f7f6848b37f4bc4f67d882",
+    "photo-post.jpg": "f393972d946214e73aa722eec8207a1a1f2c827f0e5890916118c67c0562fc49",
+    "reel-script.md": "bb3d081777fc30fd3b2642b25219b2427e85c858f0601cb699a70e537720b417",
+    "reel-data.md": "59135a6b26a0b8ef94e0e92937c9317ba79e538b9dbb30a81dc72f9611649985",
+    "social-copy.json": "682927181aed98604f19f065d494fb5d9629d0c8f0343e9f5309cf9ded66a562"
+  }
+}

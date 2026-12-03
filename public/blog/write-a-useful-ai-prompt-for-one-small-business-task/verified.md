@@ -71,6 +71,14 @@ The habit to keep is simple: define the task, supply safe context, describe the 
 - [Uploading files and audio to ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt)
 - [Does ChatGPT tell the truth?](https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth)
 
+## A first prompt you can copy: A repotting demo
+
+Start with one thing you can actually check. This example is fictional:
+
+> Write a three-sentence Instagram announcement for neighbors who have never repotted a plant. The demo is free and starts at 11 a.m. on Saturday at 42 Example Street. No reservation is needed. Use only those facts. Don’t add supplies, parking, or a limited number of spots unless I give you that information.
+
+Read the result with your notes open. Can a beginner tell what it is, when and where to go, and whether they need to sign up? If the AI adds a promise, remove it or confirm it before you post. Here’s [how I check an AI draft against a fact sheet](/blog/check-ai-draft-against-your-facts/).
+
 ## Related
 
 - [Where to Start With AI on a Small Budget](/blog/where-to-start-with-ai-low-cost-sop/)

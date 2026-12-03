@@ -1,0 +1,172 @@
+{
+  "profile": "fused-tech-short-v1",
+  "slug": "check-ai-draft-against-your-facts",
+  "id": "T-29",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Owner requested production of the three beginner tech pairs on December 2, 2026.",
+    "publicationRequest": "Owner approved publishing the three companion articles and proceeding with the blog-only release in the December 2–3, 2026 release conversation."
+  },
+  "approvedHook": "AI can write a confident announcement with the wrong date. Here's a simple way to catch it.",
+  "approvedCta": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+  "narration": [
+    "AI can write a confident announcement with the wrong date. Here's a simple way to catch it.",
+    "Start with the details you already know. Here is a made up event at a bookshop.",
+    "My source note says March sixth, from ten to noon, at the address on this card.",
+    "I ask AI to write from that note only, without filling in any missing details.",
+    "Put your source and the draft side by side. Compare dates, names, numbers and links.",
+    "In this simulated mistake, the draft says March thirteenth. The source says March sixth.",
+    "Change it to match the source. If a draft promises free coffee and your note never mentions it, take it out.",
+    "Read the corrected version yourself. A sentence can sound great and still tell customers the wrong thing.",
+    "Keep the source note next to your draft. That makes this check easy to repeat.",
+    "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems."
+  ],
+  "scriptSha256": "0354ffe1b3379318fec1f0d6bd357910993edd6c5c258d47e045ed1e0125a9f7",
+  "sha256": "50fcee4d8f1db6ccb99b756b10cdf5a264a7a6f0ebf77e11b76bc85d18e2021c",
+  "seconds": 60.87,
+  "bytes": 5884068,
+  "lufs": -17.3,
+  "truePeakDb": -1.0,
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "captionBandChecks": [
+    {
+      "seconds": 16,
+      "meanAbsolutePixelError": 0.829
+    },
+    {
+      "seconds": 16.5,
+      "meanAbsolutePixelError": 0.474
+    },
+    {
+      "seconds": 17,
+      "meanAbsolutePixelError": 0.882
+    },
+    {
+      "seconds": 17.5,
+      "meanAbsolutePixelError": 0.849
+    },
+    {
+      "seconds": 18,
+      "meanAbsolutePixelError": 0.953
+    },
+    {
+      "seconds": 36,
+      "meanAbsolutePixelError": 0.773
+    },
+    {
+      "seconds": 46,
+      "meanAbsolutePixelError": 0.912
+    }
+  ],
+  "visualReview": {
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "sha256": "50fcee4d8f1db6ccb99b756b10cdf5a264a7a6f0ebf77e11b76bc85d18e2021c",
+    "frames": [
+      0,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      59
+    ]
+  },
+  "speech": [
+    {
+      "segment": 1,
+      "score": 1.0,
+      "heard": "AI can write a confident announcement with the wrong date. Here's a simple way to catch it.",
+      "expected": "AI can write a confident announcement with the wrong date. Here's a simple way to catch it.",
+      "audioSha256": "5625bbdbebb4175bf63050294b7bf4bd8ccc2355af30c179c4dba0e342f4291e",
+      "issues": []
+    },
+    {
+      "segment": 2,
+      "score": 1.0,
+      "heard": "Start with the details you already know. Here is a made -up event at a bookshop.",
+      "expected": "Start with the details you already know. Here is a made up event at a bookshop.",
+      "audioSha256": "413b15979c653118906464ff0f8a89be4843a1ad7135d31f66b7cb7a6d90b208",
+      "issues": []
+    },
+    {
+      "segment": 3,
+      "score": 1.0,
+      "heard": "My source note says March 6th from 10 to noon at the address on this card.",
+      "expected": "My source note says March sixth, from ten to noon, at the address on this card.",
+      "audioSha256": "7aa2efad3b54936a567f7ecbb73fd5117b4b257f30cd4a82f44fdeb06e355a34",
+      "issues": []
+    },
+    {
+      "segment": 4,
+      "score": 1.0,
+      "heard": "I ask AI to write from that note only, without filling in any missing details.",
+      "expected": "I ask AI to write from that note only, without filling in any missing details.",
+      "audioSha256": "ba68df87ae4b16857ee23d4cd1320484e345c7c1fd3c5a3d47aacc4dc0d3aa1c",
+      "issues": []
+    },
+    {
+      "segment": 5,
+      "score": 1.0,
+      "heard": "Put your source and the draft side by side. Compare dates, names, numbers, and links.",
+      "expected": "Put your source and the draft side by side. Compare dates, names, numbers and links.",
+      "audioSha256": "29768c4bb2934a30f79922deeb69aa65befab8ef95a1c80642cd653e92711a7c",
+      "issues": []
+    },
+    {
+      "segment": 6,
+      "score": 1.0,
+      "heard": "In this simulated mistake, the draft says March 13th. The source says March 6th.",
+      "expected": "In this simulated mistake, the draft says March thirteenth. The source says March sixth.",
+      "audioSha256": "35fbb1e7215ea72ec0000b4a148e9b1f573d90ad95a72ad5bcca2dd7ce58b476",
+      "issues": []
+    },
+    {
+      "segment": 7,
+      "score": 1.0,
+      "heard": "Change it to match the source if a draft promises free coffee and your note never mentions it take it out",
+      "expected": "Change it to match the source. If a draft promises free coffee and your note never mentions it, take it out.",
+      "audioSha256": "f48867966b96347c380e8c0e8fc0d8834af0f593c3c9e481dc4143431408dfc4",
+      "issues": []
+    },
+    {
+      "segment": 8,
+      "score": 1.0,
+      "heard": "Read the corrected version yourself. A sentence can sound great and still tell customers the wrong thing.",
+      "expected": "Read the corrected version yourself. A sentence can sound great and still tell customers the wrong thing.",
+      "audioSha256": "30b424713f4a3ca4a28a8a53dccb15e3209d175290ecbe42a9217d76e96453c1",
+      "issues": []
+    },
+    {
+      "segment": 9,
+      "score": 1.0,
+      "heard": "Keep the source note next to your draft. That makes this check easy to repeat.",
+      "expected": "Keep the source note next to your draft. That makes this check easy to repeat.",
+      "audioSha256": "0a0823a1f428d52ec624c9904c10796f55b20d0ded28005abcad052fc5871cd5",
+      "issues": []
+    },
+    {
+      "segment": 10,
+      "score": 1.0,
+      "heard": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+      "expected": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+      "audioSha256": "53694d389e3daa2fa7473c17d536e9d09a4b65c21a7ef53f6f37130900e98526",
+      "issues": []
+    }
+  ]
+}

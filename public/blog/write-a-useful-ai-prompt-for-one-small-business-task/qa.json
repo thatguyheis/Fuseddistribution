@@ -1,38 +1,22 @@
 {
   "slug": "write-a-useful-ai-prompt-for-one-small-business-task",
-  "score": 92,
+  "score": 90,
   "pass": true,
   "blockers": [],
   "mode": "codex-editorial",
-  "reviewedAt": "2026-11-10",
-  "reviewer": "Codex",
+  "reviewed_at": "2026-12-03T14:12:47.838Z",
   "review_notes": [
-    "Reviewed the 1100+ word article against current primary sources and labeled illustrative examples as fictional.",
-    "Reviewed the question-led seven-scene script, source labels, CTA, cleared sound effects, mobile-safe original art, and enrichment flow.",
-    "Package QA passes. Encoded MP4, audio, caption, and final-card review remains a separate overnight release gate.",
-    "Verified exact sound excerpts with ffmpeg: metal thunk begins at 2 seconds; removed silent 0.2-second selection.",
-    "Reviewed added companion video player: same-origin MP4, approved article hero poster, and no fabricated sent-platform links. Existing article/source review retained. Nick explicitly approved the exact shorter video; release is READY."
+    "Doticus editorial review: canonical/root-relative links, story facts, image and source attribution, exact voice and reviewed encoded frames, caption validation, and full hosted video hash checked by the release owner. Production helper reran qa-local and local hash/ffprobe validation before attesting these exact files."
   ],
-  "attentionOptimizationVersion": 1,
-  "hook": {
-    "questionHookRequired": true,
-    "spokenText": "What should an AI prompt say?",
-    "visibleText": "What should an AI prompt say?"
-  },
   "artifactSha256": {
-    "verified.md": "7daf99329d0cc754285796cc2a6937e1b2ffdd7d0abd3a6a2695f5302550a1ab",
-    "index.html": "952eb0ba6c295e5784d32e0e33a09171afbc1fab25028453be1c922fe9c19a11",
-    "meta.json": "1a37ff39fcea6c56530faf4135e40c4c04f3315079074cda964a03a59ceb4fa2",
+    "verified.md": "8a8886dcf8841330b30dc4814e57ffdffd8fa5654ff8d7a20c17d47cbc33fa0b",
+    "index.html": "7f2ed6c503a4f57f08e31ecb0b7912e1be0659f0a0fc432247bf13b31a199dfc",
+    "meta.json": "ed56a59345b00840b04dcbe2624bb17f49f6cd55dbcf82f1643017cf78016db3",
     "research.json": "01126e63773903e3c12d3fb7a70695960a32bb15622d38ee18c58bfc357ce7c2",
     "hero.jpg": "ae9023a410a4671bc229e3e70de2b53d719525af69927a59d65c57c7079236f2",
     "photo-post.jpg": "dc28f515abf368982d3eff07a4151f3278b7135a2ab5238264ec6f5c2fd5c1f2",
-    "reel-script.md": "5acd7ac5cb1fc095f17577cbbcab17cebe58d73bc26ac2f258d68e641d194dca",
-    "reel-data.md": "14892a19f1dab0ab3bd60de3a3f8f54ca62d27701403279341371ad53da0ed97",
-    "social-copy.json": "d62da91c2163a7fc832f9c22707ed5f85e581b5ad565705deca9a90cc8e13f77",
-    "enrichment-plan.json": "1a86245cb916ad477da13408c7a9f8cbf1880bacb737a4ff16ac6735e02e60d1",
-    "attention-review.json": "30452a0c496fe0928d81886f941b3fc4913aeae0545da85ec3035b84d5900e1e",
-    "presentation-plan.json": "8e353d341d0c647c7c4a98c75e8520468a99a51408315543768e174b8f1495fe",
-    "social-video.json": "27e26db15f03b2323871d248032679ab74bddf3add50539e014458ac196f684c"
-  },
-  "reviewed_at": "2026-11-11T23:52:44.544769+00:00"
+    "reel-script.md": "b03e3115227e772657744048ec5133539c4c893e803132461bcf59d1cd7b11a6",
+    "reel-data.md": "44f7460523025cad05951fc398b143e58df0d321ac3142307155bf1a732b971e",
+    "social-copy.json": "5764b8923ceebe1494cdea0bb48dc450a86f13c0df1add21b2b6fa435e6d4b6f"
+  }
 }

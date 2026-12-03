@@ -1,42 +1,32 @@
 # Reel Script: write-a-useful-ai-prompt-for-one-small-business-task
-format: long-form
-engagement-policy: 1
-content-kind: educate
+format: fused-tech-short-v1
 
----
-## HOOK
-**Duration:** 4s
-Narration: What should an AI prompt say?
+## Segment 1
+Narration: If your first AI prompt is just write a post, what is it supposed to know about your business?
 
----
-## OVERLAY: Pick one repeatable task
-**Duration:** 20s
-Narration: Start with work you already understand, so you can judge whether the answer is useful. Choose a bounded example, such as turning public event notes into one caption. Skip a sweeping request like “run my business.” Decide who will read the caption, what they need to know, and which details must stay accurate.
+## Segment 2
+Narration: Start with one real task. I want a short announcement for a plant shop event.
 
----
-## OVERLAY: Give safe context
-**Duration:** 20s
-Narration: Tell the model the audience, purpose, and approved facts. If the task depends on a document, include only the relevant passage. For practice, use a fictional event rather than customer records. Name the source that controls if two details disagree, and ask the model to list missing information instead of filling gaps.
+## Segment 3
+Narration: Then give it an audience. This announcement is for people who have never repotted a plant.
 
----
-## OVERLAY: State the limits
-**Duration:** 20s
-Narration: Set boundaries that protect the result. Say what to include, what to leave out, and what the model must not invent. For the event caption, you might forbid an unconfirmed price, address, deadline, or registration link. Clear limits make the output easier to check, but they do not prove that its claims are true.
+## Segment 4
+Narration: Add the facts: a free demo on Saturday, at eleven, with no reservation needed.
 
----
-## OVERLAY: Name the output
-**Duration:** 20s
-Narration: Describe the shape of the answer you need. Ask for one caption under a chosen word count, a short checklist, or a table with named columns. State the tone in plain words, such as friendly and direct. Add a length limit only when the next step has a real space constraint.
+## Segment 5
+Narration: Give it a format. I asked for three short sentences for Instagram and a friendly tone.
 
----
-## OVERLAY: Check and refine
-**Duration:** 20s
-Narration: Compare the draft with the source and your goal. Verify names, dates, and claims before use. If it is too long, refine the length instruction; if it missed context, supply the source. Change one part at a time. Save the useful prompt with its approved input and review steps in your SOP.
+## Segment 6
+Narration: Here is the draft from that prompt. The time and reservation details came from the facts I supplied.
 
----
-## QUESTION
-**Duration:** 10s
-Text: Which task will you test first?
-Subtext: ONE SMALL TEST
-Engagement-beat: identity
-Narration: Which task will you test first?
+## Segment 7
+Narration: The first line sounds a little formal. I can ask it to change just that line.
+
+## Segment 8
+Narration: Read the full post again. Check the date, time and address before you share it.
+
+## Segment 9
+Narration: Save the request that worked. Next time, swap in the new facts instead of starting from scratch.
+
+## Segment 10
+Narration: Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.

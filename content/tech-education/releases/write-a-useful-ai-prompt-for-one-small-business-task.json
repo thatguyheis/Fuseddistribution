@@ -1,0 +1,172 @@
+{
+  "profile": "fused-tech-short-v1",
+  "slug": "write-a-useful-ai-prompt-for-one-small-business-task",
+  "id": "T-28",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Owner requested production of the three beginner tech pairs on December 2, 2026.",
+    "publicationRequest": "Owner approved publishing the three companion articles and proceeding with the blog-only release in the December 2–3, 2026 release conversation."
+  },
+  "approvedHook": "If your first AI prompt is just write a post, what is it supposed to know about your business?",
+  "approvedCta": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+  "narration": [
+    "If your first AI prompt is just write a post, what is it supposed to know about your business?",
+    "Start with one real task. I want a short announcement for a plant shop event.",
+    "Then give it an audience. This announcement is for people who have never repotted a plant.",
+    "Add the facts: a free demo on Saturday, at eleven, with no reservation needed.",
+    "Give it a format. I asked for three short sentences for Instagram and a friendly tone.",
+    "Here is the draft from that prompt. The time and reservation details came from the facts I supplied.",
+    "The first line sounds a little formal. I can ask it to change just that line.",
+    "Read the full post again. Check the date, time and address before you share it.",
+    "Save the request that worked. Next time, swap in the new facts instead of starting from scratch.",
+    "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems."
+  ],
+  "scriptSha256": "b03e3115227e772657744048ec5133539c4c893e803132461bcf59d1cd7b11a6",
+  "sha256": "4e34cbf8e2ec3ab0a2a0c93c17340b74342f992542ef751387c727305219c117",
+  "seconds": 59.87,
+  "bytes": 5974608,
+  "lufs": -17.3,
+  "truePeakDb": -1.41,
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "captionBandChecks": [
+    {
+      "seconds": 16,
+      "meanAbsolutePixelError": 0.949
+    },
+    {
+      "seconds": 16.5,
+      "meanAbsolutePixelError": 1.021
+    },
+    {
+      "seconds": 17,
+      "meanAbsolutePixelError": 0.934
+    },
+    {
+      "seconds": 17.5,
+      "meanAbsolutePixelError": 0.817
+    },
+    {
+      "seconds": 18,
+      "meanAbsolutePixelError": 0.605
+    },
+    {
+      "seconds": 36,
+      "meanAbsolutePixelError": 0.872
+    },
+    {
+      "seconds": 46,
+      "meanAbsolutePixelError": 1.04
+    }
+  ],
+  "visualReview": {
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "sha256": "4e34cbf8e2ec3ab0a2a0c93c17340b74342f992542ef751387c727305219c117",
+    "frames": [
+      0,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      59
+    ]
+  },
+  "speech": [
+    {
+      "segment": 1,
+      "score": 1.0,
+      "heard": "If your first AI prompt is just write a post, what is it supposed to know about your business?",
+      "expected": "If your first AI prompt is just write a post, what is it supposed to know about your business?",
+      "audioSha256": "4c7d80e903cda68a15522b5f7b661fac6de621ad8bf6ddf96535ded6f27acb30",
+      "issues": []
+    },
+    {
+      "segment": 2,
+      "score": 1.0,
+      "heard": "Start with one real task. I want a short announcement for a plant shop event.",
+      "expected": "Start with one real task. I want a short announcement for a plant shop event.",
+      "audioSha256": "cf485cab9a4175587db1edcffb2cba65a6b14182ba7b88c825c6c4cf0eb69fb5",
+      "issues": []
+    },
+    {
+      "segment": 3,
+      "score": 1.0,
+      "heard": "Then, give it an audience. This announcement is for people who have never repotted a plant.",
+      "expected": "Then give it an audience. This announcement is for people who have never repotted a plant.",
+      "audioSha256": "36dd030f1e05f20b2303659b53ad020f05f86a8440a90410674ad9ac7cfd283a",
+      "issues": []
+    },
+    {
+      "segment": 4,
+      "score": 1.0,
+      "heard": "Add the facts, a free demo on Saturday, at 11, with no reservation needed.",
+      "expected": "Add the facts: a free demo on Saturday, at eleven, with no reservation needed.",
+      "audioSha256": "e0ccc9bb8eb575a214172f152f68247b80b0da2ca21c698a81c1f2ab64af906a",
+      "issues": []
+    },
+    {
+      "segment": 5,
+      "score": 1.0,
+      "heard": "Give it a format. I asked for three short sentences for Instagram and a friendly tone.",
+      "expected": "Give it a format. I asked for three short sentences for Instagram and a friendly tone.",
+      "audioSha256": "43e7d952180e4cd6ae8b7da50f915089e7ab88e72154059336e1d7e573e42f55",
+      "issues": []
+    },
+    {
+      "segment": 6,
+      "score": 0.9938,
+      "heard": "Here's the draft from that prompt. The time and reservation details came from the facts I supplied.",
+      "expected": "Here is the draft from that prompt. The time and reservation details came from the facts I supplied.",
+      "audioSha256": "82cc860fee9d1c5ba23a37ed6894b89b08645ad1ecf86679c6cf283a8ea405b0",
+      "issues": []
+    },
+    {
+      "segment": 7,
+      "score": 1.0,
+      "heard": "The first line sounds a little formal. I can ask it to change just that line.",
+      "expected": "The first line sounds a little formal. I can ask it to change just that line.",
+      "audioSha256": "886e9cebf2362d5b114ed18649909a0fdb913f8cc89dac06f426cedda4bd4bf7",
+      "issues": []
+    },
+    {
+      "segment": 8,
+      "score": 1.0,
+      "heard": "Read the full post again check the date time and address before you share it",
+      "expected": "Read the full post again. Check the date, time and address before you share it.",
+      "audioSha256": "3a4a509a2649d0a943267ca83d0951b05aed362d2499306296d1a44350eed085",
+      "issues": []
+    },
+    {
+      "segment": 9,
+      "score": 1.0,
+      "heard": "Save the request that worked. Next time, swap in the new facts instead of starting from scratch.",
+      "expected": "Save the request that worked. Next time, swap in the new facts instead of starting from scratch.",
+      "audioSha256": "b8e08626d6d4ba3954cfd6dad21b3e1b430d6906275e3c676edc972b0ab5f3f1",
+      "issues": []
+    },
+    {
+      "segment": 10,
+      "score": 1.0,
+      "heard": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+      "expected": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+      "audioSha256": "53694d389e3daa2fa7473c17d536e9d09a4b65c21a7ef53f6f37130900e98526",
+      "issues": []
+    }
+  ]
+}

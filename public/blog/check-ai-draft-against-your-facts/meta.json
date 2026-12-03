@@ -1,0 +1,32 @@
+{
+  "title": "How to Check an AI Draft Before You Publish It",
+  "slug": "check-ai-draft-against-your-facts",
+  "description": "Compare dates, prices, addresses and promises in an AI draft with a confirmed fact sheet, flag any gaps, and correct the copy before a customer acts on it.",
+  "alt": "Draft announcement beside confirmed fact sheet",
+  "date": "2026-12-02",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "brand": "tech",
+  "author": "Nick",
+  "ctaLine": "Use the example to review one routine task.",
+  "contentGraphic": {
+    "label": "A practical checklist",
+    "rows": [
+      {
+        "condition": "Confirmed fact",
+        "action": "Check the organizer’s current note"
+      },
+      {
+        "condition": "Draft claim",
+        "action": "Compare each date, price and promise"
+      },
+      {
+        "condition": "Missing source",
+        "action": "Ask before publishing"
+      }
+    ]
+  }
+}

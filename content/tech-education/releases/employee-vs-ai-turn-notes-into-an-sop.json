@@ -1,0 +1,163 @@
+{
+  "profile": "fused-tech-short-v1",
+  "slug": "employee-vs-ai-turn-notes-into-an-sop",
+  "id": "T-30-v2",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Owner requested production of the three beginner tech pairs on December 2, 2026.",
+    "publicationRequest": "Owner approved publishing the three companion articles and proceeding with the blog-only release in the December 2–3, 2026 release conversation."
+  },
+  "approvedHook": "What's the difference between an employee and an AI?",
+  "approvedCta": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+  "narration": [
+    "What's the difference between an employee and an AI?",
+    "An employee can turn to you and ask what the usual time means. If an AI is running on its own, you need to tell it what to do when a detail is missing.",
+    "Say your notes read: Get the pickup counter ready at the usual time. Flag bags with no names. That works as a reminder, not as training.",
+    "Turn it into an SOP. That's a written procedure that says when to start, what to do, and what to do when something goes wrong.",
+    "Here's the rewrite. At eight forty five on Saturday, open the pickup list. Check each paid order for a name.",
+    "If a name is missing, flag the order and send it to the shift lead. Don't guess. You're done when every paid order is checked.",
+    "An employee can check the bags. An AI with access can check the pickup list, but it can't see a bag.",
+    "If the next person has to ask what you meant, your AI will need an answer too.",
+    "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems."
+  ],
+  "scriptSha256": "bb3d081777fc30fd3b2642b25219b2427e85c858f0601cb699a70e537720b417",
+  "sha256": "b3a4f4a5902dfca80d010be30916239535f61ce79c705d1a68c2910623d207ee",
+  "seconds": 64.53,
+  "bytes": 7839533,
+  "lufs": -17.0,
+  "truePeakDb": -1.41,
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "captionBandChecks": [
+    {
+      "seconds": 16,
+      "meanAbsolutePixelError": 0.636
+    },
+    {
+      "seconds": 16.5,
+      "meanAbsolutePixelError": 0.704
+    },
+    {
+      "seconds": 17,
+      "meanAbsolutePixelError": 0.689
+    },
+    {
+      "seconds": 17.5,
+      "meanAbsolutePixelError": 0.655
+    },
+    {
+      "seconds": 18,
+      "meanAbsolutePixelError": 0.638
+    },
+    {
+      "seconds": 36,
+      "meanAbsolutePixelError": 0.859
+    },
+    {
+      "seconds": 46,
+      "meanAbsolutePixelError": 0.658
+    }
+  ],
+  "visualReview": {
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "sha256": "b3a4f4a5902dfca80d010be30916239535f61ce79c705d1a68c2910623d207ee",
+    "frames": [
+      0,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      59
+    ]
+  },
+  "speech": [
+    {
+      "segment": 1,
+      "score": 1.0,
+      "heard": "What's the difference between an employee and an AI?",
+      "expected": "What's the difference between an employee and an AI?",
+      "audioSha256": "d70b14691ef8d979ec33fcea75cc9065c222a82483c3f2acae6211baea745d5a",
+      "issues": []
+    },
+    {
+      "segment": 2,
+      "score": 1.0,
+      "heard": "An employee can turn to you and ask what the usual time means. If an AI is running on its own, you need to tell it what to do when a detail is missing.",
+      "expected": "An employee can turn to you and ask what the usual time means. If an AI is running on its own, you need to tell it what to do when a detail is missing.",
+      "audioSha256": "b7fea09b0b0c103b307b47895cf7790092d872bb4d8f3becb7bb3a66519185f6",
+      "issues": []
+    },
+    {
+      "segment": 3,
+      "score": 0.9858,
+      "heard": "Say your notes read get the pickup counter ready at the usual time fly bags with no names That works as a reminder not as training",
+      "expected": "Say your notes read: Get the pickup counter ready at the usual time. Flag bags with no names. That works as a reminder, not as training.",
+      "audioSha256": "8fca63dd6f6fab9f247bfd1f1ce0dc2fa353a3b4a5d3a7aa8f8d6493da59c432",
+      "issues": []
+    },
+    {
+      "segment": 4,
+      "score": 1.0,
+      "heard": "Turn it into an SOP. That's a written procedure that says when to start what to do and what to do when something goes wrong",
+      "expected": "Turn it into an SOP. That's a written procedure that says when to start, what to do, and what to do when something goes wrong.",
+      "audioSha256": "23b06f39a7cb79dbcd292d3665e6dd1d6af4cfac95f61cac1e75cbbe5becddc7",
+      "issues": []
+    },
+    {
+      "segment": 5,
+      "score": 0.9317,
+      "heard": "Here's the rewrite. At 8 .45 on Saturday, open the pickup list. Check each paid order for a name.",
+      "expected": "Here's the rewrite. At eight forty five on Saturday, open the pickup list. Check each paid order for a name.",
+      "audioSha256": "162dc0fe84dbd5ca0c19f30c44bd5dcdddc029db4d839e20d2e51f016742adca",
+      "issues": []
+    },
+    {
+      "segment": 6,
+      "score": 1.0,
+      "heard": "If a name is missing, flag the order and send it to the shift lead. Don't guess. You're done when every paid order is checked.",
+      "expected": "If a name is missing, flag the order and send it to the shift lead. Don't guess. You're done when every paid order is checked.",
+      "audioSha256": "764c72116dead8dfef6a9e4d35447dceef09f12ed5192f9b90b1ae3a3a1e9091",
+      "issues": []
+    },
+    {
+      "segment": 7,
+      "score": 0.9935,
+      "heard": "An employee can check the bags. An AI with access can check the pickup lists, but it can't see a bag.",
+      "expected": "An employee can check the bags. An AI with access can check the pickup list, but it can't see a bag.",
+      "audioSha256": "4037a2684d2c524d69f82f2b2f4d8666eaa572e328922e69ab13685db45cd967",
+      "issues": []
+    },
+    {
+      "segment": 8,
+      "score": 1.0,
+      "heard": "If the next person has to ask what you meant, your AI will need an answer too.",
+      "expected": "If the next person has to ask what you meant, your AI will need an answer too.",
+      "audioSha256": "2580f6d111fddd13d5bf002f2c75707511170305266e550de8585da9b6da6d47",
+      "issues": []
+    },
+    {
+      "segment": 9,
+      "score": 1.0,
+      "heard": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems",
+      "expected": "Comment the word grow and I'll send you the example SOPs so you can reference and use them in your AI systems.",
+      "audioSha256": "54e04d261b469b143fef81df2626481d83b251fa3ac0ab6b0458dfb1095acbdd",
+      "issues": []
+    }
+  ]
+}

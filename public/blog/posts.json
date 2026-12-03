@@ -1,5 +1,35 @@
 [
   {
+    "slug": "employee-vs-ai-turn-notes-into-an-sop",
+    "title": "Turn Messy Notes Into an SOP an Employee or AI Can Follow",
+    "date": "2026-12-02",
+    "excerpt": "Turn a vague pickup note into a repeatable SOP: specify when to start, what to check, who handles exceptions, and when a person needs to take over.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/employee-vs-ai-turn-notes-into-an-sop/hero.jpg",
+    "imageAlt": "Pickup note alongside written operating procedure"
+  },
+  {
+    "slug": "check-ai-draft-against-your-facts",
+    "title": "How to Check an AI Draft Before You Publish It",
+    "date": "2026-12-02",
+    "excerpt": "Compare dates, prices, addresses and promises in an AI draft with a confirmed fact sheet, flag any gaps, and correct the copy before a customer acts on it.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/check-ai-draft-against-your-facts/hero.jpg",
+    "imageAlt": "Draft announcement beside confirmed fact sheet"
+  },
+  {
     "slug": "check-ai-voice-against-the-script",
     "title": "Check Your AI Voice Against the Script. A Flag Means Listen, Not Redo.",
     "date": "2026-12-01",
@@ -580,7 +610,7 @@
     "brand": "tech",
     "author": "Nick",
     "image": "/blog/write-a-useful-ai-prompt-for-one-small-business-task/hero.jpg",
-    "imageAlt": "Clear AI prompt steps for owners"
+    "imageAlt": "Diagram outlining one useful AI prompt"
   },
   {
     "slug": "schedule-ai-tasks-to-follow-your-sop",

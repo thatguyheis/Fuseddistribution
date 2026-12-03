@@ -3,7 +3,7 @@
   "slug": "write-a-useful-ai-prompt-for-one-small-business-task",
   "description": "Write a better AI prompt for one small business task with clear context, limits, an output format, and a review step before use. Keep it safe and repeatable.",
   "ogDescription": "Write prompts with clear context, limits, output, and review.",
-  "alt": "Clear AI prompt steps for owners",
+  "alt": "Diagram outlining one useful AI prompt",
   "squareCover": true,
   "date": "2026-11-11",
   "tags": [
@@ -29,5 +29,6 @@
         "action": "Name what to omit"
       }
     ]
-  }
+  },
+  "modifiedDate": "2026-12-02"
 }

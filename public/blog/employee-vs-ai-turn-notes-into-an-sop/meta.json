@@ -1,0 +1,32 @@
+{
+  "title": "Turn Messy Notes Into an SOP an Employee or AI Can Follow",
+  "slug": "employee-vs-ai-turn-notes-into-an-sop",
+  "description": "Turn a vague pickup note into a repeatable SOP: specify when to start, what to check, who handles exceptions, and when a person needs to take over.",
+  "alt": "Pickup note alongside written operating procedure",
+  "date": "2026-12-02",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "brand": "tech",
+  "author": "Nick",
+  "ctaLine": "Use the example to review one routine task.",
+  "contentGraphic": {
+    "label": "A practical checklist",
+    "rows": [
+      {
+        "condition": "Start",
+        "action": "Set an exact time and open the paid pickup list"
+      },
+      {
+        "condition": "Check",
+        "action": "Confirm each order has a name"
+      },
+      {
+        "condition": "Exception",
+        "action": "Flag missing names for the shift lead"
+      }
+    ]
+  }
+}
