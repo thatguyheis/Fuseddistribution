@@ -38,7 +38,7 @@ const shippingAssets=new Map([...commonAssets,
   ['desk.client.js',[client,'text/javascript']],
   ['access.client.js',[access,'text/javascript']],['inventory.client.js',[inventory,'text/javascript']],
   ['evidence.client.js',[evidence,'text/javascript']],
-  ['trader.client.js',[trader,'text/javascript']]
+  ['trader.client.js',[trader,'text/javascript']],['streamer.client.js',[streamer,'text/javascript']]
 ]);
 const policy={
   'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow, noarchive',

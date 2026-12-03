@@ -150,7 +150,7 @@ test('the streamer dashboard tracks giveaways; owner and streamers only; winners
   let stream=await (await call('/streamers/api/state','GET',joStream)).json();
   assert.equal(stream.reserves[0].unassigned,5);
   assert.ok(stream.bullion.length>10);
-  assert.deepEqual(Object.keys(stream.inventory[0]).sort(),['name','sku','unitCents']);
+  assert.deepEqual(Object.keys(stream.inventory[0]).sort(),['available','name','sku','unitCents']);
   // Streamers record winners; everything else is refused from this dashboard.
   assert.equal((await change('/streamers/api/action',joStream,'giveaway.award',{reserveId:stream.reserves[0].id,awardRef:'GA-1',winnerRef:'coinfan',qty:1})).status,200);
   assert.equal((await change('/streamers/api/action',joStream,'giveaway.reserve',{showId:'S1',sku:'GA-DIME',qty:1})).status,403);
@@ -164,6 +164,21 @@ test('the streamer dashboard tracks giveaways; owner and streamers only; winners
   stream=await (await call('/streamers/api/state','GET',joStream)).json();
   assert.equal(stream.awards[0].status,'issued');
   assert.equal(stream.orders.length,1);assert.equal(stream.orders[0].buyerRef,undefined);
+  // Stream reports post sales and take freebies out of shipping stock, all or nothing.
+  state=await (await call('/shipping/api/state','GET',ownerShip)).json();
+  const before=state.inventory.find(i=>i.sku==='GA-DIME').onHand;
+  assert.equal((await change('/streamers/api/action',joStream,'stream.report',{showId:'S1',streamDate:'2026-12-01',salesCents:125000,freebies:[{sku:'GA-DIME',qty:99}]})).status,409);
+  assert.equal((await change('/streamers/api/action',joStream,'stream.report',{showId:'',title:'',streamDate:'2026-12-01',salesCents:100,freebies:[]})).status,400);
+  assert.equal((await change('/streamers/api/action',joStream,'stream.report',{showId:'S1',streamDate:'2026-12-01',salesCents:125000,note:'Good night',freebies:[{sku:'GA-DIME',qty:2}]})).status,200);
+  state=await (await call('/shipping/api/state','GET',ownerShip)).json();
+  assert.equal(state.inventory.find(i=>i.sku==='GA-DIME').onHand,before-2);
+  assert.ok(state.adjustments.some(a=>a.ref.startsWith('stream:')&&a.delta===-2));
+  assert.equal(state.streamReports[0].salesCents,125000);assert.equal(state.streamReports[0].freebies[0].qty,2);
+  stream=await (await call('/streamers/api/state','GET',joStream)).json();
+  assert.equal(stream.streamReports.length,1);
+  // Traders cannot post stream reports.
+  const rae=cookies(await call('/shipping/api/session','POST','',{key:traderKey}));
+  assert.equal((await change('/shipping/api/action','__Secure-shipping_session='+rae['__Secure-shipping_session'],'stream.report',{title:'X',streamDate:'2026-12-01',salesCents:1,freebies:[]})).status,403);
   // A streamer signed into shipping can open the streamer dashboard without a second link.
   const bridge=await call('/shipping/api/open-streamer','POST','__Secure-shipping_session='+jo['__Secure-shipping_session']);
   assert.equal(bridge.status,204);

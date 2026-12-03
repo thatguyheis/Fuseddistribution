@@ -300,3 +300,5 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
   .giveaway-stats .sc-stat span { font-size: 11px; }
   .giveaway-stats .sc-stat strong { font-size: 22px; }
 }
+.freebie-line { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 8px; align-items: center; }
+.freebie-lines:empty { display: none; }

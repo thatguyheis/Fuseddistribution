@@ -3,6 +3,7 @@ import {renderAccess} from './access.client.js';
 import {casePhotos} from './evidence.client.js';
 import {renderAddons,renderInventory} from './inventory.client.js';
 import {renderTraderPayments,saleDisplayStatus,coinName} from './trader.client.js';
+import {reportRows} from './streamer.client.js';
 
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
@@ -343,9 +344,17 @@ function render(){
   if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
   else{
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
-    ({inventory:renderInventory,addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);
+    ({inventory:(c,st,a)=>{renderInventory(c,st,a);streamReportsPanel(c);},addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);
   }
   document.title=tabs[tab]+' | Fused Shipping Dashboard';
+}
+// Owner and data entry: stream reports from the Streamer Dashboard, with the freebies they took from stock.
+function streamReportsPanel(container){
+  const reports=state.streamReports||[];
+  if(!['owner','office'].includes(state.actor.role)||!reports.length)return;
+  const showName=id=>state.shows.find(s=>s.id===id)?.name||id;
+  container.append(panel('Stream reports',el('p',{class:'muted compact'},'Posted by streamers on the Streamer Dashboard. Freebies used are already taken out of stock above.'),
+    table(['Stream','Streamer','Sales','Freebies used','Note'],reportRows(reports.slice(0,30),api,showName,true))));
 }
 load().catch(error=>{
   view.setAttribute('aria-busy','false');view.replaceChildren(el('h1',{},'Fused Shipping Dashboard'),el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));

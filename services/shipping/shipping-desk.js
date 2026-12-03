@@ -4,6 +4,7 @@ import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
+import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
@@ -72,7 +73,7 @@ export class ShippingDesk {
       'CREATE INDEX IF NOT EXISTS requests_by_time ON requests(at)'
     ];
     for(const query of schema) this.sql.exec(query);
-    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);initTrader(this.sql);
+    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);initTrader(this.sql);initStreams(this.sql);
   }
   one(query,...args) {return this.sql.exec(query,...args).toArray()[0];}
   revision() {return this.one('SELECT coalesce(max(id),0) AS n FROM activity').n;}
@@ -99,10 +100,10 @@ export class ShippingDesk {
     if (desk==='streamer') {
       // Giveaway tracker: shows, prize stock, winners and where each prize parcel is. No buyer contact details.
       const {shows}=ordersState(this.sql), {inventory,reserves,awards}=inventoryState(this.sql,actor);
-      const ids=new Set(awards.map(a=>a.orderId).filter(Boolean)), skus=new Set(reserves.map(r=>r.sku));
+      const ids=new Set(awards.map(a=>a.orderId).filter(Boolean));
       const orders=this.sql.exec('SELECT id,ref,status,carrier,tracking FROM orders').toArray().filter(o=>ids.has(o.id));
-      return Response.json({revision:this.revision(),actor,shows,reserves,awards,orders,bullion,
-        inventory:inventory.filter(i=>skus.has(i.sku)).map(({sku,name,unitCents})=>({sku,name,unitCents}))});
+      return Response.json({revision:this.revision(),actor,shows,reserves,awards,orders,bullion,...streamState(this.sql,actor),
+        inventory:inventory.map(({sku,name,unitCents,available})=>({sku,name,unitCents,available}))});
     }
     if (desk==='trader') {
       const {orders,lines,shows}=ordersState(this.sql);
@@ -125,7 +126,7 @@ export class ShippingDesk {
         ...traderState(this.sql,actor)});
     }
     const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
-    return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
+    return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),...streamState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
   }
   async login(request,desk) {
     const body=await readJSON(request,500);
@@ -174,7 +175,7 @@ export class ShippingDesk {
         return JSON.parse(receipt.reply);
       }
       if (expected!==String(this.revision())) throw problem(409,'Another team member changed the dashboard. Review the latest data and retry.');
-      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleTrader(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
+      const result=this.access(action,data,actor) ?? handleOrders(this.sql,action,data,actor) ?? handleInventory(this.sql,action,data,actor) ?? handleEvidence(this.sql,action,data,actor) ?? handleTrader(this.sql,action,data,actor) ?? handleStreams(this.sql,action,data,actor) ?? handleService(this.sql,action,data,actor);
       if (!result) throw problem(400,'Unknown shipping action.');
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
       const note=String(action==='access.create'?data.name:action==='access.reissue'?'New link issued':action==='order.import'?'Settlement import':'').slice(0,110);
@@ -248,7 +249,7 @@ export class ShippingDesk {
       }
       if (body) {
         // Each dashboard sends only its own actions. Payment confirmation for trader sales stays on shipping.
-        const own=isService ? body.action.startsWith('service.') : isStreamer ? body.action==='giveaway.award' : isTrader ? ['trader.sale','trader.stock','trader.decline'].includes(body.action) :
+        const own=isService ? body.action.startsWith('service.') : isStreamer ? ['giveaway.award','stream.report'].includes(body.action) : isTrader ? ['trader.sale','trader.stock','trader.decline'].includes(body.action) :
           !body.action.startsWith('service.') && !['trader.sale','trader.stock'].includes(body.action);
         if (!own) throw problem(403,'This action belongs to another dashboard.');
         const requestId=request.headers.get('Idempotency-Key'), expected=(request.headers.get('If-Match') || '').replace(/^"(\d+)"$/,'$1');

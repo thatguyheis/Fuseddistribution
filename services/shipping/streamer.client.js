@@ -53,6 +53,7 @@ export function renderStreamer(container,state,api,section='giveaways'){
     winner.focus();
   }
 
+  if(section==='reports'){renderReports(container,state,api);return;}
   if(section==='prizes'){
     const rows=reserves.map(r=>{
       const i=item(r.sku);
@@ -95,4 +96,79 @@ export function renderStreamer(container,state,api,section='giveaways'){
       el('div',{class:'panel-head'},el('h2',{},'Giveaway winners'),button('Record winner',()=>winnerForm())),
       el('p',{class:'muted compact'},'Every winner goes to the Shipping Dashboard. Status follows the prize from the stream to the winner\'s door.'),
       el('label',{class:'field'},'Show',filter),list));
+}
+
+// Stream reports: sales for the stream and the free giveaways used, drawn from shipping's freebie stock.
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+function localDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+export function streamTotals(reports,since=''){
+  const list=reports.filter(r=>r.streamDate>=since);
+  return {streams:list.length,salesCents:list.reduce((n,r)=>n+r.salesCents,0),freebies:list.reduce((n,r)=>n+r.freebies.reduce((m,f)=>m+f.qty,0),0)};
+}
+export function reportRows(reports,api,showName,withStreamer){
+  const {el}=api;
+  return reports.map(r=>[el('div',{},el('strong',{},r.showId?showName(r.showId):r.title),el('small',{},day(r.streamDate))),
+    ...(withStreamer?[r.streamer]:[]),money(r.salesCents),
+    r.freebies.length?el('div',{},r.freebies.map(f=>el('div',{},f.qty+' × '+f.name))):'None',
+    r.note?el('small',{},r.note):'—']);
+}
+function renderReports(container,state,api){
+  const {el,act,notify,fail,openDialog,closeDialog,button,table,empty,panel,field,input,select}=api;
+  const shows=state.shows||[],reports=state.streamReports||[];
+  const showName=id=>shows.find(s=>s.id===id)?.name||id;
+  const stock=(state.inventory||[]).filter(i=>i.available>0);
+  const owner=state.actor.role==='owner';
+
+  function reportForm(){
+    const show=select({...Object.fromEntries(shows.map(s=>[s.id,s.name])),'':'Not listed, type the name'},shows[0]?.id||'');
+    const title=input('text',{maxLength:120,placeholder:'For example Tuesday night silver'});
+    const titleField=field('Stream name',title,'title',true);
+    const syncTitle=()=>{titleField.hidden=show.value!=='';title.required=show.value==='';};
+    show.onchange=syncTitle;syncTitle();
+    const date=input('date',{required:true,value:localDate(),max:localDate()});
+    const sales=input('number',{required:true,min:0,step:'0.01',inputmode:'decimal',placeholder:'0.00'});
+    const note=el('textarea',{rows:2,maxLength:300});
+    const lines=el('div',{class:'stack freebie-lines'});
+    function addLine(){
+      if(!stock.length)return;
+      const item=select(Object.fromEntries(stock.map(i=>[i.sku,i.name+' · '+i.available+' left'])),stock[0].sku,{'aria-label':'Freebie'});
+      const qty=input('number',{min:1,max:9999,value:'1','aria-label':'How many'});
+      const row=el('div',{class:'freebie-line'},item,qty,button('Remove',()=>row.remove(),'plain'));
+      lines.append(row);
+    }
+    const save=el('button',{type:'submit',class:'button'},'Post report');
+    const form=el('form',{class:'stack'},el('div',{class:'form-grid'},
+      field('Show',show,'showId'),titleField,field('Stream date',date,'streamDate'),field('Sales total ($)',sales,'sales'),
+      el('div',{class:'field wide'},el('span',{},'Free giveaways used'),
+        stock.length?lines:el('p',{class:'muted compact'},'Shipping has no freebie stock on hand. Ask them to add it under Giveaways & inventory.'),
+        stock.length?button('Add a freebie',addLine,'secondary'):null),
+      field('Note (optional)',note,'note',true),
+      el('p',{class:'callout wide'},'Freebies come out of shipping\'s stock as soon as you post, so their counts stay right.')),
+      el('div',{class:'actions'},save,button('Cancel',closeDialog,'secondary')));
+    form.onsubmit=async e=>{
+      e.preventDefault();save.disabled=true;
+      try{
+        const freebies=[...lines.querySelectorAll('.freebie-line')].map(l=>({sku:l.querySelector('select').value,qty:Math.floor(Number(l.querySelector('input').value))}));
+        await act('stream.report',{showId:show.value,title:show.value?'':title.value,streamDate:date.value,salesCents:Math.round(Number(sales.value)*100),note:note.value,freebies});
+        closeDialog();notify('Stream report posted.');
+      }catch(err){fail(err);}finally{save.disabled=false;}
+    };
+    openDialog('Post a stream report',form);
+  }
+
+  const month=localDate().slice(0,8)+'01',t=streamTotals(reports,month);
+  container.append(
+    el('div',{class:'sc-stats giveaway-stats'},[['Streams this month',t.streams],['Sales this month',money(t.salesCents)],['Freebies used this month',t.freebies]]
+      .map(([label,n])=>el('div',{class:'sc-stat'},el('span',{},label),el('strong',{},String(n))))),
+    el('section',{class:'panel stack'},
+      el('div',{class:'panel-head'},el('h2',{},owner?'All stream reports':'My stream reports'),button('Post report',reportForm)),
+      el('p',{class:'muted compact'},'After each stream, post your sales total and the free giveaways you used.'),
+      reports.length?table(['Stream',...(owner?['Streamer']:[]),'Sales','Freebies used','Note'],reportRows(reports.slice(0,100),api,showName,owner))
+        :empty('No reports yet','Use Post report after your next stream.')));
+  if(owner&&reports.length){
+    const by=new Map();
+    for(const r of reports.filter(r=>r.streamDate>=month)){const x=by.get(r.streamer)||{name:r.streamer,list:[]};x.list.push(r);by.set(r.streamer,x);}
+    if(by.size)container.append(panel('This month by streamer',table(['Streamer','Streams','Sales','Freebies used'],
+      [...by.values()].map(x=>{const s=streamTotals(x.list);return [x.name,String(s.streams),money(s.salesCents),String(s.freebies)];}))));
+  }
 }
