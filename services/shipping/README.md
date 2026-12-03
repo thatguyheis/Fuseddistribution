@@ -1,6 +1,6 @@
 # Fused Dashboard
 
-The Fused Dashboard has three parts: the **Fused Shipping Dashboard** at `/shipping/`, the **Fused Customer Service Dashboard** at `/customer-service/` and the **Fused Trader Dashboard** at `/traders/`. Each has its own sign-in page, cookie and API namespace over one shared store. The owner link works on all three (`/traders/login#<owner key>`); anyone signed into shipping with access can open the others without a second link.
+The Fused Dashboard has four parts: the **Fused Shipping Dashboard** at `/shipping/`, the **Fused Customer Service Dashboard** at `/customer-service/`, the **Fused Trader Dashboard** at `/traders/` and the **Fused Streamer Dashboard** at `/streamers/`. Each has its own sign-in page, cookie and API namespace over one shared store. The owner link works on all four (`/traders/login#<owner key>`); anyone signed into shipping with access can open the others without a second link.
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
@@ -33,3 +33,7 @@ Run the tests with `node --test services/shipping/*.test.mjs services/customer-s
 The **Fused Trader Dashboard** (`/traders/`, owner and Trader roles; trader links open it directly) has Quotes, Call list, Inventory and Sales. It reads the site's daily silver and gold spot from `/api/spot` (one snapshot per day; anyone can type their own price), and quotes common coins by fine metal weight. Each person sets their own % over spot (default 10%), saved on their device; any coin can have its own %. The call list shows paid live auction buyers whose parcel has not shipped, plus past buyers for later catalogue emails. Buyer references are IDs only; contact details stay on the auction platform.
 
 Trader inventory (`trader_stock`) is separate from giveaway inventory. **Sell as add-on** records a sale on an open parcel and holds the units. Shipping sees it on the order as awaiting payment. The owner or Data entry confirms payment under Buyer add-ons, which adds the coin to the packing list and deducts trader stock.
+
+## Giveaways (streamers)
+
+The **Fused Streamer Dashboard** (`/streamers/`, owner and Streamer roles; the Streamer role is the former Live sales role, and its new links open this dashboard directly) has Giveaways, Prizes and Estimator. Shipping reserves giveaway stock for a show; streamers record each winner (platform username, giveaway number, quantity) with `giveaway.award`, the only action this dashboard sends. Shipping sees each winner under Giveaways & inventory, confirms the claim and the prize goes on a packing list, in the winner's parcel for that show or a separate prize parcel. The tracker follows each prize: waiting for shipping, in packing, packed, shipped (with tracking), delivered or unclaimed. The Estimator is the trader spot calculator without stock or sales. Streamers see order references, status and tracking for prize parcels only, never buyer contact details. Both standalone dashboards share `dash-shell.client.js`.

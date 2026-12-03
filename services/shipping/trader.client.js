@@ -40,6 +40,8 @@ export function renderTrader(container,state,api,section='quotes'){
   const prefs=loadPrefs(state.actor);
   const stock=new Map((state.traderStock||[]).map(s=>[s.coinKey,s]));
   const orders=eligibleOrders(state);
+  // Streamers use the same estimator without trader stock or add-on sales.
+  const canSell=api.sell!==false;
 
   // Spot prices
   const spotBox=el('div',{class:'spot-grid'});
@@ -64,6 +66,7 @@ export function renderTrader(container,state,api,section='quotes'){
   const premium=input('number',{step:'0.5',value:String(prefs.premium),'aria-label':'My percent over spot'});
   premium.oninput=()=>{const v=Number(premium.value);if(Number.isFinite(v)){prefs.premium=v;savePrefs(state.actor,prefs);recalc();}};
   const rows=[];
+  const calcHeads=['Coin','Melt each','% over spot',canSell?'Sale each':'Value each','Qty','Total',...(canSell?['In stock','']:[])];
   const tbody=el('tbody',{});
   for(const c of state.bullion||[]){
     const own=input('number',{step:'0.5',placeholder:'',value:prefs.rows[c.key]??'','aria-label':'Percent over spot for '+c.name,class:'pct'});
@@ -76,9 +79,9 @@ export function renderTrader(container,state,api,section='quotes'){
     const cells=[
       el('div',{},el('strong',{},c.name),el('small',{},c.ozt+' oz '+c.metal)),
       melt,el('div',{class:'pct-cell'},own,el('span',{'aria-hidden':'true'},'%')),each,qty,total,
-      el('span',{},s?String(s.available):'0'),sell
+      ...(canSell?[el('span',{},s?String(s.available):'0'),sell]:[])
     ];
-    const heads=['Coin','Melt each','% over spot','Sale each','Qty','Total','In stock',''];
+    const heads=calcHeads;
     tbody.append(el('tr',{},cells.map((v,i)=>el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},heads[i]),el('div',{class:'cell-value'},v)))));
     rows.push({c,own,qty,melt,each,total,sell});
   }
@@ -101,7 +104,7 @@ export function renderTrader(container,state,api,section='quotes'){
     }
   }
   const calc=el('div',{class:'table-wrap desk-records calc'},el('table',{},
-    el('thead',{},el('tr',{},['Coin','Melt each','% over spot','Sale each','Qty','Total','In stock',''].map(h=>el('th',{scope:'col'},h)))),tbody));
+    el('thead',{},el('tr',{},calcHeads.map(h=>el('th',{scope:'col'},h)))),tbody));
 
   function saleForm(c,orderId=''){
     const row=rows.find(r=>r.c.key===c.key), q=quote(row);
@@ -191,9 +194,9 @@ export function renderTrader(container,state,api,section='quotes'){
         el('p',{class:'muted compact'},'Daily silver and gold spot from fuseddistribution.com. Type a price to quote from your own number instead.'),
         spotBox),
       el('section',{class:'panel stack'},
-        el('div',{class:'panel-head'},el('h2',{},'Quick quotes'),
+        el('div',{class:'panel-head'},el('h2',{},canSell?'Quick quotes':'Value estimator'),
           el('label',{class:'field premium-field'},'My % over spot',el('div',{class:'pct-cell'},premium,el('span',{'aria-hidden':'true'},'%')))),
-        el('p',{class:'muted compact'},'Your % covers fees and commission. It is saved on this device just for you. Set a different % on any coin to override it.'),
+        el('p',{class:'muted compact'},canSell?'Your % covers fees and commission. It is saved on this device just for you. Set a different % on any coin to override it.':'Estimate what a coin is worth on air or as a giveaway. Your % is saved on this device just for you. Set a different % on any coin to override it.'),
         calc)],
     calls:()=>[panel('Open live auction parcels',
       el('p',{class:'muted compact'},'Paid live auction buyers whose parcel has not shipped. An add-on goes in the same box. Look up their contact details on the auction platform.'),

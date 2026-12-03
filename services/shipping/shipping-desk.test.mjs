@@ -124,3 +124,47 @@ test('the trader dashboard has its own cookie, API and actions; owner and trader
   const bridge=await call('/shipping/api/open-trader','POST',ownerShip);
   assert.equal(bridge.status,204);assert.match(bridge.headers.get('Set-Cookie'),/^__Secure-trader_session=.+Path=\/traders\//);
 });
+
+test('the streamer dashboard tracks giveaways; owner and streamers only; winners reach shipping',async()=>{
+  const ownerKey=randomBytes(32).toString('base64url'), hostKey=randomBytes(32).toString('base64url'), traderKey=randomBytes(32).toString('base64url');
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey)});
+  const call=(path,method='GET',cookie='',data,extra={})=>desk.fetch(new Request('https://desk.test'+path,{method,headers:{Cookie:cookie,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined}));
+  const cookies=res=>Object.fromEntries(res.headers.getSetCookie().map(c=>c.split(';')[0].split('=')).filter(([,v])=>v));
+  const ownerLogin=await call('/streamers/api/session','POST','',{key:ownerKey});
+  assert.equal(ownerLogin.status,204);
+  assert.ok(ownerLogin.headers.getSetCookie().some(c=>/^__Secure-streamer_session=.+Path=\/streamers\//.test(c)));
+  const owner=cookies(ownerLogin);
+  const ownerShip='__Secure-shipping_session='+owner['__Secure-shipping_session'];
+  let state=await (await call('/shipping/api/state','GET',ownerShip)).json();
+  const change=async(path,cookie,action,data)=>{const res=await call(path,'POST',cookie,{action,data},{'If-Match':String(state.revision),'Idempotency-Key':crypto.randomUUID()});if(res.ok)state.revision=(await res.clone().json()).revision;return res;};
+  for (const [name,role,key] of [['Jo','host',hostKey],['Rae','trader',traderKey]]) assert.equal((await change('/shipping/api/action',ownerShip,'access.create',{name,role,digest:await digest(key)})).status,200);
+  // Traders cannot open the streamer dashboard.
+  assert.equal((await call('/streamers/api/session','POST','',{key:traderKey})).status,403);
+  const jo=cookies(await call('/streamers/api/session','POST','',{key:hostKey}));
+  const joStream='__Secure-streamer_session='+jo['__Secure-streamer_session'];
+  // Shipping sets up a show and reserves prize stock.
+  assert.equal((await change('/shipping/api/action',ownerShip,'show.save',{id:'S1',channel:'whatnot',name:'Friday coins',host:'Jo'})).status,200);
+  assert.equal((await change('/shipping/api/action',ownerShip,'stock.save',{sku:'GA-DIME',name:'Silver dime',bin:'P1',price:'4.00'})).status,200);
+  assert.equal((await change('/shipping/api/action',ownerShip,'stock.adjust',{sku:'GA-DIME',delta:10,ref:'R1',reason:'Count'})).status,200);
+  assert.equal((await change('/shipping/api/action',ownerShip,'giveaway.reserve',{showId:'S1',sku:'GA-DIME',qty:5})).status,200);
+  let stream=await (await call('/streamers/api/state','GET',joStream)).json();
+  assert.equal(stream.reserves[0].unassigned,5);
+  assert.ok(stream.bullion.length>10);
+  assert.deepEqual(Object.keys(stream.inventory[0]).sort(),['name','sku','unitCents']);
+  // Streamers record winners; everything else is refused from this dashboard.
+  assert.equal((await change('/streamers/api/action',joStream,'giveaway.award',{reserveId:stream.reserves[0].id,awardRef:'GA-1',winnerRef:'coinfan',qty:1})).status,200);
+  assert.equal((await change('/streamers/api/action',joStream,'giveaway.reserve',{showId:'S1',sku:'GA-DIME',qty:1})).status,403);
+  assert.equal((await change('/streamers/api/action','__Secure-streamer_session='+owner['__Secure-streamer_session'],'stock.adjust',{sku:'GA-DIME',delta:1,ref:'R2',reason:'x'})).status,403);
+  // Shipping confirms the claim and the prize lands on a packing list.
+  state=await (await call('/shipping/api/state','GET',ownerShip)).json();
+  const award=state.awards.find(a=>a.winnerRef==='coinfan');
+  assert.equal((await change('/shipping/api/action',ownerShip,'giveaway.claim',{id:award.id})).status,200);
+  state=await (await call('/shipping/api/state','GET',ownerShip)).json();
+  assert.ok(state.lines.some(l=>l.source==='giveaway'&&l.sku==='GA-DIME'));
+  stream=await (await call('/streamers/api/state','GET',joStream)).json();
+  assert.equal(stream.awards[0].status,'issued');
+  assert.equal(stream.orders.length,1);assert.equal(stream.orders[0].buyerRef,undefined);
+  // A streamer signed into shipping can open the streamer dashboard without a second link.
+  const bridge=await call('/shipping/api/open-streamer','POST','__Secure-shipping_session='+jo['__Secure-shipping_session']);
+  assert.equal(bridge.status,204);
+});

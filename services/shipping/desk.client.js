@@ -7,7 +7,7 @@ import {renderTraderPayments,saleDisplayStatus,coinName} from './trader.client.j
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
 const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'};
-const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Live sales',service:'Customer service',trader:'Trader'};
+const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access',spot:'Spot & add-ons'};
@@ -113,6 +113,7 @@ function renderNav(){
   const keys=views[state.actor.role];
   const links=keys.map(navLink);
   if(['owner','trader'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/traders/','aria-label':'Trader Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Trader Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Traders')));
+  if(['owner','host'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/streamers/','aria-label':'Streamer Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Streamer Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Streamers')));
   if(canOffice())links.push(el('a',{class:'nav-link nav-out',href:'/customer-service/','aria-label':'Customer service'},el('span',{class:'nav-full','aria-hidden':'true'},'Customer service'),el('span',{class:'nav-short','aria-hidden':'true'},'Service')));
   const split=links.length>4?3:links.length;
   const primary=el('div',{class:'nav-group primary'},links.slice(0,split));

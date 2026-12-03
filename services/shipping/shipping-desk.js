@@ -3,7 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
-import {initTrader,traderState,handleTrader} from './trader.js';
+import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
@@ -13,14 +13,19 @@ const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
 const serviceCookie = '__Secure-customer_service_session';
 const traderCookie = '__Secure-trader_session';
-// Three dashboards share one store and session table. Each has its own path, cookie and API namespace.
+const streamerCookie = '__Secure-streamer_session';
+// Four dashboards share one store and session table. Each has its own path, cookie and API namespace.
 const desks = {
   shipping:{api:'/shipping/api/',path:'/shipping/',cookie:sessionCookie},
   service:{api:'/customer-service/api/',path:'/customer-service/',cookie:serviceCookie},
-  trader:{api:'/traders/api/',path:'/traders/',cookie:traderCookie}
+  trader:{api:'/traders/api/',path:'/traders/',cookie:traderCookie},
+  streamer:{api:'/streamers/api/',path:'/streamers/',cookie:streamerCookie}
 };
 export function canUseTrader(actor) {return ['owner','trader'].includes(actor?.role);}
-function deskFor(path) {return path.startsWith(desks.service.api) ? 'service' : path.startsWith(desks.trader.api) ? 'trader' : 'shipping';}
+// Streamers are the Live sales role (host).
+export function canUseStreamer(actor) {return ['owner','host'].includes(actor?.role);}
+const canUse = {service:canUseService,trader:canUseTrader,streamer:canUseStreamer};
+function deskFor(path) {return Object.keys(desks).find(name=>name!=='shipping' && path.startsWith(desks[name].api)) || 'shipping';}
 // Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
 const lifetime = 30 * 24 * 60 * 60;
 const renewAfter = 24 * 60 * 60 * 1000;
@@ -87,11 +92,18 @@ export class ShippingDesk {
     this.sql.exec('UPDATE sessions SET expires=? WHERE hash=?',Date.now()+lifetime*1000,hash);
     const headers=new Headers();
     headers.append('Set-Cookie',cookie(token,lifetime));
-    if (canUseService(actor)) headers.append('Set-Cookie',cookie(token,lifetime,'service'));
-    if (canUseTrader(actor)) headers.append('Set-Cookie',cookie(token,lifetime,'trader'));
+    for (const [desk,allowed] of Object.entries(canUse)) if (allowed(actor)) headers.append('Set-Cookie',cookie(token,lifetime,desk));
     return headers;
   }
   state(desk,actor) {
+    if (desk==='streamer') {
+      // Giveaway tracker: shows, prize stock, winners and where each prize parcel is. No buyer contact details.
+      const {shows}=ordersState(this.sql), {inventory,reserves,awards}=inventoryState(this.sql,actor);
+      const ids=new Set(awards.map(a=>a.orderId).filter(Boolean)), skus=new Set(reserves.map(r=>r.sku));
+      const orders=this.sql.exec('SELECT id,ref,status,carrier,tracking FROM orders').toArray().filter(o=>ids.has(o.id));
+      return Response.json({revision:this.revision(),actor,shows,reserves,awards,orders,bullion,
+        inventory:inventory.filter(i=>skus.has(i.sku)).map(({sku,name,unitCents})=>({sku,name,unitCents}))});
+    }
     if (desk==='trader') {
       const {orders,lines,shows}=ordersState(this.sql);
       // Traders see buyer references (IDs only, never contact details) for the call list and add-ons.
@@ -120,13 +132,12 @@ export class ShippingDesk {
     if (!tokenFormat.test(body?.key || '')) throw problem(403,'Invalid invitation.');
     const credential=await digest(body.key), token=randomKey(), hash=await digest(token);
     const actor=this.identity(credential);
-    if (!actor || (desk==='service' && !canUseService(actor)) || (desk==='trader' && !canUseTrader(actor))) throw problem(403,'Invalid link for this dashboard.');
+    if (!actor || (desk!=='shipping' && !canUse[desk](actor))) throw problem(403,'Invalid link for this dashboard.');
     this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
     this.sql.exec('INSERT INTO sessions VALUES(?,?,?,?)',hash,actor.id,credential,Date.now()+lifetime*1000);
     const headers=new Headers();
     headers.append('Set-Cookie',cookie(token,lifetime));
-    headers.append('Set-Cookie',canUseService(actor) ? cookie(token,lifetime,'service') : cookie('',0,'service'));
-    headers.append('Set-Cookie',canUseTrader(actor) ? cookie(token,lifetime,'trader') : cookie('',0,'trader'));
+    for (const [name,allowed] of Object.entries(canUse)) headers.append('Set-Cookie',allowed(actor) ? cookie(token,lifetime,name) : cookie('',0,name));
     return new Response(null,{status:204,headers});
   }
   access(action,data,actor) {
@@ -177,7 +188,7 @@ export class ShippingDesk {
   async fetch(request) {
     try {
       const path=new URL(request.url).pathname, method=request.method;
-      const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader';
+      const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader', isStreamer=desk==='streamer';
       const api=desks[desk].api;
       if(path===api+'session' && method==='POST') return await this.login(request,desk);
       const token=readCookie(request,desks[desk].cookie);
@@ -199,6 +210,7 @@ export class ShippingDesk {
       if (!actor) throw problem(401,'Open your shipping invitation to sign in.');
       if (isService && !canUseService(actor)) throw problem(403,'Customer service access is required.');
       if (isTrader && !canUseTrader(actor)) throw problem(403,'Trader access is required.');
+      if (isStreamer && !canUseStreamer(actor)) throw problem(403,'Streamer access is required.');
       if (path==='/shipping/api/open-service' && method==='POST') {
         if (!canUseService(actor)) throw problem(403,'Customer service access is required.');
         return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'service')}});
@@ -206,6 +218,10 @@ export class ShippingDesk {
       if (path==='/shipping/api/open-trader' && method==='POST') {
         if (!canUseTrader(actor)) throw problem(403,'Trader access is required.');
         return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'trader')}});
+      }
+      if (path==='/shipping/api/open-streamer' && method==='POST') {
+        if (!canUseStreamer(actor)) throw problem(403,'Streamer access is required.');
+        return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'streamer')}});
       }
       if (path===api+'session' && method==='GET') return Response.json({actor});
       if (desk==='shipping' && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
@@ -232,7 +248,7 @@ export class ShippingDesk {
       }
       if (body) {
         // Each dashboard sends only its own actions. Payment confirmation for trader sales stays on shipping.
-        const own=isService ? body.action.startsWith('service.') : isTrader ? ['trader.sale','trader.stock','trader.decline'].includes(body.action) :
+        const own=isService ? body.action.startsWith('service.') : isStreamer ? body.action==='giveaway.award' : isTrader ? ['trader.sale','trader.stock','trader.decline'].includes(body.action) :
           !body.action.startsWith('service.') && !['trader.sale','trader.stock'].includes(body.action);
         if (!own) throw problem(403,'This action belongs to another dashboard.');
         const requestId=request.headers.get('Idempotency-Key'), expected=(request.headers.get('If-Match') || '').replace(/^"(\d+)"$/,'$1');
