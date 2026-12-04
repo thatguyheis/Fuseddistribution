@@ -3,6 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
+import {submitSocialRequest} from './social-requests.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
@@ -233,6 +234,13 @@ export class ShippingDesk {
         return response;
       }
       if (desk!=='shipping' && !body) throw problem(404,'Unknown request.');
+      const social=path.match(/^\/shipping\/api\/social-requests\/([a-f0-9-]{36})$/);
+      if (social && method==='POST') {
+        if (!['owner','office'].includes(actor.role)) throw problem(403,'Data Entry access is required.');
+        if (!uuid.test(social[1])) throw problem(400,'Invalid request ID.');
+        const data=await readJSON(request,12000);
+        return await submitSocialRequest(this.env.HIGHLIGHTS,actor,social[1],data);
+      }
       const evidence=path.match(/^\/shipping\/api\/evidence\/([a-f0-9-]{36})$/i);
       if (method==='GET' && evidence) return readEvidence(this.sql,evidence[1],actor);
       const carrier=path.match(/^\/shipping\/api\/orders\/([a-f0-9-]{36})\/carrier$/i);

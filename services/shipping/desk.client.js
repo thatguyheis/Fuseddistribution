@@ -11,9 +11,9 @@ const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'
 const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
-const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',access:'Team access',spot:'Spot & add-ons'};
+const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',social:'Social requests',access:'Team access',spot:'Spot & add-ons'};
 // Short labels for the phone tab bar.
-const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',access:'Team',spot:'Spot'};
+const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',social:'Social',access:'Team',spot:'Spot'};
 const columns='channel,ref,lineRef,description,qty,settlement,showId,buyerRef,due,sku,lot,bin';
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -22,8 +22,8 @@ let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
 const canOffice=()=>['office','owner'].includes(state.actor.role);
 const canShip=()=>['owner','office','shipping'].includes(state.actor.role);
 const views={
-  owner:['today','orders','cases','inventory','shows','addons','access'],
-  office:['today','orders','cases','inventory','shows','addons'],
+  owner:['today','orders','cases','inventory','shows','addons','social','access'],
+  office:['today','orders','cases','inventory','shows','addons','social'],
   shipping:['today','orders','cases','inventory','shows'],
   host:['today','orders','cases','inventory','shows'],
   trader:['orders','cases','shows']
@@ -157,7 +157,7 @@ function issueRow(c){
   return [button(kinds[c.kind]||human(c.kind),()=>caseDetail(c.id),'plain'),order?.ref||'—',el('div',{},c.nextAction,el('small',{},c.owner)),when(c.due),badge(c.status==='open'&&c.blocking?'Shipping hold':human(c.status),c.status==='open'&&c.blocking?'warn':'')];
 }
 function showToday(){
-  view.append(head('Today’s shipping',button('Refresh',()=>load().catch(fail),'secondary')));
+  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button('Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
   const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
@@ -334,6 +334,40 @@ function showsPage(){
 }
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}
+function socialRequestsPage(){
+  view.append(head(tabs.social));
+  let pending=null;
+  let sending=false;
+  const status=el('p',{role:'status','aria-live':'polite',class:'muted compact'});
+  const save=el('button',{type:'submit',class:'button'},'Send to social team');
+  const coin=el('textarea',{required:true,maxLength:2400,rows:4,placeholder:'Example: 1881-S Morgan dollar. Show both sides if one is available.'});
+  const fields=[
+    field('Requested coin',coin,'highlight',true),
+    field('Social platform (optional)',input('text',{maxLength:100,placeholder:'Facebook, Instagram, TikTok…'}),'platform'),
+    field('Needed by (optional)',input('date'),'deadline')
+  ];
+  const form=el('form',{class:'stack'},el('div',{class:'form-grid'},fields),el('div',{class:'actions'},save),status);
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(sending)return;
+    const data=Object.fromEntries(new FormData(form));
+    if(!data.highlight.trim()){status.textContent='Enter the coin someone asked for.';coin.focus();return;}
+    const signature=JSON.stringify(data);
+    if(!pending || pending.signature!==signature)pending={id:crypto.randomUUID(),signature};
+    sending=true;save.disabled=true;status.textContent='Sending…';
+    try {
+      const res=await fetch('/shipping/api/social-requests/'+pending.id,{method:'POST',headers:{'Content-Type':'application/json'},body:signature});
+      if(res.status===401){signIn();return;}
+      const reply=await res.json();
+      if(!res.ok || reply.id!==pending.id)throw Error(reply.error||'Could not confirm the request. Try sending again.');
+      status.textContent='Sent to the social team. Reference: '+reply.id.slice(0,8)+'.';
+      form.reset();pending=null;coin.focus();
+    } catch(error){status.textContent=error.message||'Could not send the request. Try again.';}
+    finally{sending=false;save.disabled=false;}
+  });
+  view.append(panel('Submit a coin request',el('p',{class:'muted compact'},'Log the coin someone asked to see. Include the year, mint mark, denomination, or any details they gave you. No customer contact information is needed.'),form));
+}
+
 function render(){
   if(state.actor.role==='service'){location.replace('/customer-service/');return;}
   const key=location.hash.slice(1);tab=allowed(key)?key:views[state.actor.role][0];
@@ -341,7 +375,7 @@ function render(){
   const roleName=roles[state.actor.role]||state.actor.role;
   $('identity').textContent=state.actor.name===roleName?roleName:state.actor.name+' · '+roleName;
   view.replaceChildren();view.setAttribute('aria-busy','false');
-  if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
+  if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();else if(tab==='social')socialRequestsPage();
   else{
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
     ({inventory:(c,st,a)=>{renderInventory(c,st,a);streamReportsPanel(c);},addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {randomBytes} from 'node:crypto';
 import {ShippingDesk,digest} from './shipping-desk.js';
+import {HighlightRequests} from '../coin-review/highlights.js';
 
 function store() {
   const db=new DatabaseSync(':memory:');
@@ -216,4 +217,61 @@ test('a sign up promotion gives one freebie per new account from shipping stock 
   assert.equal((await change(ship,'access.create',{name:'Jo',role:'host',digest:await digest(hostKey)})).status,200);
   const jo=cookies(await call('/streamers/api/session','POST','',{key:hostKey}));
   assert.equal((await change('__Secure-streamer_session='+jo['__Secure-streamer_session'],'stream.report',{showId:promo.id,streamDate:'2026-12-01',salesCents:1,freebies:[]},'/streamers/api/action')).status,404);
+});
+
+test('Data Entry submits social coin requests to the existing highlights inbox without an additional login',async()=>{
+  const ownerKey=randomBytes(32).toString('base64url');
+  const entryKey=randomBytes(32).toString('base64url');
+  const shipKey=randomBytes(32).toString('base64url');
+  const instances=new Map();
+  const ns={
+    idFromName:name=>name,
+    get(name){
+      if(!instances.has(name)) {
+        const object=new HighlightRequests({storage:store()},{HIGHLIGHTS:ns});
+        instances.set(name,{fetch:(url,opts)=>object.fetch(new Request(url,opts))});
+      }
+      return instances.get(name);
+    }
+  };
+  const env={SHIPPING_OWNER_HASH:await digest(ownerKey),HIGHLIGHTS:ns};
+  const desk=new ShippingDesk({storage:store()},env);
+  const call=(path,method='GET',cookie='',data,extra={})=>desk.fetch(new Request('https://desk.test'+path,{
+    method,headers:{Cookie:cookie,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined
+  }));
+  const login=async key=>(await call('/shipping/api/session','POST','',{key})).headers.getSetCookie()[0].split(';')[0];
+  const owner=await login(ownerKey);
+  for(const [index,key,name,role] of [[0,entryKey,'Fixture Data Entry','office'],[1,shipKey,'Fixture Shipping','shipping']]){
+    const inv={name,role,digest:await digest(key)};
+    const res=await call('/shipping/api/action','POST',owner,{action:'access.create',data:inv},{'If-Match':String(index),'Idempotency-Key':crypto.randomUUID()});
+    assert.equal(res.status,200);
+  }
+  const office=await login(entryKey), shipping=await login(shipKey);
+  const id=crypto.randomUUID(), path='/shipping/api/social-requests/'+id;
+  const payload={highlight:'1881-S Morgan dollar, show both sides',platform:'Instagram',deadline:'2026-12-18',name:'Untrusted supplied name',role:'owner'};
+  assert.equal((await call(path,'POST','',payload)).status,401);
+  assert.equal((await call(path,'POST',shipping,payload)).status,403);
+  assert.equal((await call(path,'GET',office)).status,404);
+  assert.equal((await call(path,'POST',office,{...payload,highlight:'   '})).status,400);
+  assert.equal((await call(path,'POST',office,{...payload,deadline:'2026-02-31'})).status,400);
+  assert.equal((await call(path,'POST',office,{...payload,highlight:'a'.repeat(2401)})).status,400);
+  for(let i=0;i<2;i++){
+    const res=await call(path,'POST',office,payload);
+    assert.equal(res.status,201,await res.clone().text());
+    assert.deepEqual(await res.json(),{id});
+  }
+  const inbox=await (await ns.get('inbox').fetch('https://requests.internal/list')).json();
+  assert.equal(inbox.items.length,1);
+  assert.equal(inbox.items[0].id,id);
+  assert.equal(inbox.items[0].highlight,payload.highlight);
+  assert.equal(inbox.items[0].platform,payload.platform);
+  assert.equal(inbox.items[0].deadline,payload.deadline);
+  assert.equal(inbox.items[0].role,'Social media');
+  assert.equal(inbox.items[0].name,'Fixture Data Entry');
+  const st=await (await call('/shipping/api/state','GET',office)).json();
+  assert.deepEqual(st.orders,[]);
+  assert.deepEqual(st.inventory,[]);
+  assert.equal(st.revision,2);
+  delete env.HIGHLIGHTS;
+  assert.equal((await call(path,'POST',office,payload)).status,503);
 });

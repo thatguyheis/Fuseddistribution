@@ -18,6 +18,12 @@ Each personal link is permanent until revoked or replaced. The first time a link
 
 Customer service has its own entry point at `/customer-service/`, personal invitation links and API namespace. Customer service staff, data entry and the owner can log calls and other contacts, enter private notes and tracking, set follow-ups and link an order. Every customer service case gets a plain case number counting up from 1001; cases created before numbering were numbered oldest first. Staff can look a case up by number, and search covers closed cases too. **Send to shipping** creates one exception on that order. Shipping sees the handoff summary, assignment, next action and deadline. The original service ticket shows the shipping resolution. A packing hold is optional until carrier handoff.
 
+## Social coin requests
+
+Owner and Data Entry can open **Social requests** at `/shipping/#social` or use **Request a coin** from Today. The form takes the coin description, an optional social platform and an optional deadline. It sends the request into the existing Coin Review highlights inbox with the signed-in staff name. It does not create an order, reserve stock or need a separate invitation. On an unclear connection error, retry the same form to avoid a duplicate.
+
+The Shipping Worker uses the `HIGHLIGHTS` binding for the existing `HighlightRequests` class in the Coin Review Worker. The submission API checks the Shipping session and role before forwarding; it does not grant Coin Review inbox access.
+
 ## Connections
 
 The settlement import accepts the desk template. Native platform exports need column mapping. Shipping events can be entered manually for any carrier. FedEx can supply an on-demand status for an existing FedEx parcel when the shipping account has authorized its Basic Integrated Visibility API. Set `FEDEX_CLIENT_ID` and `FEDEX_CLIENT_SECRET` as Worker secrets. Use `FEDEX_ENV=sandbox` with sandbox credentials during onboarding. The lookup is read-only. The desk does not buy labels, send buyer messages, charge buyers or connect to Stamps.com in this release.

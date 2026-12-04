@@ -14,7 +14,7 @@
     { "pattern": "fuseddistribution.com/shipping", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/shipping/*", "zone_name": "fuseddistribution.com" }
   ],
-  "durable_objects": { "bindings": [{ "name": "SHIPPING", "class_name": "ShippingDesk" }] },
+  "durable_objects": { "bindings": [{ "name": "SHIPPING", "class_name": "ShippingDesk" }, { "name": "HIGHLIGHTS", "class_name": "HighlightRequests", "script_name": "fused-coin-review" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ShippingDesk"] }],
   "rules": [{ "type": "Data", "globs": ["**/*.png"], "fallthrough": true }, { "type": "Text", "globs": ["**/*.html", "**/*.css", "**/*.client.js"], "fallthrough": true }]
 }
