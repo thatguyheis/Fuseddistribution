@@ -67,7 +67,7 @@ Never use the Coins Since 1994 voice, intro, outro, lot label or Buffer key for 
 
 ### Shared stock library and grey-world grade (Dec 4)
 
-1. First read the README.md and credits.json in \`~/Documents/ChatGPT/Fused Tech Reels/Reel Assets/Stock Photos/\`. Check here first; then check \`~/Documents/ChatGPT/Stock Photos/Pexels/\`; search Pexels only if neither contains a fitting photo. Add newly downloaded Pexels photos and their full credits to the first folder.
+1. First read the README.md and credits.json in `~/Documents/ChatGPT/Fused Tech Reels/Reel Assets/Stock Photos/`. Check here first; then check `~/Documents/ChatGPT/Stock Photos/Pexels/`; search Pexels only if neither contains a fitting photo. Add newly downloaded Pexels photos and their full credits to the first folder.
 2. Copy the unedited original and its matching photographer, source/license links, and SHA-256 into the reel package; never move a library photo. Credit Pexels and each photographer, with links, in the companion blog or private delivery notes.
 3. Cover crop to 1080×1920, grayscale, autocontrast, contrast 1.05–1.12, slight cool cast, about 42% brightness and additional bottom caption shade. Ease a slow push or drift at 1.04–1.12 across the entire shot. Stock stays grey unless Nick approves a specific meaningful colour. Real evidence stays full colour and unaltered apart from privacy redaction, on a light card or full bleed. Stock is never evidence.
 4. Change the visual every 2–5 seconds; use ~22 px defocus over 0.45 seconds for ordinary cuts. Use whips with a soft whoosh only at reveals or chapter changes. The only accent is #58d6ff, reserved for the key fact. Review exported frames for moving grey backgrounds, legible full-colour evidence and clear captions before handoff.
