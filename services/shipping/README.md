@@ -4,6 +4,10 @@ The Fused Dashboard has four parts: the **Fused Shipping Dashboard** at `/shippi
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
+## Admin access for leadership
+
+The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across Shipping, Customer Service, Trader and Streamer, including the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions on all dashboards.
+
 ## First shift
 
 1. Open the private owner invitation. In Team access, issue a personal invitation per teammate. Data entry handles settlements and confirmed payments, shipping handles packing and carrier events, and live sales handles show activity and assigned clarifications. Traders can look up lots and open nonblocking clarification requests. Customer service invitations open the standalone customer service dashboard directly. Revoking an invitation also invalidates its sessions. **New link** replaces a lost invitation: the old link and its sessions stop working at once.
@@ -20,9 +24,9 @@ Customer service has its own entry point at `/customer-service/`, personal invit
 
 ## Social coin requests
 
-Owner and Data Entry can open **Social requests** at `/shipping/#social` or use the shortcut from Today (**Social requests** for owners, **Request a coin** for Data Entry). The form takes the coin description, an optional social platform and an optional deadline. It sends the request into the existing Coin Review highlights inbox with the signed-in staff name. It does not create an order, reserve stock or need a separate invitation. On an unclear connection error, retry the same form to avoid a duplicate.
+Owner, Admin, and Data Entry can open **Social requests** at `/shipping/#social` or use the shortcut from Today (**Social requests** for Owner and Admin, **Request a coin** for Data Entry). The form takes the coin description, an optional social platform and an optional deadline. It sends the request into the existing Coin Review highlights inbox with the signed-in staff name. It does not create an order, reserve stock or need a separate invitation. On an unclear connection error, retry the same form to avoid a duplicate.
 
-The **Incoming social requests** panel is owner only. It reads this same inbox, newest first, including requests sent before the panel was added. It shows the coin, sender, platform, deadline and received time. Use **Load older requests** to page through earlier entries. Data Entry can still submit, but cannot list submissions. The Shipping Worker uses the `HIGHLIGHTS` binding for the existing `HighlightRequests` class in the Coin Review Worker; this panel does not edit the original inbox.
+The **Incoming social requests** panel is for Owner and Admin only. It reads this same inbox, newest first, including requests sent before the panel was added. It shows the coin, sender, platform, deadline and received time. Use **Load older requests** to page through earlier entries. Data Entry can still submit, but cannot list submissions. The Shipping Worker uses the `HIGHLIGHTS` binding for the existing `HighlightRequests` class in the Coin Review Worker; this panel does not edit the original inbox.
 
 ## Connections
 

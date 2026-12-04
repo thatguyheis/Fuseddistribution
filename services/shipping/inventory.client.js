@@ -49,7 +49,7 @@ const sum=(node, content)=>node.append(...content.filter(Boolean));
 export function renderInventory(container,state,api) {
   const {el,select,text,amount,form,actButton,block,details,table}=deskForms(api);
   const {inventory,reserves,awards,shows,orders,actor,adjustments}=state;
-  const office=['owner','office'].includes(actor.role), ship=office || actor.role==='shipping';
+  const office=['owner','admin','office'].includes(actor.role), ship=office || actor.role==='shipping';
   const items=inventory.map(i=>[i.sku,i.sku+' · '+i.name]);
   const showName=id=>shows.find(s=>s.id===id)?.name || id;
   const skuSelect=()=>select('sku','Stock item',items);
@@ -117,7 +117,7 @@ export function renderInventory(container,state,api) {
 
 export function renderAddons(container,state,api) {
   const {el,field,select,text,amount,form,actButton,block,details,table}=deskForms(api);
-  if(!['owner','office'].includes(state.actor.role)) return;
+  if(!['owner','admin','office'].includes(state.actor.role)) return;
   const catalog=state.inventory.filter(i=>i.unitCents>0 && i.available>0);
   const orders=state.orders.filter(o=>o.channel==='auction' && o.status==='ready' && o.settlement==='paid' && o.buyerRef);
   const offers=block('Direct auction add-ons',el('p',{},'Record offers made through your approved contact channel. Confirm an external payment to add the item to the packing list.'));

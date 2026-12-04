@@ -1,4 +1,4 @@
-const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader'};
+const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', admin:'Admin (leadership)'};
 function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -14,6 +14,7 @@ function linkFor(role,key) {
 }
 export function renderAccess(container, state, api) {
   const {el, act, fail, notify, openDialog, closeDialog, button} = api;
+  const owner=state.actor.role==='owner';
 
   // Shows a personal link once. The desk stores only its hash, so it cannot be shown again later.
   function showLink(name,role,href,isNew) {
@@ -27,6 +28,7 @@ export function renderAccess(container, state, api) {
       el('div',{class:'stack'},
         el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+(role==='service'?'Fused Customer Service Dashboard':role==='trader'?'Fused Trader Dashboard':role==='host'?'Fused Streamer Dashboard':'Fused Shipping Dashboard')+' as '+roleLabels[role]+'.'),
         el('div',{class:'link-box'},input,copy),
+        role==='admin'?el('p',{class:'callout'},'This private link gives access to all four dashboards and their operational records, including the social inbox. Do not post it in a group or shared document.'):null,
         el('p',{class:'callout'},'Ask them to save it in Notes or a password manager. It keeps working until you revoke it or issue a new link. After 30 days without a visit they will need to open it again.'),
         isNew ? null : el('p',{class:'muted compact'},'Their old link and any signed-in devices stopped working just now.'),
         el('div',{class:'actions'},button('Done',closeDialog,'secondary'))));
@@ -58,7 +60,7 @@ export function renderAccess(container, state, api) {
   }
 
   const name = el('input',{required:true, maxLength:72, name:'name', autocomplete:'off'});
-  const role = el('select',{name:'role'}, ...Object.entries(roleLabels).map(([value,title])=>el('option',{value},title)));
+  const role = el('select',{name:'role'}, ...Object.entries(roleLabels).filter(([value])=>owner || value!=='admin').map(([value,title])=>el('option',{value},title)));
   const submit = el('button',{type:'submit',class:'button'},'Create personal link');
   const form = el('form',{class:'form-grid'},
     el('label',{class:'field'},'Team member name',name),
@@ -67,9 +69,17 @@ export function renderAccess(container, state, api) {
   form.addEventListener('submit', async event=>{
     event.preventDefault(); submit.disabled = true;
     try {
-      const invitedName = name.value.trim(), invitedRole = role.value, key = makeKey();
-      await act('access.create',{name:invitedName,role:invitedRole,digest:await sha256(key)});
-      showLink(invitedName,invitedRole,linkFor(invitedRole,key),true);
+      const invitedName = name.value.trim(), invitedRole = role.value;
+      const create=async()=>{
+        const key=makeKey();
+        await act('access.create',{name:invitedName,role:invitedRole,digest:await sha256(key)});
+        showLink(invitedName,invitedRole,linkFor(invitedRole,key),true);
+      };
+      if(invitedRole==='admin'){
+        confirmStep('Grant Admin access to '+invitedName,
+          'An Admin can view and change operational records across Shipping, Customer Service, Trader and Streamer, read the social inbox and manage regular staff access. Only the owner manages Admin links.',
+          'Create Admin link',create);
+      } else await create();
     } catch(error) {fail(error);} finally {submit.disabled=false;}
   });
 
@@ -79,7 +89,7 @@ export function renderAccess(container, state, api) {
     el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Name'),el('div',{class:'cell-value'},el('strong',{},user.name))),
     el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Role'),el('div',{class:'cell-value'},roleLabels[user.role] || user.role)),
     el('td',{},el('span',{class:'mobile-label'}),el('div',{class:'cell-value actions'},
-      button('New link',()=>reissue(user),'secondary'),button('Revoke',()=>revoke(user),'danger')))));
+      user.role==='admin' && !owner ? el('small',{},'Managed by the owner') : [button('New link',()=>reissue(user),'secondary'),button('Revoke',()=>revoke(user),'danger')]))));
   const list = active.length
     ? el('div',{class:'table-wrap desk-records staff-list'},el('table',{},
         el('thead',{},el('tr',{},el('th',{scope:'col'},'Name'),el('th',{scope:'col'},'Role'),el('th',{scope:'col'},'Link'))),
@@ -90,6 +100,7 @@ export function renderAccess(container, state, api) {
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
       el('p',{class:'muted compact'},'Each person gets their own private link. They open it once on each device and save it. Data entry handles settlements and payments, Shipping packs and hands off parcels, Streamers open the Fused Streamer Dashboard (giveaway tracker and spot estimator), Traders open the Fused Trader Dashboard (spot quotes, call list, trader inventory) and can look up lots on shipping, and Customer service opens the service dashboard.'),
+      el('p',{class:'muted compact'},owner?'Admins have full access to all four dashboards and can manage regular staff links. Only you can create, replace or revoke Admin links.':'You can manage regular staff links. The owner manages Admin links.'),
       form),
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Team links')),

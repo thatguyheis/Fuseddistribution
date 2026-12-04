@@ -7,8 +7,8 @@ export const CSV_HEADER = 'channel,ref,lineRef,description,qty,settlement,showId
 const columns = CSV_HEADER.split(',');
 const channels = ['auction', 'whatnot', 'tiktok'];
 const settlements = ['paid', 'unpaid', 'pickup', 'void', 'refunded'];
-const fulfillment = ['owner', 'office', 'shipping'];
-const administration = ['owner', 'office'];
+const fulfillment = ['owner', 'admin', 'office', 'shipping'];
+const administration = ['owner', 'admin', 'office'];
 
 function fail(message, status = 400) {
   throw Object.assign(new Error(message), {status});

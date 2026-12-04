@@ -25,7 +25,7 @@ export function casePhotos(item,state,api) {
   const photos=state.photos.filter(p=>p.caseId===item.id);
   const actor=state.actor;
   const mayAttach=item.status==='open' && photos.length<4 &&
-    (['owner','office','shipping'].includes(actor.role) || (actor.role==='host' && item.kind==='clarification' && item.owner===actor.name));
+    (['owner','admin','office','shipping'].includes(actor.role) || (actor.role==='host' && item.kind==='clarification' && item.owner===actor.name));
   const box=el('section',{class:'stack'},el('h3',{},'Case photos'));
   if(photos.length) box.append(el('ul',{},photos.map((p,i)=>el('li',{},
     el('a',{href:'/shipping/api/evidence/'+encodeURIComponent(p.id),target:'_blank',rel:'noopener'},'Photo '+(i+1)),

@@ -1,6 +1,6 @@
 // Stream reports: each streamer posts sales for a stream and the free giveaways used.
 // Freebies draw down shipping's stock (inventory_items) through the stock adjustment ledger.
-const streamers = ['owner','host'];
+const streamers = ['owner','admin','host'];
 const now = () => new Date().toISOString();
 const rows = (sql,query,...args) => sql.exec(query,...args).toArray();
 const first = (sql,query,...args) => rows(sql,query,...args)[0];
@@ -30,7 +30,7 @@ export function initStreams(sql) {
 
 // Owner and data entry see every report; a streamer sees their own.
 export function streamState(sql,actor) {
-  const all=['owner','office'].includes(actor.role);
+  const all=['owner','admin','office'].includes(actor.role);
   if (!all && actor.role!=='host') return {streamReports:[]};
   const reports=all ? rows(sql,'SELECT * FROM stream_reports ORDER BY streamDate DESC,at DESC LIMIT 500')
     : rows(sql,'SELECT * FROM stream_reports WHERE actorId=? ORDER BY streamDate DESC,at DESC LIMIT 500',actor.id);

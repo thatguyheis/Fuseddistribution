@@ -1,6 +1,6 @@
 import {createShippingCase} from '../shipping/orders.js';
 
-const deskRoles = ['owner','office','service'];
+const deskRoles = ['owner','admin','office','service'];
 export function canUseService(actor) {return deskRoles.includes(actor?.role);}
 const channels = ['phone','email','chat','other'];
 const directions = ['inbound','outbound'];

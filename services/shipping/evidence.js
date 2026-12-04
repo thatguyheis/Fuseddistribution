@@ -1,5 +1,5 @@
 const maxBytes=360*1024;
-const authenticatedRoles=['owner','office','shipping','host'];
+const authenticatedRoles=['owner','admin','office','shipping','host'];
 const metadata='id,caseId,addedBy,addedAt';
 function reject(message,status) {
   throw Object.assign(new Error(message),{status});

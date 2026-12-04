@@ -8,7 +8,7 @@ import {reportRows} from './streamer.client.js';
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
 const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'};
-const roles={owner:'Owner',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader'};
+const roles={owner:'Owner',admin:'Admin',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',social:'Social requests',access:'Team access',spot:'Spot & add-ons'};
@@ -18,11 +18,14 @@ const columns='channel,ref,lineRef,description,qty,settlement,showId,buyerRef,du
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const filters={orders:{text:'',channel:'',status:''},cases:{text:'',status:'open'}};
+const leadership=actor=>['owner','admin'].includes(actor?.role);
+const managementViews=['today','orders','cases','inventory','shows','addons','social','access'];
 let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
-const canOffice=()=>['office','owner'].includes(state.actor.role);
-const canShip=()=>['owner','office','shipping'].includes(state.actor.role);
+const canOffice=()=>leadership(state.actor)||state.actor.role==='office';
+const canShip=()=>['owner','admin','office','shipping'].includes(state.actor.role);
 const views={
-  owner:['today','orders','cases','inventory','shows','addons','social','access'],
+  owner:managementViews,
+  admin:managementViews,
   office:['today','orders','cases','inventory','shows','addons','social'],
   shipping:['today','orders','cases','inventory','shows'],
   host:['today','orders','cases','inventory','shows'],
@@ -113,8 +116,8 @@ function navLink(key){
 function renderNav(){
   const keys=views[state.actor.role];
   const links=keys.map(navLink);
-  if(['owner','trader'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/traders/','aria-label':'Trader Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Trader Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Traders')));
-  if(['owner','host'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/streamers/','aria-label':'Streamer Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Streamer Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Streamers')));
+  if(['owner','admin','trader'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/traders/','aria-label':'Trader Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Trader Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Traders')));
+  if(['owner','admin','host'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/streamers/','aria-label':'Streamer Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Streamer Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Streamers')));
   if(canOffice())links.push(el('a',{class:'nav-link nav-out',href:'/customer-service/','aria-label':'Customer service'},el('span',{class:'nav-full','aria-hidden':'true'},'Customer service'),el('span',{class:'nav-short','aria-hidden':'true'},'Service')));
   const split=links.length>4?3:links.length;
   const primary=el('div',{class:'nav-group primary'},links.slice(0,split));
@@ -157,7 +160,7 @@ function issueRow(c){
   return [button(kinds[c.kind]||human(c.kind),()=>caseDetail(c.id),'plain'),order?.ref||'—',el('div',{},c.nextAction,el('small',{},c.owner)),when(c.due),badge(c.status==='open'&&c.blocking?'Shipping hold':human(c.status),c.status==='open'&&c.blocking?'warn':'')];
 }
 function showToday(){
-  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button(state.actor.role==='owner'?'Social requests':'Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
+  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button(leadership(state.actor)?'Social requests':'Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
   const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
@@ -372,7 +375,7 @@ function socialInbox(){
 }
 function socialRequestsPage(){
   view.append(head(tabs.social));
-  const inbox=state.actor.role==='owner'?socialInbox():null;
+  const inbox=leadership(state.actor)?socialInbox():null;
   if(inbox)view.append(inbox.element);
   let pending=null;
   let sending=false;
@@ -423,7 +426,7 @@ function render(){
 // Owner and data entry: stream reports from the Streamer Dashboard, with the freebies they took from stock.
 function streamReportsPanel(container){
   const reports=state.streamReports||[];
-  if(!['owner','office'].includes(state.actor.role)||!reports.length)return;
+  if(!['owner','admin','office'].includes(state.actor.role)||!reports.length)return;
   const showName=id=>state.shows.find(s=>s.id===id)?.name||id;
   container.append(panel('Stream reports',el('p',{class:'muted compact'},'Posted by streamers on the Streamer Dashboard. Freebies used are already taken out of stock above.'),
     table(['Stream','Streamer','Sales','Freebies used','Note'],reportRows(reports.slice(0,30),api,showName,true))));

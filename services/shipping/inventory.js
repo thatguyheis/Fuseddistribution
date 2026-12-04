@@ -1,6 +1,6 @@
 import {appendFulfillmentLine, createPrizeOrder} from './orders.js';
 
-const office = ['owner', 'office'];
+const office = ['owner', 'admin', 'office'];
 const warehouse = [...office, 'shipping'];
 const staff = [...warehouse, 'host'];
 const now = () => new Date().toISOString();

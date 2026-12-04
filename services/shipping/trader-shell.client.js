@@ -8,6 +8,6 @@ startDashboard({
   titles:{quotes:'Spot & quick quotes',calls:'Call list',stock:'Trader inventory',sales:'Add-on sales'},
   dated:['quotes'],
   outLinks:actor=>[['/shipping/','Shipping Dashboard','Shipping'],
-    ...(actor.role==='owner'?[['/streamers/','Streamer Dashboard','Streamers'],['/customer-service/','Customer Service Dashboard','Service']]:[])],
+    ...(['owner','admin'].includes(actor.role)?[['/streamers/','Streamer Dashboard','Streamers'],['/customer-service/','Customer Service Dashboard','Service']]:[])],
   renderSection:renderTrader
 });

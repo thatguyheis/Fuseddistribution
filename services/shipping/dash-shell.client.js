@@ -71,7 +71,7 @@ export function startDashboard({base,name,roleLabel,sections,titles,outLinks,ren
   function render(){
     const key=location.hash.slice(1);section=sections[key]?key:first;
     renderNav();
-    $('identity').textContent=state.actor.role==='owner'?'Owner':state.actor.name+' · '+roleLabel;
+    $('identity').textContent=state.actor.role==='owner'?'Owner':state.actor.name+' · '+(state.actor.role==='admin'?'Admin':roleLabel);
     view.replaceChildren();view.setAttribute('aria-busy','false');
     view.append(el('div',{class:'page-head'},el('div',{},el('h1',{},titles[section]),
       dated.includes(section)?el('p',{class:'muted compact'},new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date())):null)));

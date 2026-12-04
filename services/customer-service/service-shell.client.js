@@ -12,7 +12,7 @@ function notify(message){
 }
 function render(){
   root.replaceChildren();
-  const roles={owner:'Owner',office:'Data entry',service:'Customer service'};
+  const roles={owner:'Owner',admin:'Admin',office:'Data entry',service:'Customer service'};
   document.getElementById('identity').textContent=[state.actor.name,roles[state.actor.role]].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
   document.getElementById('shipping-link').hidden=state.actor.role==='service';
   document.title='Fused Customer Service Dashboard';

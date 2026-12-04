@@ -117,7 +117,7 @@ function renderReports(container,state,api){
   const shows=(state.shows||[]).filter(s=>s.kind!=='promo'),reports=state.streamReports||[];
   const showName=id=>shows.find(s=>s.id===id)?.name||id;
   const stock=(state.inventory||[]).filter(i=>i.available>0);
-  const owner=state.actor.role==='owner';
+  const owner=['owner','admin'].includes(state.actor.role);
 
   function reportForm(){
     const show=select({...Object.fromEntries(shows.map(s=>[s.id,s.name])),'':'Not listed, type the name'},shows[0]?.id||'');

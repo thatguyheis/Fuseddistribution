@@ -8,6 +8,6 @@ startDashboard({
   titles:{giveaways:'Giveaway tracker',reports:'Stream reports',prizes:'Prize stock',estimate:'Spot & value estimator'},
   dated:['giveaways','estimate'],
   outLinks:actor=>[['/shipping/','Shipping Dashboard','Shipping'],
-    ...(actor.role==='owner'?[['/traders/','Trader Dashboard','Traders'],['/customer-service/','Customer Service Dashboard','Service']]:[])],
+    ...(['owner','admin'].includes(actor.role)?[['/traders/','Trader Dashboard','Traders'],['/customer-service/','Customer Service Dashboard','Service']]:[])],
   renderSection:renderStreamer
 });

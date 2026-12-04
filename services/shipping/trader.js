@@ -21,8 +21,8 @@ export const bullion = [
   {key:'au-half-eagle5', metal:'gold', name:'$5 gold Half Eagle (pre-1933)', ozt:0.24187}
 ];
 const coins = new Map(bullion.map(c=>[c.key,c]));
-const traders = ['owner','trader'];
-const payments = ['owner','office'];
+const traders = ['owner','admin','trader'];
+const payments = ['owner','admin','office'];
 const now = () => new Date().toISOString();
 const rows = (sql,query,...args) => sql.exec(query,...args).toArray();
 const first = (sql,query,...args) => rows(sql,query,...args)[0];

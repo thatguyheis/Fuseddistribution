@@ -9,7 +9,7 @@ import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
-const roles = ['office','shipping','host','service','trader'];
+const roles = ['admin','office','shipping','host','service','trader'];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
@@ -23,9 +23,10 @@ const desks = {
   trader:{api:'/traders/api/',path:'/traders/',cookie:traderCookie},
   streamer:{api:'/streamers/api/',path:'/streamers/',cookie:streamerCookie}
 };
-export function canUseTrader(actor) {return ['owner','trader'].includes(actor?.role);}
+const leadership=actor=>['owner','admin'].includes(actor?.role);
+export function canUseTrader(actor) {return leadership(actor) || actor?.role==='trader';}
 // Streamers are the Live sales role (host).
-export function canUseStreamer(actor) {return ['owner','host'].includes(actor?.role);}
+export function canUseStreamer(actor) {return leadership(actor) || actor?.role==='host';}
 const canUse = {service:canUseService,trader:canUseTrader,streamer:canUseStreamer};
 function deskFor(path) {return Object.keys(desks).find(name=>name!=='shipping' && path.startsWith(desks[name].api)) || 'shipping';}
 // Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
@@ -117,7 +118,7 @@ export class ShippingDesk {
       const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
       return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
     }
-    const staff=actor.role==='owner' ? this.sql.exec('SELECT id,name,role,revoked FROM staff ORDER BY revoked,name').toArray() : [];
+    const staff=leadership(actor) ? this.sql.exec('SELECT id,name,role,revoked FROM staff ORDER BY revoked,name').toArray() : [];
     if (actor.role==='trader') {
       const {orders,lines,shows,cases}=ordersState(this.sql);
       return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
@@ -126,7 +127,7 @@ export class ShippingDesk {
         activity:[],trackingEvents:[],photos:[],staff:[],offers:[],inventory:[],reserves:[],awards:[],adjustments:[],integrations:{fedex:false},
         ...traderState(this.sql,actor)});
     }
-    const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?='owner' OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",actor.role).toArray();
+    const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND (?=1 OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",Number(leadership(actor))).toArray();
     return Response.json({revision:this.revision(),actor,staff,activity,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),...streamState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
   }
   async login(request,desk) {
@@ -144,25 +145,32 @@ export class ShippingDesk {
   }
   access(action,data,actor) {
     if (!action.startsWith('access.')) return undefined;
-    if (actor.role!=='owner') throw problem(403,'Only the owner can manage staff access.');
+    if (!leadership(actor)) throw problem(403,'Only the owner or an admin can manage staff access.');
+    // Leadership invitations remain the owner's recovery boundary. Admins
+    // may manage operational staff, but cannot transfer or extend Admin access.
+    const target=(action==='access.revoke'||action==='access.reissue') && typeof data.id==='string' && uuid.test(data.id)
+      && this.one('SELECT role FROM staff WHERE id=? AND revoked=0',data.id);
+    if (actor.role!=='owner' && (action==='access.create' && data.role==='admin' || target?.role==='admin')) {
+      throw problem(403,'Only the owner can manage Admin access.');
+    }
     if (action==='access.create') {
       if (typeof data.name!=='string' || !data.name.trim() || data.name.length>72 || /[\x00-\x1f]/.test(data.name) ||
-        !roles.includes(data.role) || !/^[a-f0-9]{64}$/.test(data.digest || '')) throw problem(400,'Enter a staff name and valid role.');
-      if (this.one('SELECT id FROM staff WHERE digest=? OR (lower(name)=lower(?) AND revoked=0)',data.digest,data.name.trim())) throw problem(409,'There is already an invitation for this staff member.');
+        !roles.includes(data.role) || typeof data.digest!=='string' || !/^[a-f0-9]{64}$/.test(data.digest)) throw problem(400,'Enter a staff name and valid role.');
+      if (data.digest===this.env.SHIPPING_OWNER_HASH || this.one('SELECT id FROM staff WHERE digest=? OR (lower(name)=lower(?) AND revoked=0)',data.digest,data.name.trim())) throw problem(409,'There is already an invitation for this staff member.');
       const id=crypto.randomUUID();
       this.sql.exec('INSERT INTO staff(id,name,role,digest) VALUES(?,?,?,?)',id,data.name.trim(),data.role,data.digest);
       return {id};
     }
     if (action==='access.revoke') {
-      if (!uuid.test(data.id || '') || !this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
+      if (typeof data.id!=='string' || !uuid.test(data.id) || !this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
       this.sql.exec('UPDATE staff SET revoked=1 WHERE id=?',data.id);
       this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
       return {id:data.id};
     }
     if (action==='access.reissue') {
-      if (!uuid.test(data.id || '') || !/^[a-f0-9]{64}$/.test(data.digest || '')) throw problem(400,'Choose a staff member to reissue.');
+      if (typeof data.id!=='string' || !uuid.test(data.id) || typeof data.digest!=='string' || !/^[a-f0-9]{64}$/.test(data.digest)) throw problem(400,'Choose a staff member to reissue.');
       if (!this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
-      if (this.one('SELECT id FROM staff WHERE digest=?',data.digest)) throw problem(409,'Generate a new link and try again.');
+      if (data.digest===this.env.SHIPPING_OWNER_HASH || this.one('SELECT id FROM staff WHERE digest=?',data.digest)) throw problem(409,'Generate a new link and try again.');
       this.sql.exec('UPDATE staff SET digest=? WHERE id=?',data.digest,data.id);
       this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
       return {id:data.id};
@@ -235,7 +243,7 @@ export class ShippingDesk {
       }
       if (desk!=='shipping' && !body) throw problem(404,'Unknown request.');
       if (path===api+'social-requests' && method==='GET') {
-        if (actor.role!=='owner') throw problem(403,'Owner access is required.');
+        if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');
         const before=url.searchParams.get('before');
         if (before!==null && (!/^[1-9][0-9]*$/.test(before) || !Number.isSafeInteger(Number(before)))) {
           throw problem(400,'Invalid page.');
@@ -244,7 +252,7 @@ export class ShippingDesk {
       }
       const social=path.match(/^\/shipping\/api\/social-requests\/([a-f0-9-]{36})$/);
       if (social && method==='POST') {
-        if (!['owner','office'].includes(actor.role)) throw problem(403,'Data Entry access is required.');
+        if (!['owner','admin','office'].includes(actor.role)) throw problem(403,'Data Entry access is required.');
         if (!uuid.test(social[1])) throw problem(400,'Invalid request ID.');
         const data=await readJSON(request,12000);
         return await submitSocialRequest(this.env.HIGHLIGHTS,actor,social[1],data);
@@ -253,7 +261,7 @@ export class ShippingDesk {
       if (method==='GET' && evidence) return readEvidence(this.sql,evidence[1],actor);
       const carrier=path.match(/^\/shipping\/api\/orders\/([a-f0-9-]{36})\/carrier$/i);
       if (method==='GET' && carrier) {
-        if (!['owner','office','shipping'].includes(actor.role)) throw problem(403,'Shipping access is required.');
+        if (!['owner','admin','office','shipping'].includes(actor.role)) throw problem(403,'Shipping access is required.');
         const parcel=this.one('SELECT carrier,tracking FROM orders WHERE id=?',carrier[1]);
         if (!parcel || !/^fed\s*ex\b/i.test(parcel.carrier) || !parcel.tracking) throw problem(404,'No FedEx shipment recorded for this order.');
         if (!this.env.FEDEX_CLIENT_ID || !this.env.FEDEX_CLIENT_SECRET) throw problem(409,'FedEx tracking is not connected.');

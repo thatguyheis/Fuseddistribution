@@ -304,3 +304,83 @@ test('Data Entry submits social coin requests to the existing highlights inbox w
   assert.equal((await call(listing,'GET',owner)).status,503);
   assert.equal((await call(path,'POST',office,payload)).status,503);
 });
+
+test('named leadership gets operational parity in all four dashboards without delegating Admin access',async()=>{
+  const key=()=>randomBytes(32).toString('base64url');
+  const [ownerKey,adminKey,otherAdminKey,officeKey,replacement]=Array.from({length:5},key);
+  const objects=new Map();
+  const ns={idFromName:n=>n,get(n){
+    if(!objects.has(n)){
+      const object=new HighlightRequests({storage:store()},{HIGHLIGHTS:ns});
+      objects.set(n,{fetch:(url,opts)=>object.fetch(new Request(url,opts))});
+    }
+    return objects.get(n);
+  }};
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey),HIGHLIGHTS:ns});
+  const call=(section,route,method='GET',session='',data,extra={})=>desk.fetch(new Request('https://desk.test/'+section+'/api/'+route,{
+    method,headers:{Cookie:session,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined
+  }));
+  const areas={
+    shipping:'shipping',traders:'trader',streamers:'streamer','customer-service':'customer_service'
+  };
+  const login=async (credential,section='shipping')=>{
+    const res=await call(section,'session','POST','',{key:credential});
+    assert.equal(res.status,204);
+    const cookies=res.headers.getSetCookie().filter(c=>!c.endsWith('Max-Age=0')).map(c=>c.split(';')[0]);
+    return Object.fromEntries(Object.entries(areas).map(([section,name])=>[section,cookies.find(c=>c.startsWith('__Secure-'+name+'_session='))]));
+  };
+  const owner=await login(ownerKey);
+  let revision=0;
+  const change=async (session,action,data,section='shipping',expected=200)=>{
+    const res=await call(section,'action','POST',session[section],{action,data},{'If-Match':String(revision),'Idempotency-Key':crypto.randomUUID()});
+    assert.equal(res.status,expected,action+' '+await res.clone().text());
+    const reply=await res.json();
+    if(res.ok)revision=reply.revision;
+    return reply;
+  };
+  const inv=async (name,role,credential)=>({name,role,digest:await digest(credential)});
+  const adminId=(await change(owner,'access.create',await inv('Leadership One','admin',adminKey))).id;
+  const otherId=(await change(owner,'access.create',await inv('Leadership Two','admin',otherAdminKey))).id;
+  const admin=await login(adminKey,'customer-service');
+  for(const area of Object.keys(areas)){
+    assert.ok(admin[area],area+' cookie');
+    const named=await (await call(area,'state','GET',admin[area])).json();
+    const root=await (await call(area,'state','GET',owner[area])).json();
+    assert.equal(named.actor.name,'Leadership One');
+    assert.equal(named.actor.role,'admin');
+    const {actor:_named,...namedData}=named,{actor:_root,...rootData}=root;
+    assert.deepEqual(namedData,rootData,area+' owner parity');
+  }
+  assert.equal((await call('shipping','open-service','POST',admin.shipping)).status,204);
+  assert.equal((await call('shipping','open-trader','POST',admin.shipping)).status,204);
+  assert.equal((await call('shipping','open-streamer','POST',admin.shipping)).status,204);
+  await change(admin,'access.create',await inv('Regular staff','office',officeKey));
+  const office=await login(officeKey);
+  await change(office,'access.create',await inv('Unpermitted','admin',key()),'shipping',403);
+  await change(admin,'access.create',await inv('Unpermitted','admin',key()),'shipping',403);
+  await change(admin,'access.create',await inv('Unpermitted','owner',key()),'shipping',400);
+  await change(admin,'access.create',await inv('Owner digest as staff','office',ownerKey),'shipping',409);
+  await change(admin,'access.revoke',{id:otherId},'shipping',403);
+  await change(admin,'access.reissue',{id:otherId,digest:await digest(key())},'shipping',403);
+  await change(admin,'access.revoke',{id:'owner'},'shipping',404);
+  await change(admin,'show.save',{id:'S1',channel:'whatnot',name:'Friday coins',host:'Host Fixture'});
+  await change(admin,'stock.save',{sku:'GA-DEMO',name:'Fixture dime',bin:'P1',price:'4.00'});
+  await change(admin,'trader.stock',{coinKey:'ag-1oz',onHand:4,bin:'T1'},'traders');
+  await change(admin,'service.create',{subject:'Fixture customer question',channel:'phone',direction:'inbound',note:'Fixture private note'},'customer-service');
+  await change(admin,'stream.report',{showId:'S1',streamDate:'2026-12-01',salesCents:125000,freebies:[]},'streamers');
+  const body={highlight:'Fixture social coin',platform:'',deadline:''};
+  assert.equal((await call('shipping','social-requests/'+crypto.randomUUID(),'POST',office.shipping,body)).status,201);
+  assert.equal((await call('shipping','social-requests','GET',office.shipping)).status,403);
+  const social=await call('shipping','social-requests','GET',admin.shipping);
+  assert.equal(social.status,200);
+  assert.equal((await social.json()).items[0].highlight,body.highlight);
+  const overview=await (await call('shipping','state','GET',admin.shipping)).json();
+  assert.ok(overview.activity.some(a=>a.actor==='Leadership One'&&a.action==='show.save'));
+  await change(owner,'access.reissue',{id:adminId,digest:await digest(replacement)});
+  for(const area of Object.keys(areas)) assert.equal((await call(area,'state','GET',admin[area])).status,401);
+  assert.equal((await call('shipping','session','POST','',{key:adminKey})).status,403);
+  const renewed=await login(replacement);
+  await change(owner,'access.revoke',{id:adminId});
+  for(const area of Object.keys(areas)) assert.equal((await call(area,'state','GET',renewed[area])).status,401);
+  assert.equal((await call('shipping','state','GET',owner.shipping)).status,200);
+});
