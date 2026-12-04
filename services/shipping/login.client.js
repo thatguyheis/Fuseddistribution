@@ -3,7 +3,8 @@ const save=document.getElementById('save');
 const service=location.pathname.startsWith('/customer-service/');
 const traders=location.pathname.startsWith('/traders/');
 const streamers=location.pathname.startsWith('/streamers/');
-const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : '/shipping/';
+const socials=location.pathname.startsWith('/social/');
+const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
 const key=location.hash.slice(1);
 
 // The personal link is the permanent way back in. After the first sign-in on a device,
@@ -44,9 +45,14 @@ if(key){
     let saved=false;try{saved=localStorage.getItem(flag)==='1';}catch{}
     if(saved)location.replace(base);else offerSave(link,flag);
   }catch(error){message.textContent=error.message;}
-}else if((service || traders || streamers) && location.pathname===base){
+}else if((service || traders || streamers || socials) && location.pathname===base){
   // Staff already signed into shipping can open the other dashboards without a second link.
-  try{const bridge=await fetch('/shipping/api/'+(service?'open-service':traders?'open-trader':'open-streamer'),{method:'POST'});if(bridge.ok)location.replace(base);}catch{}
+  try{
+    const bridge=socials
+      ? await fetch('/shipping/api/open/social',{redirect:'manual'})
+      : await fetch('/shipping/api/'+(service?'open-service':traders?'open-trader':'open-streamer'),{method:'POST'});
+    if(bridge.ok||bridge.type==='opaqueredirect')location.replace(base);
+  }catch{}
 }else if(location.pathname.endsWith('/login')){
   document.getElementById('open').hidden=false;
 }

@@ -3,31 +3,41 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
-import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto} from './social-requests.js';
+import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto,stageHighlightPhoto,sendHighlightRequest} from './social-requests.js';
+import {passCookie,makePass} from '../shared-pass.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
 
 const encoder = new TextEncoder();
-const roles = ['admin','office','shipping','host','service','trader'];
+const roles = ['admin','office','shipping','host','service','trader','social'];
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const tokenFormat = /^[a-zA-Z0-9_-]{43}$/;
 export const sessionCookie = '__Secure-shipping_session';
 const serviceCookie = '__Secure-customer_service_session';
 const traderCookie = '__Secure-trader_session';
 const streamerCookie = '__Secure-streamer_session';
+const socialCookie = '__Secure-social_session';
 // Four dashboards share one store and session table. Each has its own path, cookie and API namespace.
 const desks = {
   shipping:{api:'/shipping/api/',path:'/shipping/',cookie:sessionCookie},
   service:{api:'/customer-service/api/',path:'/customer-service/',cookie:serviceCookie},
   trader:{api:'/traders/api/',path:'/traders/',cookie:traderCookie},
-  streamer:{api:'/streamers/api/',path:'/streamers/',cookie:streamerCookie}
+  streamer:{api:'/streamers/api/',path:'/streamers/',cookie:streamerCookie},
+  social:{api:'/social/api/',path:'/social/',cookie:socialCookie}
 };
 const leadership=actor=>['owner','admin'].includes(actor?.role);
 export function canUseTrader(actor) {return leadership(actor) || actor?.role==='trader';}
 // Streamers are the Live sales role (host).
 export function canUseStreamer(actor) {return leadership(actor) || actor?.role==='host';}
-const canUse = {service:canUseService,trader:canUseTrader,streamer:canUseStreamer};
+// Social media dashboard: Data Entry, Streamers and Social media staff send requests with photos.
+// Owner, Admin and Social media staff review every request and download its photos.
+export function canUseSocial(actor) {return leadership(actor) || ['office','host','social'].includes(actor?.role);}
+export function canReviewSocial(actor) {return leadership(actor) || actor?.role==='social';}
+const canUse = {service:canUseService,trader:canUseTrader,streamer:canUseStreamer,social:canUseSocial};
+// Where the department switcher may send each role.
+const openTargets = {shipping:actor=>!['service','social'].includes(actor.role),service:canUseService,trader:canUseTrader,streamer:canUseStreamer,social:canUseSocial};
+const passLifetime = 12 * 60 * 60 * 1000;
 function deskFor(path) {return Object.keys(desks).find(name=>name!=='shipping' && path.startsWith(desks[name].api)) || 'shipping';}
 // Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
 const lifetime = 30 * 24 * 60 * 60;
@@ -114,6 +124,7 @@ export class ShippingDesk {
         orders:orders.map(({id,channel,ref,showId,due,status,settlement,buyerRef})=>({id,channel,ref,showId,due,status,settlement,buyerRef})),
         ...traderState(this.sql,actor)});
     }
+    if (desk==='social') return Response.json({revision:this.revision(),actor,canReview:canReviewSocial(actor)});
     if (desk==='service') {
       const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
       return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
@@ -195,10 +206,31 @@ export class ShippingDesk {
       return reply;
     });
   }
+  async social(request,url,path,method,actor) {
+    const api=desks.social.api;
+    if (path===api+'requests' && method==='GET') {
+      if (!canReviewSocial(actor)) throw problem(403,'Owner, Admin or Social media access is required.');
+      const before=url.searchParams.get('before');
+      if (before!==null && (!/^[1-9][0-9]*$/.test(before) || !Number.isSafeInteger(Number(before)))) throw problem(400,'Invalid page.');
+      return await listHighlightRequests(this.env.HIGHLIGHTS,before);
+    }
+    const photo=path.match(/^\/social\/api\/requests\/([a-f0-9-]{36})\/photos\/(legacy|[a-f0-9-]{36})$/);
+    if (photo && method==='GET') {
+      if (!canReviewSocial(actor)) throw problem(403,'Owner, Admin or Social media access is required.');
+      return await highlightPhoto(this.env.HIGHLIGHTS,photo[1],photo[2],url.searchParams.get('download')==='1');
+    }
+    if (photo && method==='PUT' && photo[2]!=='legacy') return await stageHighlightPhoto(this.env.HIGHLIGHTS,photo[1],photo[2],request);
+    const send=path.match(/^\/social\/api\/requests\/([a-f0-9-]{36})$/);
+    if (send && method==='POST') {
+      if (!uuid.test(send[1])) throw problem(400,'Invalid request ID.');
+      return await sendHighlightRequest(this.env.HIGHLIGHTS,actor,send[1],await readJSON(request,12000));
+    }
+    throw problem(404,'Unknown request.');
+  }
   async fetch(request) {
     try {
       const url=new URL(request.url), path=url.pathname, method=request.method;
-      const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader', isStreamer=desk==='streamer';
+      const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader', isStreamer=desk==='streamer', isSocial=desk==='social';
       const api=desks[desk].api;
       if(path===api+'session' && method==='POST') return await this.login(request,desk);
       const token=readCookie(request,desks[desk].cookie);
@@ -221,6 +253,24 @@ export class ShippingDesk {
       if (isService && !canUseService(actor)) throw problem(403,'Customer service access is required.');
       if (isTrader && !canUseTrader(actor)) throw problem(403,'Trader access is required.');
       if (isStreamer && !canUseStreamer(actor)) throw problem(403,'Streamer access is required.');
+      if (isSocial && !canUseSocial(actor)) throw problem(403,'Social media dashboard access is required.');
+      // Department switcher: carry this session to another dashboard, then open it.
+      const open=path.startsWith(api+'open/') && method==='GET' && path.slice((api+'open/').length);
+      if (open) {
+        const headers=new Headers({'Cache-Control':'private, no-store'});
+        if (open==='coindesk') {
+          if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');
+          const pass=await makePass(this.env.DESK_HANDOFF_KEY,passLifetime);
+          if (!pass) throw problem(503,'The coin production desk handoff is not configured.');
+          headers.append('Set-Cookie',passCookie+'='+pass+'; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict; Max-Age='+passLifetime/1000);
+          headers.set('Location','/coin-review/');
+          return new Response(null,{status:302,headers});
+        }
+        if (!openTargets[open] || !openTargets[open](actor)) throw problem(403,'This link does not include that dashboard.');
+        headers.append('Set-Cookie',cookie(token,lifetime,open));
+        headers.set('Location',desks[open].path);
+        return new Response(null,{status:302,headers});
+      }
       if (path==='/shipping/api/open-service' && method==='POST') {
         if (!canUseService(actor)) throw problem(403,'Customer service access is required.');
         return new Response(null,{status:204,headers:{'Set-Cookie':cookie(token,lifetime,'service')}});
@@ -235,12 +285,14 @@ export class ShippingDesk {
       }
       if (path===api+'session' && method==='GET') return Response.json({actor});
       if (desk==='shipping' && actor.role==='service') throw problem(403,'Use the customer service dashboard.');
+      if (desk==='shipping' && actor.role==='social') throw problem(403,'Use the social media dashboard.');
       if (path===api+'state' && method==='GET') {
         const response=this.state(desk,actor);
         const renewed=this.renew(hash,token,actor);
         if (renewed) for (const value of renewed.getSetCookie()) response.headers.append('Set-Cookie',value);
         return response;
       }
+      if (isSocial) return await this.social(request,url,path,method,actor);
       if (desk!=='shipping' && !body) throw problem(404,'Unknown request.');
       if (path===api+'social-requests' && method==='GET') {
         if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');

@@ -11,6 +11,8 @@
     { "pattern": "fuseddistribution.com/traders/*", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/streamers", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/streamers/*", "zone_name": "fuseddistribution.com" },
+    { "pattern": "fuseddistribution.com/social", "zone_name": "fuseddistribution.com" },
+    { "pattern": "fuseddistribution.com/social/*", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/shipping", "zone_name": "fuseddistribution.com" },
     { "pattern": "fuseddistribution.com/shipping/*", "zone_name": "fuseddistribution.com" }
   ],

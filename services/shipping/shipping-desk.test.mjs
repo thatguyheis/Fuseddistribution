@@ -397,7 +397,7 @@ test('Owner and Admin review every highlight request and open or download its ph
   const ownerKey=randomBytes(32).toString('base64url'), entryKey=randomBytes(32).toString('base64url');
   const instances=new Map();
   const ns={idFromName:name=>name,get(name){
-    if(!instances.has(name)){const o=new HighlightRequests({storage:photoStore()},{HIGHLIGHTS:ns});instances.set(name,{fetch:(u,opts)=>o.fetch(new Request(u,opts))});}
+    if(!instances.has(name)){const o=new HighlightRequests({storage:photoStore()},{HIGHLIGHTS:ns});instances.set(name,{fetch:(u,opts)=>o.fetch(new Request(u,{...opts,duplex:'half'}))});}
     return instances.get(name);
   }};
   const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey),HIGHLIGHTS:ns});
@@ -442,4 +442,96 @@ test('Owner and Admin review every highlight request and open or download its ph
   assert.match(saved.headers.get('Content-Disposition'),/^attachment; /);
   assert.equal((await call('highlight-requests/'+id+'/photos/'+crypto.randomUUID(),owner)).status,404);
   assert.equal((await call('highlight-requests/not-a-uuid-not-a-uuid-not-a-uuid-xxxx/photos/legacy',owner)).status,404);
+});
+
+test('Social Media Dashboard: staff send photos, reviewers download them, one link opens every department',async()=>{
+  const {checkPass,passCookie}=await import('../shared-pass.js');
+  function photoStore(){
+    const db=new DatabaseSync(':memory:');
+    return {sql:{exec(query,...args){
+      const rows=db.prepare(query).all(...args.map(a=>a instanceof ArrayBuffer?new Uint8Array(a):a));
+      return {toArray:()=>rows,one:()=>{if(!rows.length)throw Error('no row');return rows[0];}};
+    }},transactionSync(fn){db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},setAlarm:async()=>{}};
+  }
+  const instances=new Map();
+  const ns={idFromName:name=>name,get(name){
+    if(!instances.has(name)){const o=new HighlightRequests({storage:photoStore()},{HIGHLIGHTS:ns});instances.set(name,{object:o,fetch:(u,opts)=>o.fetch(new Request(u,{...opts,duplex:'half'}))});}
+    return instances.get(name);
+  }};
+  const handoff=randomBytes(32).toString('base64url');
+  const keys=Object.fromEntries(['owner','office','host','social','shipping'].map(r=>[r,randomBytes(32).toString('base64url')]));
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(keys.owner),HIGHLIGHTS:ns,DESK_HANDOFF_KEY:handoff});
+  const call=(path,cookie='',method='GET',body,headers={})=>desk.fetch(new Request('https://desk.test'+path,{method,headers:{Cookie:cookie,...headers},body}));
+  const json=(path,cookie,method,data,extra={})=>call(path,cookie,method,JSON.stringify(data),{'Content-Type':'application/json',...extra});
+  const login=async(key,base='/shipping/')=>{
+    const res=await json(base+'api/session','','POST',{key});
+    return Object.fromEntries(res.headers.getSetCookie().map(c=>c.split(';')[0].split('=')));
+  };
+  const jar=c=>name=>name+'='+c[name];
+  const owner=jar(await login(keys.owner));
+  let revision=0;
+  for(const role of ['office','host','social','shipping']){
+    const res=await json('/shipping/api/action',owner('__Secure-shipping_session'),'POST',{action:'access.create',data:{name:'Fixture '+role,role,digest:await digest(keys[role])}},{'If-Match':String(revision++),'Idempotency-Key':crypto.randomUUID()});
+    assert.equal(res.status,200,await res.clone().text());
+  }
+  const social='__Secure-social_session';
+  const office=await login(keys.office), host=await login(keys.host), media=await login(keys.social,'/social/'), shipping=await login(keys.shipping);
+  assert.ok(office[social] && host[social] && media[social]);
+  assert.equal(shipping[social],'');
+  // Social role is sent to its own dashboard, not Shipping.
+  assert.equal((await call('/shipping/api/state','__Secure-shipping_session='+media['__Secure-shipping_session'])).status,403);
+  const st=await (await call('/social/api/state',social+'='+office[social])).json();
+  assert.equal(st.canReview,false);
+  assert.equal((await (await call('/social/api/state',social+'='+media[social])).json()).canReview,true);
+
+  // A streamer sends a request with two photos.
+  const id=crypto.randomUUID(), photos=[crypto.randomUUID(),crypto.randomUUID()];
+  const jpeg=new Uint8Array([255,216,255,224,0,16,74,70,73,70,0,1,1,0,0,1,0,1,0,0,255,217]);
+  const hostCookie=social+'='+host[social];
+  for(const p of photos){
+    const put=await call('/social/api/requests/'+id+'/photos/'+p,hostCookie,'PUT',jpeg,{'Content-Length':String(jpeg.length),'X-Photo-Name':'lot%20825.jpg'});
+    assert.equal(put.status,204,await put.clone().text());
+  }
+  assert.equal((await call('/social/api/requests/'+id+'/photos/'+photos[0],'','PUT',jpeg,{'Content-Length':String(jpeg.length)})).status,401);
+  const sent=await json('/social/api/requests/'+id,hostCookie,'POST',{highlight:'1889-CC Morgan, lot 825',photoIds:photos});
+  assert.equal(sent.status,201,await sent.clone().text());
+  // A second request where a photo was uploaded but left off the sent form.
+  const lost=crypto.randomUUID(), lostPhoto=crypto.randomUUID();
+  await call('/social/api/requests/'+lost+'/photos/'+lostPhoto,hostCookie,'PUT',jpeg,{'Content-Length':String(jpeg.length),'X-Photo-Name':'kept.jpg'});
+  assert.equal((await json('/social/api/requests/'+lost,hostCookie,'POST',{highlight:'Text only'})).status,201);
+  await instances.get(lost).object.alarm();
+
+  // Reviewers: owner and social media role. Data entry, streamer: send only.
+  assert.equal((await call('/social/api/requests',hostCookie)).status,403);
+  assert.equal((await call('/social/api/requests',social+'='+office[social])).status,403);
+  const listed=await (await call('/social/api/requests',social+'='+media[social])).json();
+  const byId=Object.fromEntries(listed.items.map(i=>[i.id,i]));
+  assert.equal(byId[id].role,'Streamer');
+  assert.equal(byId[id].name,'Fixture host');
+  assert.deepEqual(byId[id].photos.map(p=>p.id),photos);
+  assert.deepEqual(byId[lost].photos,[]);
+  assert.deepEqual(byId[lost].unattached.map(p=>p.id),[lostPhoto]);
+  const ownerSocial=jar(await login(keys.owner,'/social/'))(social);
+  const download=await call('/social/api/requests/'+id+'/photos/'+photos[1]+'?download=1',ownerSocial);
+  assert.equal(download.status,200);
+  assert.equal(download.headers.get('Content-Disposition'),'attachment; filename="lot 825.jpg"');
+  assert.deepEqual(new Uint8Array(await download.arrayBuffer()),jpeg);
+  assert.equal((await call('/social/api/requests/'+lost+'/photos/'+lostPhoto,ownerSocial)).status,200);
+  assert.equal((await call('/social/api/requests/'+id+'/photos/'+photos[1],hostCookie)).status,403);
+
+  // Department switcher: owner opens Social and the coin desk from Shipping with one session.
+  const ownerShip=owner('__Secure-shipping_session');
+  const go=await call('/shipping/api/open/social',ownerShip);
+  assert.equal(go.status,302);assert.equal(go.headers.get('Location'),'/social/');
+  assert.match(go.headers.getSetCookie()[0],/^__Secure-social_session=.+; Path=\/social\//);
+  const coin=await call('/shipping/api/open/coindesk',ownerShip);
+  assert.equal(coin.status,302);assert.equal(coin.headers.get('Location'),'/coin-review/');
+  const pass=coin.headers.getSetCookie()[0];
+  assert.match(pass,new RegExp('^'+passCookie+'=.+; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict'));
+  assert.equal(await checkPass(handoff,pass.split(';')[0].split('=')[1]),true);
+  assert.equal(await checkPass(randomBytes(32).toString('base64url'),pass.split(';')[0].split('=')[1]),false);
+  const officeShip='__Secure-shipping_session='+office['__Secure-shipping_session'];
+  assert.equal((await call('/shipping/api/open/coindesk',officeShip)).status,403);
+  assert.equal((await call('/shipping/api/open/trader',officeShip)).status,403);
+  assert.equal((await call('/shipping/api/open/social',officeShip)).status,302);
 });

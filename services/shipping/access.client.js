@@ -1,4 +1,4 @@
-const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', admin:'Admin (leadership)'};
+const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', social:'Social media', admin:'Admin (leadership)'};
 function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -8,7 +8,7 @@ async function sha256(text) {
   return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function linkFor(role,key) {
-  const url = new URL(role==='service' ? '/customer-service/login' : role==='trader' ? '/traders/login' : role==='host' ? '/streamers/login' : '/shipping/login', location.origin);
+  const url = new URL(role==='service' ? '/customer-service/login' : role==='trader' ? '/traders/login' : role==='host' ? '/streamers/login' : role==='social' ? '/social/login' : '/shipping/login', location.origin);
   url.hash = key;
   return url.href;
 }

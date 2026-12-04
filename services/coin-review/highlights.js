@@ -48,8 +48,10 @@ export class HighlightRequests {
     this.sql.exec('CREATE TABLE IF NOT EXISTS submission (id INTEGER PRIMARY KEY, data TEXT NOT NULL)');
     const photoId = url.searchParams.get('photo');
     if (request.method === 'GET') {
+      // Photos uploaded for this request that the sent form did not include.
+      if (url.searchParams.get('staged') === '1') return Response.json({photos:this.unattached()});
       if (!photoId) return this.photo();
-      const info=this.details()?.photos?.find(p=>p.id===photoId);
+      const info=this.details()?.photos?.find(p=>p.id===photoId) || this.unattached().find(p=>p.id===photoId);
       return servePhoto(this.sql,'request',info);
     }
     if (request.method === 'PUT' && validPhotoId(photoId)) return this.stagePhoto(request,photoId);
@@ -90,6 +92,11 @@ export class HighlightRequests {
     if (!registered.ok) return fail('Could not complete the handoff. Please retry.',503);
     return Response.json({id:data.id},{status:201});
   }
+  unattached() {
+    this.prepareStaging();
+    const kept=new Set((this.details()?.photos || []).map(p=>p.id));
+    return this.sql.exec('SELECT meta FROM staged_photos').toArray().map(r=>JSON.parse(r.meta)).filter(p=>!kept.has(p.id));
+  }
   prepareStaging() {
     this.sql.exec('CREATE TABLE IF NOT EXISTS staged_photos(id TEXT PRIMARY KEY,meta TEXT NOT NULL)');
   }
@@ -110,7 +117,10 @@ export class HighlightRequests {
     });
   }
   alarm() {
-    const kept=this.details()?.photos || [];
+    // Photos uploaded for a request that was then sent are kept even when the final
+    // form left them out, so Owner and Admin can still recover them.
+    if (this.details()) return;
+    const kept=[];
     this.prepareStaging();
     const ids=new Set(kept.map(photo=>photo.id));
     this.storage.transactionSync(()=>{

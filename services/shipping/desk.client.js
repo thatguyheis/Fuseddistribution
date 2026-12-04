@@ -9,7 +9,7 @@ import {reportRows} from './streamer.client.js';
 const $=id=>document.getElementById(id);
 const view=$('view'),dialog=$('dialog');
 const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'};
-const roles={owner:'Owner',admin:'Admin',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader'};
+const roles={owner:'Owner',admin:'Admin',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader',social:'Social media'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
 const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',social:'Social requests',access:'Team access',spot:'Spot & add-ons'};
@@ -20,14 +20,14 @@ const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 const filters={orders:{text:'',channel:'',status:''},cases:{text:'',status:'open'}};
 const leadership=actor=>['owner','admin'].includes(actor?.role);
-const managementViews=['today','orders','cases','inventory','shows','addons','social','access'];
+const managementViews=['today','orders','cases','inventory','shows','addons','access'];
 let state,tab='today',busy=false,toastTimer,activeOrderId=null,retry=null;
 const canOffice=()=>leadership(state.actor)||state.actor.role==='office';
 const canShip=()=>['owner','admin','office','shipping'].includes(state.actor.role);
 const views={
   owner:managementViews,
   admin:managementViews,
-  office:['today','orders','cases','inventory','shows','addons','social'],
+  office:['today','orders','cases','inventory','shows','addons'],
   shipping:['today','orders','cases','inventory','shows'],
   host:['today','orders','cases','inventory','shows'],
   trader:['orders','cases','shows']
@@ -96,7 +96,7 @@ const api={el,act,notify,fail,render,openDialog,closeDialog,button,table,badge,e
 const nav=$('nav');
 const sections=sectionNav(nav);
 // Desktop groups; the phone bar keeps the same order.
-const navGroups=[['Daily work',['today','orders','cases']],['Stock & shows',['inventory','shows','addons']],['Admin',['social','access']]];
+const navGroups=[['Daily work',['today','orders','cases']],['Stock & shows',['inventory','shows','addons']],['Admin',['access']]];
 function renderNav(){
   const keys=views[state.actor.role];
   mountSwitcher('shipping',state.actor.role);
@@ -137,7 +137,7 @@ function issueRow(c){
   return [button(kinds[c.kind]||human(c.kind),()=>caseDetail(c.id),'plain'),order?.ref||'—',el('div',{},c.nextAction,el('small',{},c.owner)),when(c.due),badge(c.status==='open'&&c.blocking?'Shipping hold':human(c.status),c.status==='open'&&c.blocking?'warn':'')];
 }
 function showToday(){
-  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button(leadership(state.actor)?'Social requests':'Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
+  view.append(head('Today’s shipping',el('div',{class:'actions'},['owner','admin','office','host'].includes(state.actor.role)?el('a',{class:'button',href:'/shipping/api/open/social'},leadership(state.actor)?'Social requests':'Request a coin'):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
   const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
@@ -314,111 +314,17 @@ function showsPage(){
 }
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}
-// Owner and Admin review every staff highlight request (all roles) with its photos.
-function requestPhotos(r){
-  if(!r.photos.length)return null;
-  return el('div',{class:'request-photos'},r.photos.map((p,i)=>{
-    const src='/shipping/api/highlight-requests/'+r.id+'/photos/'+p.id;
-    const label=p.name||('Photo '+(i+1));
-    const preview=p.type==='image/heif'?el('span',{class:'photo-fallback'},'HEIF photo'):el('img',{src,alt:label,loading:'lazy',width:'120',height:'120'});
-    return el('figure',{class:'request-photo'},
-      el('a',{href:src,target:'_blank',rel:'noopener','aria-label':'Open '+label},preview),
-      el('figcaption',{},el('span',{class:'photo-name'},label),
-        el('span',{class:'photo-links'},el('a',{href:src,target:'_blank',rel:'noopener'},'Open'),el('a',{href:src+'?download=1',download:label},'Download'))));
-  }));
-}
-function requestCard(r){
-  const due=r.deadline?[r.deadline,r.deadlineTime].filter(Boolean).join(' '):'';
-  const show=r.showName||r.showDate?[r.showName,[r.showDate,r.showTime].filter(Boolean).join(' ')].filter(Boolean).join(' · '):'';
-  return el('article',{class:'request-card'},
-    el('div',{class:'request-head'},el('strong',{},r.name||'Unnamed'),badge(r.role||'Other',r.role==='Social media'?'ok':''),el('span',{class:'muted compact'},when(r.submitted))),
-    el('p',{class:'social-request-text'},r.highlight||'No written description'),
-    dtList([['Platform',r.platform],['Needed by',due],['Show',show],['Photos',r.photos.length?String(r.photos.length):'None'],['Ref',r.id.slice(0,8)]]),
-    requestPhotos(r));
-}
-function socialInbox(){
-  const body=el('div',{class:'stack','aria-busy':'true'});
-  const message=el('p',{role:'status',class:'muted compact'},'Loading incoming requests…');
-  const filter=select({all:'All roles','Social media':'Social media',Streamer:'Streamer','Back office':'Back office',Other:'Other'},'all',{'aria-label':'Show requests from'});
-  const results=el('div',{class:'request-list'});
-  const more=button('Load older requests',()=>loadInbox(false),'secondary');
-  const refresh=button('Refresh inbox',()=>loadInbox(true),'secondary');
-  more.hidden=true;
-  body.append(el('div',{class:'actions'},field('Show requests from',filter)),message,results,el('div',{class:'actions'},refresh,more));
-  let before=null,rows=[],loading=false;
-  function draw(){
-    const shown=filter.value==='all'?rows:rows.filter(r=>r.role===filter.value);
-    results.replaceChildren(...(shown.length?shown.map(requestCard):[empty(before===null?'No requests yet':'No matching requests in the latest entries',
-      before===null?'Requests submitted by your team will appear here.':'Load older requests to keep looking.')]));
-    message.textContent=shown.length?shown.length+' request'+(shown.length===1?'':'s')+' shown.':'';
-  }
-  filter.addEventListener('change',draw);
-  async function loadInbox(reset){
-    if(loading)return;
-    loading=true;refresh.disabled=more.disabled=true;body.setAttribute('aria-busy','true');
-    message.textContent='Loading incoming requests…';
-    try{
-      const res=await fetch('/shipping/api/highlight-requests'+(reset||before===null?'':'?before='+before),{cache:'no-store'});
-      if(res.status===401){signIn();return;}
-      const reply=await res.json();
-      if(!res.ok)throw Error(reply.error||'Could not load incoming requests.');
-      before=reply.next;
-      rows=reset?reply.items:[...rows,...reply.items];
-      more.hidden=before===null;
-      draw();
-    }catch(error){
-      message.textContent=(error.message||'Could not load incoming requests.')+' Use Refresh inbox to try again.';
-    }finally{
-      loading=false;refresh.disabled=more.disabled=false;body.setAttribute('aria-busy','false');
-    }
-  }
-  loadInbox(true);
-  return {element:panel('Incoming requests and photos',body),refresh:()=>loadInbox(true)};
-}
-function socialRequestsPage(){
-  view.append(head(tabs.social));
-  const inbox=leadership(state.actor)?socialInbox():null;
-  if(inbox)view.append(inbox.element);
-  let pending=null;
-  let sending=false;
-  const status=el('p',{role:'status','aria-live':'polite',class:'muted compact'});
-  const save=el('button',{type:'submit',class:'button'},'Send to social team');
-  const coin=el('textarea',{required:true,maxLength:2400,rows:4,placeholder:'Example: 1881-S Morgan dollar. Show both sides if one is available.'});
-  const fields=[
-    field('Requested coin',coin,'highlight',true),
-    field('Social platform (optional)',input('text',{maxLength:100,placeholder:'Facebook, Instagram, TikTok…'}),'platform'),
-    field('Needed by (optional)',input('date'),'deadline')
-  ];
-  const form=el('form',{class:'stack'},el('div',{class:'form-grid'},fields),el('div',{class:'actions'},save),status);
-  form.addEventListener('submit',async event=>{
-    event.preventDefault();
-    if(sending)return;
-    const data=Object.fromEntries(new FormData(form));
-    if(!data.highlight.trim()){status.textContent='Enter the coin someone asked for.';coin.focus();return;}
-    const signature=JSON.stringify(data);
-    if(!pending || pending.signature!==signature)pending={id:crypto.randomUUID(),signature};
-    sending=true;save.disabled=true;status.textContent='Sending…';
-    try {
-      const res=await fetch('/shipping/api/social-requests/'+pending.id,{method:'POST',headers:{'Content-Type':'application/json'},body:signature});
-      if(res.status===401){signIn();return;}
-      const reply=await res.json();
-      if(!res.ok || reply.id!==pending.id)throw Error(reply.error||'Could not confirm the request. Try sending again.');
-      status.textContent='Sent to the social team. Reference: '+reply.id.slice(0,8)+'.';
-      form.reset();pending=null;coin.focus();inbox?.refresh();
-    } catch(error){status.textContent=error.message||'Could not send the request. Try again.';}
-    finally{sending=false;save.disabled=false;}
-  });
-  view.append(panel('Submit a coin request',el('p',{class:'muted compact'},'Log the coin someone asked to see. Include the year, mint mark, denomination, or any details they gave you. No customer contact information is needed.'),form));
-}
-
 function render(){
   if(state.actor.role==='service'){location.replace('/customer-service/');return;}
-  const key=location.hash.slice(1);tab=allowed(key)?key:views[state.actor.role][0];
+  const key=location.hash.slice(1);
+  // Social requests moved to the Social Media Dashboard; old bookmarks land there.
+  if(key==='social'){location.replace('/shipping/api/open/social');return;}
+  tab=allowed(key)?key:views[state.actor.role][0];
   renderNav();
   const roleName=roles[state.actor.role]||state.actor.role;
   $('identity').textContent=state.actor.name===roleName?roleName:state.actor.name+' · '+roleName;
   view.replaceChildren();view.setAttribute('aria-busy','false');
-  if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();else if(tab==='social')socialRequestsPage();
+  if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
   else{
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
     ({inventory:(c,st,a)=>{renderInventory(c,st,a);streamReportsPanel(c);},addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);

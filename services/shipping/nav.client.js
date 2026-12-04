@@ -5,11 +5,12 @@
 import {el} from './ui.client.js';
 
 const departments=[
-  {key:'shipping',href:'/shipping/',label:'Shipping',roles:['owner','admin','office','shipping','host','trader']},
-  {key:'service',href:'/customer-service/',label:'Customer Service',roles:['owner','admin','office','service']},
-  {key:'traders',href:'/traders/',label:'Traders',roles:['owner','admin','trader']},
-  {key:'streamers',href:'/streamers/',label:'Streamers',roles:['owner','admin','host']},
-  {key:'coindesk',href:'/coin-review/',label:'Coin production desk',note:'Opens with its own link',roles:['owner','admin']}
+  {key:'shipping',desk:'shipping',href:'/shipping/',label:'Shipping',roles:['owner','admin','office','shipping','host','trader']},
+  {key:'social',desk:'social',href:'/social/',label:'Social media',roles:['owner','admin','office','host','social']},
+  {key:'service',desk:'service',href:'/customer-service/',label:'Customer Service',roles:['owner','admin','office','service']},
+  {key:'traders',desk:'trader',href:'/traders/',label:'Traders',roles:['owner','admin','trader']},
+  {key:'streamers',desk:'streamer',href:'/streamers/',label:'Streamers',roles:['owner','admin','host']},
+  {key:'coindesk',desk:'coindesk',href:'/coin-review/',label:'Coin production desk',roles:['owner','admin']}
 ];
 export const departmentsFor=role=>departments.filter(d=>d.roles.includes(role));
 
@@ -20,8 +21,9 @@ export function deptSwitcher(current,role){
   if(list.length<2)return el('div',{class:'dept-switch single'},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},here.label));
   const details=el('details',{class:'dept-switch'},
     el('summary',{'aria-label':'Switch department, current: '+here.label},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},here.label)),
-    el('ul',{class:'dept-list'},list.map(d=>el('li',{},el('a',{href:d.href,'aria-current':d.key===current?'page':null},
-      el('span',{},d.label),d.note?el('small',{},d.note):null)))));
+    // Other departments open through this dashboard's session, so one link reaches them all.
+    el('ul',{class:'dept-list'},list.map(d=>el('li',{},el('a',{href:d.key===current?d.href:here.href+'api/open/'+d.desk,'aria-current':d.key===current?'page':null},
+      el('span',{},d.label))))));
   document.addEventListener('click',e=>{if(details.open&&!details.contains(e.target))details.open=false;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){details.open=false;details.querySelector('summary').focus();}});
   return details;

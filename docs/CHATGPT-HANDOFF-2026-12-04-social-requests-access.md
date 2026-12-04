@@ -17,7 +17,7 @@ Date: 2026-12-04. Owner: Nick. Written by Claude.
 | Submission form (what Noah uses) | `https://fuseddistribution.com/coin-review/highlights/` opened with the staff invitation link |
 | Worker | `fused-coin-review` (`services/coin-review/`) |
 | Storage | Durable Object class `HighlightRequests`. One object per request (details + photos). One index object named `inbox` lists every request newest first |
-| Who sees it in a UI | Coin production desk (`/coin-review/`, "Staff highlight requests") for reviewer and production links. Shipping dashboard **Social requests** page (`/shipping/#social`, Owner and Admin links): every request from every role, with a role filter, photo previews and Open / Download links for each photo |
+| Who sees it in a UI | **Social Media Dashboard** (`/social/`). Owner, Admin and the Social media role see every request with photo previews, Open, Download and Download all. Data entry and Streamers can send requests with photos there. Photos uploaded but left off a sent request show as "recovered". Also the Coin production desk (`/coin-review/`). Owner and Admin open the coin desk from the department switcher with no second link |
 
 ### Request fields
 
@@ -27,12 +27,13 @@ To get only Noah's social media items, filter `role == "Social media"` and `name
 
 ## Easiest route for Nick (no agent)
 
-Open the Shipping dashboard with the Owner or Admin link, go to **Social requests**. Each request shows its photos with **Open** and **Download** links.
+Open any dashboard with the Owner or Admin link, pick **Social media** in the department switcher. Each request shows its photos with **Open** and **Download** links.
 
-Same data over the Shipping API, with an Owner or Admin session cookie:
+Same data over the Social API, with an Owner, Admin or Social media session cookie (`__Secure-social_session`, same link token):
 
-- `GET /shipping/api/highlight-requests[?before=<seq>]` -> `{items:[{id,role,name,highlight,platform,deadline,deadlineTime,showName,showDate,showTime,submitted,photos:[{id,name,type,size}]}],next}`
-- `GET /shipping/api/highlight-requests/<id>/photos/<photoId>` (photoId `legacy` for older single photo requests). Add `?download=1` to get it as an attachment.
+- `GET /social/api/requests[?before=<seq>]` -> `{items:[{id,role,name,highlight,platform,deadline,deadlineTime,showName,showDate,showTime,submitted,photos:[{id,name,type,size}],unattached:[...]}],next}`
+- `GET /social/api/requests/<id>/photos/<photoId>` (photoId `legacy` for older single photo requests). Add `?download=1` to get it as an attachment.
+- Send: `PUT /social/api/requests/<newId>/photos/<photoId>` (raw bytes, `X-Photo-Name`), then `POST /social/api/requests/<newId>` JSON with `photoIds`.
 
 ## How to read it today (Codex CLI or terminal)
 

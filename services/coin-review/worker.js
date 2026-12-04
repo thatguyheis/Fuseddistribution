@@ -9,6 +9,7 @@ import page from './dashboard.html';
 import css from './dashboard.css';
 import client from './dashboard.client.js';
 import { ShiftLog } from './shift-log.js';
+import { passCookie, checkPass } from '../shared-pass.js';
 
 export { ShiftLog, HighlightRequests };
 const root = '/coin-review/';
@@ -76,6 +77,8 @@ async function highlightRoute(request, env, url, deskRole) {
       const contentHeaders = new Headers();
       for (const k of ['Content-Type','Content-Length','X-Photo-Name']) if (request.headers.has(k)) contentHeaders.set(k,request.headers.get(k));
       internal = new Request('https://requests.internal/'+id+(uploadPhoto?'?photo='+photoId:''),{method:request.method,headers:contentHeaders,body:request.body});
+    } else if (segments.length === 3 && segments[2] === 'unattached' && request.method === 'GET' && deskRole) {
+      target = id; internal = new Request('https://requests.internal/'+id+'?staged=1');
     } else if (((segments.length === 3 && segments[2] === 'photo') || uploadPhoto) && request.method === 'GET' && deskRole) {
       target = id; internal = new Request('https://requests.internal/'+id+(uploadPhoto?'?photo='+photoId:''));
     }
@@ -103,7 +106,8 @@ export default {
       if (!await roleFor(token, env)) return respond('This invitation is invalid or has expired.', 403);
       return respond(null, 204, 'text/plain', { 'Set-Cookie': cookieName + '=' + token + '; Secure; HttpOnly; SameSite=Strict; Path=' + root + '; Max-Age=43200' });
     }
-    const role = await roleFor(cookieValue(request,cookieName),env);
+    const role = await roleFor(cookieValue(request,cookieName),env)
+      || (await checkPass(env.DESK_HANDOFF_KEY, cookieValue(request,passCookie)) ? 'reviewer' : null);
     if (path.startsWith(intake)) return highlightRoute(request,env,url,role);
     if (method === 'GET' && path === root) {
       const invitation = /^[A-Za-z0-9_-]{43}$/.test(env.HIGHLIGHT_INVITE || '') ? intake+'#'+env.HIGHLIGHT_INVITE : intake;

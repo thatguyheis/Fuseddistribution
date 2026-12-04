@@ -20,6 +20,10 @@ import streamerPage from './streamer-shell.html';
 import streamerLogin from './streamer-login.html';
 import streamerApp from './streamer-shell.client.js';
 import streamer from './streamer.client.js';
+import socialPage from './social-shell.html';
+import socialLogin from './social-login.html';
+import socialApp from './social-shell.client.js';
+import social from './social.client.js';
 import login from './login.html';
 import loginClient from './login.client.js';
 import loginCss from './login.css';
@@ -35,6 +39,7 @@ const serviceAssets=new Map([...commonAssets,['service.css',[serviceCss,'text/cs
 const traderAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],['trader-shell.client.js',[traderApp,'text/javascript']],['trader.client.js',[trader,'text/javascript']]]);
 const streamerAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],['streamer-shell.client.js',[streamerApp,'text/javascript']],
   ['streamer.client.js',[streamer,'text/javascript']],['trader.client.js',[trader,'text/javascript']]]);
+const socialAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],['social-shell.client.js',[socialApp,'text/javascript']],['social.client.js',[social,'text/javascript']]]);
 const shippingAssets=new Map([...commonAssets,
   ['desk.client.js',[client,'text/javascript']],
   ['access.client.js',[access,'text/javascript']],['inventory.client.js',[inventory,'text/javascript']],
@@ -62,19 +67,22 @@ async function route(request,env) {
   const service=path==='/customer-service' || path.startsWith('/customer-service/');
   const traders=path==='/traders' || path.startsWith('/traders/');
   const streamers=path==='/streamers' || path.startsWith('/streamers/');
-  const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : '/shipping/';
+  const socials=path==='/social' || path.startsWith('/social/');
+  const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
   if (path===base.slice(0,-1)) return Response.redirect(new URL(base,url),308);
   if (!path.startsWith(base)) return page('Not found','text/plain',404);
   const name=path.slice(base.length);
-  const asset=(service ? serviceAssets : traders ? traderAssets : streamers ? streamerAssets : shippingAssets).get(name);
+  const asset=(service ? serviceAssets : traders ? traderAssets : streamers ? streamerAssets : socials ? socialAssets : shippingAssets).get(name);
   if (asset && (method==='GET' || method==='HEAD')) return page(method==='HEAD'?null:asset[0],asset[1]);
-  if(name==='login' && method==='GET') return page(service ? serviceLogin : traders ? traderLogin : streamers ? streamerLogin : login);
+  if(name==='login' && method==='GET') return page(service ? serviceLogin : traders ? traderLogin : streamers ? streamerLogin : socials ? socialLogin : login);
   const store=env.SHIPPING.get(env.SHIPPING.idFromName('coins-shipping'));
   if (!name && (method==='GET' || method==='HEAD')) {
     const session=await store.fetch(new Request(new URL('api/session',url),{headers:{Cookie:request.headers.get('Cookie') || ''}}));
     if(session.status!==200 && session.status!==401 && session.status!==403) return page('The Fused Dashboard is temporarily unavailable.','text/plain',503);
-    if (!service && session.ok && (await session.json()).actor.role==='service') return Response.redirect(new URL('/customer-service/',url),302);
-    const html=service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : (session.ok ? desk : login);
+    const role=session.ok ? (await session.json()).actor.role : '';
+    if (!service && role==='service') return Response.redirect(new URL('/customer-service/',url),302);
+    if (!service && !socials && role==='social') return Response.redirect(new URL('/social/',url),302);
+    const html=service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : socials ? (session.ok ? socialPage : socialLogin) : (session.ok ? desk : login);
     return page(method==='HEAD'?null:html);
   }
   if(name.startsWith('api/')) {

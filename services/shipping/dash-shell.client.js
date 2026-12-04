@@ -3,7 +3,7 @@
 import {el} from './ui.client.js';
 import {mountSwitcher,sectionNav} from './nav.client.js';
 
-export function startDashboard({base,dept,name,roleLabel,sections,titles,renderSection,dated=[]}){
+export function startDashboard({base,dept,name,roleLabel,sections,titles,renderSection,dated=[],visible=null}){
   const $=id=>document.getElementById(id);
   const api_=base+'api/';
   const view=$('view'),dialog=$('dialog'),nav=$('nav');
@@ -52,17 +52,19 @@ export function startDashboard({base,dept,name,roleLabel,sections,titles,renderS
 
   // Navigation: department switcher plus this dashboard's sections (shared with Shipping).
   const sectionLinks=sectionNav(nav);
+  // Sections this person may open (all by default).
+  const keys=()=>visible?visible(state):Object.keys(sections);
   function renderNav(){
     mountSwitcher(dept,state.actor.role);
-    sectionLinks.render({groups:[[null,Object.keys(sections)]],labels:titles,short:sections,current:section});
+    sectionLinks.render({groups:[[null,keys()]],labels:titles,short:sections,current:section});
   }
   window.addEventListener('hashchange',()=>{if(state){closeDialog();sectionLinks.close();render();$('main').focus({preventScroll:true});window.scrollTo(0,0);}});
   $('logout').onclick=async()=>{try{const r=await fetch(api_+'session',{method:'DELETE'});if(!r.ok&&r.status!==401)throw Error('Sign out failed. Try again.');signIn();}catch(e){fail(e);}};
 
   function render(){
-    const key=location.hash.slice(1);section=sections[key]?key:first;
+    const key=location.hash.slice(1),allowed=keys();section=allowed.includes(key)?key:allowed[0];
     renderNav();
-    $('identity').textContent=state.actor.role==='owner'?'Owner':state.actor.name+' · '+(state.actor.role==='admin'?'Admin':roleLabel);
+    $('identity').textContent=state.actor.role==='owner'?'Owner':state.actor.name+' · '+(state.actor.role==='admin'?'Admin':typeof roleLabel==='object'?roleLabel[state.actor.role]||'':roleLabel);
     view.replaceChildren();view.setAttribute('aria-busy','false');
     view.append(el('div',{class:'page-head'},el('div',{},el('h1',{},titles[section]),
       dated.includes(section)?el('p',{class:'muted compact'},new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date())):null)));

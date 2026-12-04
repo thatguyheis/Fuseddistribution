@@ -70,12 +70,13 @@ export async function listHighlightRequests(highlights, before) {
       const {items,next}=await result.json();
       if (Array.isArray(items) && (next===null || (Number.isSafeInteger(next) && next>0))) {
         return Response.json({
-          items:items.filter(item=>item&&photoId.test(item.id)).map(item=>({
+          items:(await Promise.all(items.filter(item=>item&&photoId.test(item.id)).map(async item=>({
             id:item.id, role:text(item.role,30), name:text(item.name,100), highlight:text(item.highlight,2400),
             platform:text(item.platform,100), deadline:text(item.deadline,10), deadlineTime:text(item.deadlineTime,5),
             showName:text(item.showName,160), showDate:text(item.showDate,10), showTime:text(item.showTime,5),
-            submitted:text(item.submitted,40), photos:photoList(item)
-          })),
+            submitted:text(item.submitted,40), photos:photoList(item),
+            unattached:await unattachedPhotos(highlights,item.id)
+          })))),
           next
         },{headers:{'Cache-Control':'private, no-store'}});
       }
@@ -102,4 +103,61 @@ export async function highlightPhoto(highlights, id, photo, download) {
     }
   } catch {}
   return Response.json({error:'Could not load the photo. Try again shortly.'},{status:503});
+}
+
+// Photos uploaded for a request that were left out of the sent form. Kept for recovery.
+async function unattachedPhotos(highlights,id) {
+  try {
+    const result=await highlights.get(highlights.idFromName(id)).fetch('https://requests.internal/'+id+'?staged=1');
+    if (!result.ok) return [];
+    const {photos}=await result.json();
+    return (Array.isArray(photos)?photos:[]).filter(p=>p&&photoId.test(p.id)&&photoTypes.includes(p.type))
+      .map(p=>({id:p.id,name:text(p.name,180)||'photo',type:p.type,size:Number(p.size)||0}));
+  } catch { return []; }
+}
+// Upload one photo for a request before it is sent (same staging as the coin desk form).
+export async function stageHighlightPhoto(highlights, id, photo, request) {
+  if (!photoId.test(id) || !photoId.test(photo)) return Response.json({error:'Invalid photo.'},{status:400});
+  if (!highlights) return Response.json({error:'The request inbox is unavailable. Try again shortly.'},{status:503});
+  const headers=new Headers();
+  for (const k of ['Content-Length','X-Photo-Name']) if (request.headers.has(k)) headers.set(k,request.headers.get(k));
+  headers.set('Content-Type','application/octet-stream');
+  try {
+    const result=await highlights.get(highlights.idFromName(id)).fetch('https://requests.internal/'+id+'?photo='+photo,{method:'PUT',headers,body:request.body});
+    if (result.ok) return new Response(null,{status:204});
+    const message=(await result.text()).slice(0,200);
+    if (result.status<500) return Response.json({error:message||'That photo could not be saved.'},{status:result.status});
+  } catch {}
+  return Response.json({error:'Could not upload the photo. Try again.'},{status:503});
+}
+const roleFor={office:'Back office',host:'Streamer',social:'Social media'};
+// Send a request (with any uploaded photos) into the shared highlight inbox.
+export async function sendHighlightRequest(highlights, actor, id, data) {
+  const limits={highlight:2400,platform:100,deadline:10,deadlineTime:5,showName:160,showDate:10,showTime:5};
+  if (!data || typeof data!=='object' || Array.isArray(data)) return Response.json({error:'Check the request fields.'},{status:400});
+  for (const [key,max] of Object.entries(limits)) {
+    if (data[key]===undefined) data[key]='';
+    if (typeof data[key]!=='string' || data[key].length>max) return Response.json({error:'Check the '+key+' field.'},{status:400});
+  }
+  const ids=data.photoIds===undefined?[]:data.photoIds;
+  if (!Array.isArray(ids) || ids.length>20 || !ids.every(v=>photoId.test(v)) || new Set(ids).size!==ids.length) return Response.json({error:'Invalid photo selection.'},{status:400});
+  if (!data.highlight.trim() && !ids.length) return Response.json({error:'Describe the coin or attach a photo.'},{status:400});
+  if (!highlights) return Response.json({error:'The request inbox is unavailable. Try again shortly.'},{status:503});
+  const form=new FormData();
+  form.set('role',roleFor[actor.role]||'Other');
+  form.set('name',actor.role==='owner'?'Owner':actor.name);
+  for (const key of Object.keys(limits)) form.set(key,data[key].trim());
+  form.set('photoIds',JSON.stringify(ids));
+  const encoded=new Response(form), bytes=await encoded.arrayBuffer();
+  try {
+    const result=await highlights.get(highlights.idFromName(id)).fetch('https://requests.internal/'+id,{method:'POST',
+      headers:{'Content-Type':encoded.headers.get('Content-Type'),'Content-Length':String(bytes.byteLength)},body:bytes});
+    if (result.ok) {
+      const reference=await result.json();
+      if (reference?.id===id) return Response.json({id},{status:201});
+    } else if (result.status<500) {
+      return Response.json({error:(await result.text()).slice(0,200)||'Check the request and try again.'},{status:result.status});
+    }
+  } catch {}
+  return Response.json({error:'Could not confirm the request. Send it again to retry the same request.'},{status:503});
 }
