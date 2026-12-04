@@ -4,6 +4,7 @@ import serviceApp from '../customer-service/service-shell.client.js';
 import serviceClient from '../customer-service/service.client.js';
 import serviceCss from '../customer-service/service.css';
 import ui from './ui.client.js';
+import navClient from './nav.client.js';
 import desk from './desk.html';
 import css from './desk.css';
 import client from './desk.client.js';
@@ -26,7 +27,7 @@ import caLogo from './ca-logo.png';
 export {ShippingDesk} from './shipping-desk.js';
 
 const commonAssets=[
-  ['ui.client.js',[ui,'text/javascript']],['desk.css',[css,'text/css']],
+  ['ui.client.js',[ui,'text/javascript']],['nav.client.js',[navClient,'text/javascript']],['desk.css',[css,'text/css']],
   ['login.css',[loginCss,'text/css']],['ca-logo.png',[caLogo,'image/png']],['login.client.js',[loginClient,'text/javascript']]
 ];
 const serviceAssets=new Map([...commonAssets,['service.css',[serviceCss,'text/css']],

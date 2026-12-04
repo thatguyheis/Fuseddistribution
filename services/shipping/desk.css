@@ -304,3 +304,59 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
 .freebie-lines:empty { display: none; }
 
 .social-request-text{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Department switcher and grouped sections (nav.client.js), shared by every Fused dashboard */
+.dept-slot { position: relative; margin-top: 26px; }
+.dept-slot .desk-name { margin: 0; }
+.dept-switch { position: relative; }
+.dept-switch summary, .dept-switch.single { display: grid; gap: 3px; padding: 10px 34px 10px 12px; border: 1px solid var(--night-line); border-radius: 10px; background: var(--night-2); color: var(--cream); list-style: none; cursor: pointer; }
+.dept-switch.single { cursor: default; padding-right: 12px; }
+.dept-switch summary::-webkit-details-marker { display: none; }
+.dept-switch summary::after { content: ""; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: translateY(-70%) rotate(45deg); }
+.dept-switch[open] summary::after { transform: translateY(-20%) rotate(225deg); }
+.dept-switch summary:hover, .dept-switch[open] summary { border-color: var(--gold-dark); }
+.dept-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--chrome-muted); }
+.dept-current { font-size: 15px; font-weight: 700; color: var(--gold); }
+.dept-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 40; margin: 0; padding: 6px; list-style: none; background: var(--night); border: 1px solid var(--night-line); border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .45); }
+.dept-list a { display: grid; gap: 2px; min-height: 42px; align-content: center; padding: 8px 10px; border-radius: 7px; color: #ddd6c6; font-size: 14px; font-weight: 600; text-decoration: none; }
+.dept-list a:hover { background: var(--night-2); color: var(--cream); }
+.dept-list a[aria-current=page] { color: var(--gold); background: var(--night-2); }
+.dept-list small { font-size: 11px; font-weight: 400; color: var(--chrome-muted); }
+.rail nav { margin-top: 18px; }
+.nav-heading { margin: 14px 14px 4px; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--chrome-muted); }
+.nav-group > .nav-heading:first-child { margin-top: 2px; }
+/* Customer Service: switcher sits in the top header */
+.service-top .dept-slot { margin: 0; }
+.service-top .dept-switch summary, .service-top .dept-switch.single { padding-top: 6px; padding-bottom: 6px; }
+.service-top .dept-list { left: auto; right: 0; min-width: 240px; }
+.service-top .dept-list a { color: #ddd6c6; }
+@media (max-width: 760px) {
+  .nav-heading { display: none; }
+  .rail .dept-slot { margin: 0; flex: 0 1 auto; min-width: 0; }
+  .dept-switch summary, .dept-switch.single { min-height: 44px; padding: 6px 30px 6px 10px; }
+  .dept-switch.single { padding-right: 10px; }
+  .dept-label { display: none; }
+  .dept-current { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+  .dept-list { left: auto; right: 0; min-width: 230px; }
+  .service-top .dept-slot { flex: 0 1 auto; }
+}
+
+/* Owner/Admin request review: cards with photo previews and downloads */
+.request-list { display: grid; gap: 12px; }
+.request-card { display: grid; gap: 10px; padding: 16px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.request-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.request-head .muted { margin-left: auto; }
+.request-card .social-request-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.request-photos { display: flex; flex-wrap: wrap; gap: 12px; }
+.request-photo { margin: 0; width: 140px; display: grid; gap: 6px; }
+.request-photo img, .request-photo .photo-fallback { display: grid; place-items: center; width: 140px; height: 140px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--head); color: var(--muted); font-size: 12px; }
+.request-photo figcaption { display: grid; gap: 4px; font-size: 12px; }
+.photo-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); }
+.photo-links { display: flex; gap: 12px; }
+.photo-links a { font-weight: 700; min-height: 32px; display: inline-flex; align-items: center; }
+@media (max-width: 760px) {
+  .request-photo { width: calc(50% - 6px); }
+  .request-photo img, .request-photo .photo-fallback { width: 100%; height: auto; aspect-ratio: 1; }
+  .request-head .muted { margin-left: 0; width: 100%; }
+  .request-card .detail-grid { grid-template-columns: 1fr 1fr; }
+}

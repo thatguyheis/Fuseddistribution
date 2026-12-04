@@ -1,8 +1,9 @@
 // Shared shell for the standalone Fused dashboards (Traders, Streamers): own sign-in, own API
 // namespace, same look as the Shipping Dashboard. Each dashboard supplies its sections and renderer.
 import {el} from './ui.client.js';
+import {mountSwitcher,sectionNav} from './nav.client.js';
 
-export function startDashboard({base,name,roleLabel,sections,titles,outLinks,renderSection,dated=[]}){
+export function startDashboard({base,dept,name,roleLabel,sections,titles,renderSection,dated=[]}){
   const $=id=>document.getElementById(id);
   const api_=base+'api/';
   const view=$('view'),dialog=$('dialog'),nav=$('nav');
@@ -49,23 +50,13 @@ export function startDashboard({base,name,roleLabel,sections,titles,outLinks,ren
   }
   const api={el,act,notify,fail,render,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select};
 
-  // Navigation: sections on the phone tab bar; links to the other dashboards under More.
-  const menu=button('More',()=>setMenuOpen(menu.getAttribute('aria-expanded')!=='true'),'desk-menu');
-  menu.setAttribute('aria-controls','nav-extra');
-  function setMenuOpen(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('menu-open',open);}
-  setMenuOpen(false);
-  nav.addEventListener('click',e=>{if(e.target.closest('a'))setMenuOpen(false);});
-  document.addEventListener('click',e=>{if(menu.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target))setMenuOpen(false);});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenuOpen(false);menu.focus();}});
+  // Navigation: department switcher plus this dashboard's sections (shared with Shipping).
+  const sectionLinks=sectionNav(nav);
   function renderNav(){
-    const primary=el('div',{class:'nav-group primary'},Object.entries(sections).map(([key,label])=>
-      el('a',{class:'nav-link',href:'#'+key,'aria-label':titles[key],'aria-current':section===key?'page':null},
-        el('span',{class:'nav-full','aria-hidden':'true'},titles[key]),el('span',{class:'nav-short','aria-hidden':'true'},label))));
-    const out=outLinks(state.actor).map(([href,full,short])=>el('a',{class:'nav-link nav-out',href},el('span',{class:'nav-full'},full),el('span',{class:'nav-short','aria-hidden':'true'},short)));
-    const extra=el('div',{class:'nav-group extra',id:'nav-extra'},out);
-    nav.replaceChildren(primary,menu,extra);
+    mountSwitcher(dept,state.actor.role);
+    sectionLinks.render({groups:[[null,Object.keys(sections)]],labels:titles,short:sections,current:section});
   }
-  window.addEventListener('hashchange',()=>{if(state){closeDialog();setMenuOpen(false);render();$('main').focus({preventScroll:true});window.scrollTo(0,0);}});
+  window.addEventListener('hashchange',()=>{if(state){closeDialog();sectionLinks.close();render();$('main').focus({preventScroll:true});window.scrollTo(0,0);}});
   $('logout').onclick=async()=>{try{const r=await fetch(api_+'session',{method:'DELETE'});if(!r.ok&&r.status!==401)throw Error('Sign out failed. Try again.');signIn();}catch(e){fail(e);}};
 
   function render(){

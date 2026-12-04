@@ -1,4 +1,5 @@
 import {el} from './ui.client.js';
+import {mountSwitcher} from './nav.client.js';
 import {renderService} from './service.client.js';
 
 const root=document.getElementById('service-content');
@@ -14,7 +15,7 @@ function render(){
   root.replaceChildren();
   const roles={owner:'Owner',admin:'Admin',office:'Data entry',service:'Customer service'};
   document.getElementById('identity').textContent=[state.actor.name,roles[state.actor.role]].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
-  document.getElementById('shipping-link').hidden=state.actor.role==='service';
+  mountSwitcher('service',state.actor.role);
   document.title='Fused Customer Service Dashboard';
   renderService(root,state,{el,act,notify,render});
 }

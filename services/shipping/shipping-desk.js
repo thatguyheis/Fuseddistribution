@@ -3,7 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
-import {listSocialRequests,submitSocialRequest} from './social-requests.js';
+import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto} from './social-requests.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
@@ -249,6 +249,20 @@ export class ShippingDesk {
           throw problem(400,'Invalid page.');
         }
         return await listSocialRequests(this.env.HIGHLIGHTS,before);
+      }
+      // Reviewer access for Owner and Admin: every highlight request plus its photos.
+      if (path===api+'highlight-requests' && method==='GET') {
+        if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');
+        const before=url.searchParams.get('before');
+        if (before!==null && (!/^[1-9][0-9]*$/.test(before) || !Number.isSafeInteger(Number(before)))) {
+          throw problem(400,'Invalid page.');
+        }
+        return await listHighlightRequests(this.env.HIGHLIGHTS,before);
+      }
+      const reviewPhoto=path.match(/^\/shipping\/api\/highlight-requests\/([a-f0-9-]{36})\/photos\/(legacy|[a-f0-9-]{36})$/);
+      if (reviewPhoto && method==='GET') {
+        if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');
+        return await highlightPhoto(this.env.HIGHLIGHTS,reviewPhoto[1],reviewPhoto[2],url.searchParams.get('download')==='1');
       }
       const social=path.match(/^\/shipping\/api\/social-requests\/([a-f0-9-]{36})$/);
       if (social && method==='POST') {

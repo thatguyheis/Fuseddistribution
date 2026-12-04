@@ -1,4 +1,5 @@
 import {el} from './ui.client.js';
+import {mountSwitcher,sectionNav} from './nav.client.js';
 import {renderAccess} from './access.client.js';
 import {casePhotos} from './evidence.client.js';
 import {renderAddons,renderInventory} from './inventory.client.js';
@@ -93,40 +94,16 @@ async function act(action,data){
 }
 const api={el,act,notify,fail,render,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select};
 const nav=$('nav');
-// Phone: the nav becomes a bottom tab bar. When a role has more than four views,
-// the first three stay on the bar and the rest open from "More".
-const menu=button('More',()=>setMenuOpen(menu.getAttribute('aria-expanded')!=='true'),'desk-menu');
-menu.setAttribute('aria-controls','nav-extra');
-function setMenuOpen(open){
-  menu.setAttribute('aria-expanded',String(open));
-  nav.classList.toggle('menu-open',open);
-}
-setMenuOpen(false);
-nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenuOpen(false);});
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape' && menu.getAttribute('aria-expanded')==='true'){setMenuOpen(false);menu.focus();}
-});
-document.addEventListener('click',event=>{
-  if(menu.getAttribute('aria-expanded')==='true' && !nav.contains(event.target))setMenuOpen(false);
-});
-function navLink(key){
-  return el('a',{class:'nav-link',href:'#'+key,'aria-label':tabs[key],'aria-current':tab===key?'page':null},
-    el('span',{class:'nav-full','aria-hidden':'true'},tabs[key]),el('span',{class:'nav-short','aria-hidden':'true'},shortTabs[key]));
-}
+const sections=sectionNav(nav);
+// Desktop groups; the phone bar keeps the same order.
+const navGroups=[['Daily work',['today','orders','cases']],['Stock & shows',['inventory','shows','addons']],['Admin',['social','access']]];
 function renderNav(){
   const keys=views[state.actor.role];
-  const links=keys.map(navLink);
-  if(['owner','admin','trader'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/traders/','aria-label':'Trader Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Trader Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Traders')));
-  if(['owner','admin','host'].includes(state.actor.role))links.push(el('a',{class:'nav-link nav-out',href:'/streamers/','aria-label':'Streamer Dashboard'},el('span',{class:'nav-full','aria-hidden':'true'},'Streamer Dashboard'),el('span',{class:'nav-short','aria-hidden':'true'},'Streamers')));
-  if(canOffice())links.push(el('a',{class:'nav-link nav-out',href:'/customer-service/','aria-label':'Customer service'},el('span',{class:'nav-full','aria-hidden':'true'},'Customer service'),el('span',{class:'nav-short','aria-hidden':'true'},'Service')));
-  const split=links.length>4?3:links.length;
-  const primary=el('div',{class:'nav-group primary'},links.slice(0,split));
-  const extra=el('div',{class:'nav-group extra',id:'nav-extra'},links.slice(split));
-  menu.classList.toggle('current',keys.slice(split).includes(tab));
-  nav.replaceChildren(primary,...(split<links.length?[menu,extra]:[]));
+  mountSwitcher('shipping',state.actor.role);
+  sections.render({groups:navGroups.map(([h,ks])=>[h,ks.filter(k=>keys.includes(k))]),labels:tabs,short:shortTabs,current:tab});
 }
 function navigate(key){if(location.hash==='#'+key){render();return;}location.hash=key;}
-window.addEventListener('hashchange',()=>{if(state){closeDialog();setMenuOpen(false);render();$('main').focus({preventScroll:true});}});
+window.addEventListener('hashchange',()=>{if(state){closeDialog();sections.close();render();$('main').focus({preventScroll:true});}});
 $('logout').onclick=async()=>{try{const r=await fetch('/shipping/api/session',{method:'DELETE'});if(!r.ok&&r.status!==401)throw Error('Sign out failed. Please try again.');signIn();}catch(e){fail(e);}};
 function formDialog(title,fields,submitText,submit,after){
   activeOrderId=null;
@@ -337,33 +314,58 @@ function showsPage(){
 }
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}
+// Owner and Admin review every staff highlight request (all roles) with its photos.
+function requestPhotos(r){
+  if(!r.photos.length)return null;
+  return el('div',{class:'request-photos'},r.photos.map((p,i)=>{
+    const src='/shipping/api/highlight-requests/'+r.id+'/photos/'+p.id;
+    const label=p.name||('Photo '+(i+1));
+    const preview=p.type==='image/heif'?el('span',{class:'photo-fallback'},'HEIF photo'):el('img',{src,alt:label,loading:'lazy',width:'120',height:'120'});
+    return el('figure',{class:'request-photo'},
+      el('a',{href:src,target:'_blank',rel:'noopener','aria-label':'Open '+label},preview),
+      el('figcaption',{},el('span',{class:'photo-name'},label),
+        el('span',{class:'photo-links'},el('a',{href:src,target:'_blank',rel:'noopener'},'Open'),el('a',{href:src+'?download=1',download:label},'Download'))));
+  }));
+}
+function requestCard(r){
+  const due=r.deadline?[r.deadline,r.deadlineTime].filter(Boolean).join(' '):'';
+  const show=r.showName||r.showDate?[r.showName,[r.showDate,r.showTime].filter(Boolean).join(' ')].filter(Boolean).join(' · '):'';
+  return el('article',{class:'request-card'},
+    el('div',{class:'request-head'},el('strong',{},r.name||'Unnamed'),badge(r.role||'Other',r.role==='Social media'?'ok':''),el('span',{class:'muted compact'},when(r.submitted))),
+    el('p',{class:'social-request-text'},r.highlight||'No written description'),
+    dtList([['Platform',r.platform],['Needed by',due],['Show',show],['Photos',r.photos.length?String(r.photos.length):'None'],['Ref',r.id.slice(0,8)]]),
+    requestPhotos(r));
+}
 function socialInbox(){
   const body=el('div',{class:'stack','aria-busy':'true'});
   const message=el('p',{role:'status',class:'muted compact'},'Loading incoming requests…');
-  const results=el('div');
+  const filter=select({all:'All roles','Social media':'Social media',Streamer:'Streamer','Back office':'Back office',Other:'Other'},'all',{'aria-label':'Show requests from'});
+  const results=el('div',{class:'request-list'});
   const more=button('Load older requests',()=>loadInbox(false),'secondary');
   const refresh=button('Refresh inbox',()=>loadInbox(true),'secondary');
   more.hidden=true;
-  body.append(message,results,el('div',{class:'actions'},refresh,more));
+  body.append(el('div',{class:'actions'},field('Show requests from',filter)),message,results,el('div',{class:'actions'},refresh,more));
   let before=null,rows=[],loading=false;
+  function draw(){
+    const shown=filter.value==='all'?rows:rows.filter(r=>r.role===filter.value);
+    results.replaceChildren(...(shown.length?shown.map(requestCard):[empty(before===null?'No requests yet':'No matching requests in the latest entries',
+      before===null?'Requests submitted by your team will appear here.':'Load older requests to keep looking.')]));
+    message.textContent=shown.length?shown.length+' request'+(shown.length===1?'':'s')+' shown.':'';
+  }
+  filter.addEventListener('change',draw);
   async function loadInbox(reset){
     if(loading)return;
     loading=true;refresh.disabled=more.disabled=true;body.setAttribute('aria-busy','true');
     message.textContent='Loading incoming requests…';
     try{
-      const res=await fetch('/shipping/api/social-requests'+(reset||before===null?'':'?before='+before),{cache:'no-store'});
+      const res=await fetch('/shipping/api/highlight-requests'+(reset||before===null?'':'?before='+before),{cache:'no-store'});
       if(res.status===401){signIn();return;}
       const reply=await res.json();
       if(!res.ok)throw Error(reply.error||'Could not load incoming requests.');
       before=reply.next;
       rows=reset?reply.items:[...rows,...reply.items];
       more.hidden=before===null;
-      results.replaceChildren(rows.length?table(['Requested coin','Sent by','Platform','Needed by','Received'],rows.map(r=>[
-        el('div',{class:'social-request-text'},r.highlight||'No written description',el('small',{},'Ref: '+r.id.slice(0,8))),
-        r.name||'—',r.platform||'—',r.deadline?[r.deadline,r.deadlineTime].filter(Boolean).join(' '):'—',when(r.submitted)
-      ])):empty(before===null?'No social requests yet':'No social requests in the latest entries',
-        before===null?'Requests submitted by your team will appear here.':'Load older requests to keep looking.'));
-      message.textContent=rows.length?rows.length+' request'+(rows.length===1?'':'s')+' shown.':'';
+      draw();
     }catch(error){
       message.textContent=(error.message||'Could not load incoming requests.')+' Use Refresh inbox to try again.';
     }finally{
@@ -371,7 +373,7 @@ function socialInbox(){
     }
   }
   loadInbox(true);
-  return {element:panel('Incoming social requests',body),refresh:()=>loadInbox(true)};
+  return {element:panel('Incoming requests and photos',body),refresh:()=>loadInbox(true)};
 }
 function socialRequestsPage(){
   view.append(head(tabs.social));

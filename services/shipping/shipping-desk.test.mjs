@@ -384,3 +384,62 @@ test('named leadership gets operational parity in all four dashboards without de
   for(const area of Object.keys(areas)) assert.equal((await call(area,'state','GET',renewed[area])).status,401);
   assert.equal((await call('shipping','state','GET',owner.shipping)).status,200);
 });
+
+test('Owner and Admin review every highlight request and open or download its photos',async()=>{
+  // Store with .one() so the request object can stream photo parts.
+  function photoStore(){
+    const db=new DatabaseSync(':memory:');
+    return {sql:{exec(query,...args){
+      const rows=db.prepare(query).all(...args.map(a=>a instanceof ArrayBuffer?new Uint8Array(a):a));
+      return {toArray:()=>rows,one:()=>{if(!rows.length)throw Error('no row');return rows[0];}};
+    }},transactionSync(fn){db.exec('BEGIN');try{const r=fn();db.exec('COMMIT');return r;}catch(e){db.exec('ROLLBACK');throw e;}},setAlarm:async()=>{}};
+  }
+  const ownerKey=randomBytes(32).toString('base64url'), entryKey=randomBytes(32).toString('base64url');
+  const instances=new Map();
+  const ns={idFromName:name=>name,get(name){
+    if(!instances.has(name)){const o=new HighlightRequests({storage:photoStore()},{HIGHLIGHTS:ns});instances.set(name,{fetch:(u,opts)=>o.fetch(new Request(u,opts))});}
+    return instances.get(name);
+  }};
+  const desk=new ShippingDesk({storage:store()},{SHIPPING_OWNER_HASH:await digest(ownerKey),HIGHLIGHTS:ns});
+  const call=(path,cookie='',method='GET',data,extra={})=>desk.fetch(new Request('https://desk.test/shipping/api/'+path,{
+    method,headers:{Cookie:cookie,'Content-Type':'application/json',...extra},body:data?JSON.stringify(data):undefined}));
+  const login=async key=>(await call('session','','POST',{key})).headers.getSetCookie()[0].split(';')[0];
+  const owner=await login(ownerKey);
+  assert.equal((await call('action',owner,'POST',{action:'access.create',data:{name:'Fixture Entry',role:'office',digest:await digest(entryKey)}},{'If-Match':'0','Idempotency-Key':crypto.randomUUID()})).status,200);
+  const office=await login(entryKey);
+  // A staff member (any role) sends a request with a photo through the coin desk form.
+  const id=crypto.randomUUID();
+  const jpeg=new Uint8Array([255,216,255,224,0,16,74,70,73,70,0,1,1,0,0,1,0,1,0,0,255,217]);
+  const form=new FormData();
+  for(const [k,v] of Object.entries({role:'Streamer',name:'Fixture Noah',highlight:'1909-S VDB cent close-up',platform:'TikTok'}))form.set(k,v);
+  form.set('photo',new Blob([jpeg],{type:'image/jpeg'}),'cent.jpg');
+  const encoded=new Response(form),bytes=await encoded.arrayBuffer();
+  const sent=await ns.get(id).fetch('https://requests.internal/'+id,{method:'POST',headers:{'Content-Type':encoded.headers.get('Content-Type'),'Content-Length':String(bytes.byteLength)},body:bytes});
+  assert.equal(sent.status,201,await sent.clone().text());
+
+  assert.equal((await call('highlight-requests')).status,401);
+  assert.equal((await call('highlight-requests',office)).status,403);
+  assert.equal((await call('highlight-requests?before=0',owner)).status,400);
+  const list=await call('highlight-requests',owner);
+  assert.equal(list.status,200);
+  const {items,next}=await list.json();
+  assert.equal(next,null);
+  assert.equal(items.length,1);
+  assert.equal(items[0].role,'Streamer');
+  assert.equal(items[0].name,'Fixture Noah');
+  assert.deepEqual(items[0].photos.map(p=>[p.id,p.type,p.size]),[['legacy','image/jpeg',jpeg.length]]);
+  // The original social list still shows only Social media entries.
+  assert.deepEqual((await (await call('social-requests',owner)).json()).items,[]);
+
+  const photo='highlight-requests/'+id+'/photos/legacy';
+  assert.equal((await call(photo,office)).status,403);
+  const inline=await call(photo,owner);
+  assert.equal(inline.status,200);
+  assert.equal(inline.headers.get('Content-Type'),'image/jpeg');
+  assert.match(inline.headers.get('Content-Disposition'),/^inline; filename="highlight-[a-f0-9-]+\.jpg"$/);
+  assert.deepEqual(new Uint8Array(await inline.arrayBuffer()),jpeg);
+  const saved=await call(photo+'?download=1',owner);
+  assert.match(saved.headers.get('Content-Disposition'),/^attachment; /);
+  assert.equal((await call('highlight-requests/'+id+'/photos/'+crypto.randomUUID(),owner)).status,404);
+  assert.equal((await call('highlight-requests/not-a-uuid-not-a-uuid-not-a-uuid-xxxx/photos/legacy',owner)).status,404);
+});
