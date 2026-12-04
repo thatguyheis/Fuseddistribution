@@ -54,7 +54,7 @@ Default to the mixed archival editorial look for **all** new Fused tech reels. A
 - **Foreground:** Show real screenshots, recordings and output artifacts in truthful full colour, untouched except privacy blur. Use a clean light card over the monochrome photo for legibility, or full-bleed evidence where necessary. Label fictional or simulated teaching examples.
 - **Motion/overlays:** Replace old default flip/zoom-through/cyan-wipe transitions with a slow push, a 0.45-second defocus for ordinary transitions, and selective 0.45-second left/up whips for reveals or chapter changes. Add the existing subtle whoosh only under whips. Timed Fused-cyan marker sweeps, circles and underlines should identify the fact currently spoken. Red is reserved for wrong, old or removed states.
 - **Composition:** Start on the approved hook/hero at frame zero. Change the visual around every 2-5 seconds when it helps explain the line. Protect evidence, captions and app safe zones. End with the approved Fused tie-back and CTA on the existing close card.
-- **Stock handling:** Check `~/Documents/ChatGPT/Stock Photos/Pexels/` first. Search the Pexels API for new relevant photos when the library lacks one. Keep selected originals, source URLs, creator, retrieval details and SHA-256 with the reel package for repeatable renders. Credit Pexels and photographers in the companion blog or delivery notes.
+- **Stock handling:** Use the shared Stock Photos library below first, then the older Pexels cache, then Pexels search. Keep copies and complete credits with each reel.
 - **Review:** Inspect the exact exported MP4, not only the scene plan. Verify monochrome backgrounds, full-colour legible evidence, safe/timed overlays, clean caption replacement, the frame-zero hook, transitions and the end card.
 
 Use the local tech workspace `FUSED-TECH-REELS-CHATGPT-INSTRUCTIONS.md` and `LOCAL-PRODUCTION-SOP.md` as the full production authority. This mixed style does not import the coin voice, gold palette, LOT tags, logo, intro/outro, account credentials or posting workflow.
@@ -64,6 +64,13 @@ Use the local tech workspace `FUSED-TECH-REELS-CHATGPT-INSTRUCTIONS.md` and `LOC
 Track one companion blog draft for each approved tech reel. Publish only the article batch Nick explicitly identifies or approves, using the existing authorized Fused website process. Verify each live canonical URL, title, article, images and matching reel link, then record the confirmed URL. A successful local build or deploy command is not verification that the public page is live. A request for a particular batch does not authorize future publication. Rendering a reel never posts it or changes social schedules.
 
 Never use the Coins Since 1994 voice, intro, outro, lot label or Buffer key for Fused work, and never the other way round.
+
+### Shared stock library and grey-world grade (Dec 4)
+
+1. First read the README.md and credits.json in \`~/Documents/ChatGPT/Fused Tech Reels/Reel Assets/Stock Photos/\`. Check here first; then check \`~/Documents/ChatGPT/Stock Photos/Pexels/\`; search Pexels only if neither contains a fitting photo. Add newly downloaded Pexels photos and their full credits to the first folder.
+2. Copy the unedited original and its matching photographer, source/license links, and SHA-256 into the reel package; never move a library photo. Credit Pexels and each photographer, with links, in the companion blog or private delivery notes.
+3. Cover crop to 1080×1920, grayscale, autocontrast, contrast 1.05–1.12, slight cool cast, about 42% brightness and additional bottom caption shade. Ease a slow push or drift at 1.04–1.12 across the entire shot. Stock stays grey unless Nick approves a specific meaningful colour. Real evidence stays full colour and unaltered apart from privacy redaction, on a light card or full bleed. Stock is never evidence.
+4. Change the visual every 2–5 seconds; use ~22 px defocus over 0.45 seconds for ordinary cuts. Use whips with a soft whoosh only at reveals or chapter changes. The only accent is #58d6ff, reserved for the key fact. Review exported frames for moving grey backgrounds, legible full-colour evidence and clear captions before handoff.
 
 ## 4. Tech rules that have no coin equivalent
 
