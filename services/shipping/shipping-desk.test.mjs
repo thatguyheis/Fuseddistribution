@@ -268,10 +268,39 @@ test('Data Entry submits social coin requests to the existing highlights inbox w
   assert.equal(inbox.items[0].deadline,payload.deadline);
   assert.equal(inbox.items[0].role,'Social media');
   assert.equal(inbox.items[0].name,'Fixture Data Entry');
+  // Exercise the dashboard list against the same durable inbox that held the original submission.
+  const listing='/shipping/api/social-requests';
+  assert.equal((await call(listing,'GET')).status,401);
+  assert.equal((await call(listing,'GET',office)).status,403);
+  assert.equal((await call(listing+'?before=1','GET',shipping)).status,403);
+  for (const invalid of ['', '0','-1','1.5','9007199254740992','1%26before%3D2']) {
+    assert.equal((await call(listing+'?before='+invalid,'GET',owner)).status,400);
+  }
+  const response=await call(listing,'GET',owner);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+  assert.deepEqual(await response.json(),{next:null,items:[{
+    id,highlight:payload.highlight,name:'Fixture Data Entry',platform:payload.platform,
+    deadline:payload.deadline,deadlineTime:'',submitted:inbox.items[0].submitted
+  }]});
+  // Other workflows use the same index. A full page of their items must neither
+  // leak unrelated records nor prevent the owner from reaching older social requests.
+  for(let i=0;i<20;i++){
+    await ns.get('inbox').fetch('https://requests.internal/register',{method:'POST',body:JSON.stringify({
+      id:crypto.randomUUID(),role:'Streamer',highlight:'Unrelated fixture '+i
+    })});
+  }
+  const latest=await (await call(listing,'GET',owner)).json();
+  assert.deepEqual(latest.items,[]);
+  assert.ok(latest.next>0);
+  const previous=await (await call(listing+'?before='+latest.next,'GET',owner)).json();
+  assert.deepEqual(previous.items.map(item=>item.id),[id]);
+  assert.equal(previous.next,null);
   const st=await (await call('/shipping/api/state','GET',office)).json();
   assert.deepEqual(st.orders,[]);
   assert.deepEqual(st.inventory,[]);
   assert.equal(st.revision,2);
   delete env.HIGHLIGHTS;
+  assert.equal((await call(listing,'GET',owner)).status,503);
   assert.equal((await call(path,'POST',office,payload)).status,503);
 });

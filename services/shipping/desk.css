@@ -302,3 +302,5 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
 }
 .freebie-line { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 8px; align-items: center; }
 .freebie-lines:empty { display: none; }
+
+.social-request-text{white-space:pre-wrap;overflow-wrap:anywhere}

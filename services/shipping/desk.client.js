@@ -157,7 +157,7 @@ function issueRow(c){
   return [button(kinds[c.kind]||human(c.kind),()=>caseDetail(c.id),'plain'),order?.ref||'—',el('div',{},c.nextAction,el('small',{},c.owner)),when(c.due),badge(c.status==='open'&&c.blocking?'Shipping hold':human(c.status),c.status==='open'&&c.blocking?'warn':'')];
 }
 function showToday(){
-  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button('Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
+  view.append(head('Today’s shipping',el('div',{class:'actions'},canOffice()?button(state.actor.role==='owner'?'Social requests':'Request a coin',()=>navigate('social')):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
   const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
@@ -334,8 +334,46 @@ function showsPage(){
 }
 const actionLabels={'line.pick':'Packing line updated','order.save':'Packing line saved','order.advance':'Parcel status updated','order.tracking':'Carrier event recorded','case.open':'Exception opened','case.update':'Exception updated','case.resolve':'Exception resolved','order.import':'Settlement imported'};
 function timeline(items){return el('ul',{class:'scroll-list compact'},items.slice(0,12).map(a=>el('li',{},[when(a.at),a.actor,actionLabels[a.action]||human(a.action.replaceAll('.',' '))].join(' · '))));}
+function socialInbox(){
+  const body=el('div',{class:'stack','aria-busy':'true'});
+  const message=el('p',{role:'status',class:'muted compact'},'Loading incoming requests…');
+  const results=el('div');
+  const more=button('Load older requests',()=>loadInbox(false),'secondary');
+  const refresh=button('Refresh inbox',()=>loadInbox(true),'secondary');
+  more.hidden=true;
+  body.append(message,results,el('div',{class:'actions'},refresh,more));
+  let before=null,rows=[],loading=false;
+  async function loadInbox(reset){
+    if(loading)return;
+    loading=true;refresh.disabled=more.disabled=true;body.setAttribute('aria-busy','true');
+    message.textContent='Loading incoming requests…';
+    try{
+      const res=await fetch('/shipping/api/social-requests'+(reset||before===null?'':'?before='+before),{cache:'no-store'});
+      if(res.status===401){signIn();return;}
+      const reply=await res.json();
+      if(!res.ok)throw Error(reply.error||'Could not load incoming requests.');
+      before=reply.next;
+      rows=reset?reply.items:[...rows,...reply.items];
+      more.hidden=before===null;
+      results.replaceChildren(rows.length?table(['Requested coin','Sent by','Platform','Needed by','Received'],rows.map(r=>[
+        el('div',{class:'social-request-text'},r.highlight||'No written description',el('small',{},'Ref: '+r.id.slice(0,8))),
+        r.name||'—',r.platform||'—',r.deadline?[r.deadline,r.deadlineTime].filter(Boolean).join(' '):'—',when(r.submitted)
+      ])):empty(before===null?'No social requests yet':'No social requests in the latest entries',
+        before===null?'Requests submitted by your team will appear here.':'Load older requests to keep looking.'));
+      message.textContent=rows.length?rows.length+' request'+(rows.length===1?'':'s')+' shown.':'';
+    }catch(error){
+      message.textContent=(error.message||'Could not load incoming requests.')+' Use Refresh inbox to try again.';
+    }finally{
+      loading=false;refresh.disabled=more.disabled=false;body.setAttribute('aria-busy','false');
+    }
+  }
+  loadInbox(true);
+  return {element:panel('Incoming social requests',body),refresh:()=>loadInbox(true)};
+}
 function socialRequestsPage(){
   view.append(head(tabs.social));
+  const inbox=state.actor.role==='owner'?socialInbox():null;
+  if(inbox)view.append(inbox.element);
   let pending=null;
   let sending=false;
   const status=el('p',{role:'status','aria-live':'polite',class:'muted compact'});
@@ -361,7 +399,7 @@ function socialRequestsPage(){
       const reply=await res.json();
       if(!res.ok || reply.id!==pending.id)throw Error(reply.error||'Could not confirm the request. Try sending again.');
       status.textContent='Sent to the social team. Reference: '+reply.id.slice(0,8)+'.';
-      form.reset();pending=null;coin.focus();
+      form.reset();pending=null;coin.focus();inbox?.refresh();
     } catch(error){status.textContent=error.message||'Could not send the request. Try again.';}
     finally{sending=false;save.disabled=false;}
   });

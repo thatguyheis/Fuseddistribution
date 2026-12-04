@@ -27,3 +27,25 @@ export async function submitSocialRequest(highlights, actor, id, data) {
   } catch {}
   return Response.json({error:'Could not confirm the request. Try again to check the same submission.'},{status:503});
 }
+// Read existing entries in place. Only social submissions and the fields used
+// by the Shipping Dashboard leave the shared inbox through this route.
+export async function listSocialRequests(highlights, before) {
+  if (!highlights) return Response.json({error:'The social request inbox is unavailable. Try again shortly.'},{status:503});
+  try {
+    const target=highlights.get(highlights.idFromName('inbox'));
+    const result=await target.fetch('https://requests.internal/list'+(before===null?'':'?before='+before),{method:'GET'});
+    if (result.ok) {
+      const {items,next}=await result.json();
+      if (Array.isArray(items) && (next===null || (Number.isSafeInteger(next) && next>0))) {
+        return Response.json({
+          items:items.filter(item=>item.role==='Social media').map(item=>({
+            id:item.id, highlight:item.highlight, name:item.name, platform:item.platform,
+            deadline:item.deadline, deadlineTime:item.deadlineTime, submitted:item.submitted
+          })),
+          next
+        },{headers:{'Cache-Control':'private, no-store'}});
+      }
+    }
+  } catch {}
+  return Response.json({error:'Could not load the social requests. Try again shortly.'},{status:503});
+}

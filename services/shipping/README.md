@@ -20,9 +20,9 @@ Customer service has its own entry point at `/customer-service/`, personal invit
 
 ## Social coin requests
 
-Owner and Data Entry can open **Social requests** at `/shipping/#social` or use **Request a coin** from Today. The form takes the coin description, an optional social platform and an optional deadline. It sends the request into the existing Coin Review highlights inbox with the signed-in staff name. It does not create an order, reserve stock or need a separate invitation. On an unclear connection error, retry the same form to avoid a duplicate.
+Owner and Data Entry can open **Social requests** at `/shipping/#social` or use the shortcut from Today (**Social requests** for owners, **Request a coin** for Data Entry). The form takes the coin description, an optional social platform and an optional deadline. It sends the request into the existing Coin Review highlights inbox with the signed-in staff name. It does not create an order, reserve stock or need a separate invitation. On an unclear connection error, retry the same form to avoid a duplicate.
 
-The Shipping Worker uses the `HIGHLIGHTS` binding for the existing `HighlightRequests` class in the Coin Review Worker. The submission API checks the Shipping session and role before forwarding; it does not grant Coin Review inbox access.
+The **Incoming social requests** panel is owner only. It reads this same inbox, newest first, including requests sent before the panel was added. It shows the coin, sender, platform, deadline and received time. Use **Load older requests** to page through earlier entries. Data Entry can still submit, but cannot list submissions. The Shipping Worker uses the `HIGHLIGHTS` binding for the existing `HighlightRequests` class in the Coin Review Worker; this panel does not edit the original inbox.
 
 ## Connections
 

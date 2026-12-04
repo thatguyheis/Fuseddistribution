@@ -3,7 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
-import {submitSocialRequest} from './social-requests.js';
+import {listSocialRequests,submitSocialRequest} from './social-requests.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
@@ -189,7 +189,7 @@ export class ShippingDesk {
   }
   async fetch(request) {
     try {
-      const path=new URL(request.url).pathname, method=request.method;
+      const url=new URL(request.url), path=url.pathname, method=request.method;
       const desk=deskFor(path), isService=desk==='service', isTrader=desk==='trader', isStreamer=desk==='streamer';
       const api=desks[desk].api;
       if(path===api+'session' && method==='POST') return await this.login(request,desk);
@@ -234,6 +234,14 @@ export class ShippingDesk {
         return response;
       }
       if (desk!=='shipping' && !body) throw problem(404,'Unknown request.');
+      if (path===api+'social-requests' && method==='GET') {
+        if (actor.role!=='owner') throw problem(403,'Owner access is required.');
+        const before=url.searchParams.get('before');
+        if (before!==null && (!/^[1-9][0-9]*$/.test(before) || !Number.isSafeInteger(Number(before)))) {
+          throw problem(400,'Invalid page.');
+        }
+        return await listSocialRequests(this.env.HIGHLIGHTS,before);
+      }
       const social=path.match(/^\/shipping\/api\/social-requests\/([a-f0-9-]{36})$/);
       if (social && method==='POST') {
         if (!['owner','office'].includes(actor.role)) throw problem(403,'Data Entry access is required.');
