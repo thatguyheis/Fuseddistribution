@@ -128,7 +128,7 @@ function server(request, env, requestId, client) {
           const release = workflowRelease(env);
           const status = args.installed_version === release.version ? "current" : "update_available";
           const result = { status, version: release.version, sha256: release.sha256,
-            changes: "V3.2: speech gate that blocks renders until every flagged line is heard and cleared (names, numbers, split words, long pauses), shared pronunciation file, digits spoken by rule, saytest samples before voicing, ghost year contrast and timeline label checks, anchored circles, focus zoom, cutout boxes in the scenes file, review page with flagged audio and a contact sheet, qa pass or fail, and one consolidated SOP." };
+            changes: "Pronunciation update 2026-12-04: text to speech only: lot numbers read as whole numbers (Lot 601 = six hundred and one), ANACS said Annicks, Lutes said Loots, Weinman, Adolph, Eakins, Willess, Stuart, Houdon and Pittsfield confirmed; see the note at the end of START-HERE.md. V3.2: speech gate that blocks renders until every flagged line is heard and cleared (names, numbers, split words, long pauses), shared pronunciation file, digits spoken by rule, saytest samples before voicing, ghost year contrast and timeline label checks, anchored circles, focus zoom, cutout boxes in the scenes file, review page with flagged audio and a contact sheet, qa pass or fail, and one consolidated SOP." };
           if (status === "update_available") result.download_url = origin + release.path;
           return result;
         }, { readOnlyHint: true, destructiveHint: false, idempotentHint: true });
