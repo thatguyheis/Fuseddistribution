@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our AI Job Warned Us Its Login Would Expire. The Next Night It Did.</title>
+    <meta name="description" content="Our nightly AI report warned the login would end by December 2. The next night the job stopped in 14 seconds. The check that reads the end date first." />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-04T00:00:00Z" />
+
+    <meta property="article:author" content="https://fuseddistribution.com/about/" />
+    <meta property="og:url" content="https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/" />
+    <meta property="og:title" content="Our AI Job Warned Us Its Login Would Expire. The Next Night It Did." />
+    <meta property="og:description" content="Two correct warnings, both for a person. The job read neither and stopped in 14 seconds." />
+    <meta property="og:image" content="https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/hero.jpg" />
+    <link rel="canonical" href="https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Our AI Job Warned Us Its Login Would Expire. The Next Night It Did.",
+      "description": "Our nightly AI report warned the login would end by December 2. The next night the job stopped in 14 seconds. The check that reads the end date first.",
+      "url": "https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Hughes",
+        "url": "https://fuseddistribution.com/about/",
+        "sameAs": [
+          "https://www.facebook.com/fuseddistribution",
+          "https://www.instagram.com/fuseddistribution"
+        ],
+        "knowsAbout": ["web design","local SEO","AI automation","video marketing"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fused Distribution",
+        "@id": "https://fuseddistribution.com/#organization",
+        "logo": { "@type": "ImageObject", "url": "https://fuseddistribution.com/og-image.png" }
+      },
+      "image": "https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/hero.jpg",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://fuseddistribution.com/blog/check-the-login-before-the-ai-job/" }
+    }
+    </script>
+    <style>
+:root {
+  --bg: #07131a;
+  --panel: rgba(11, 24, 32, 0.82);
+  --line: rgba(87, 219, 255, 0.16);
+  --text: #ecf8fb;
+  --muted: #afc6cf;
+  --accent: #58d6ff;
+  --accent-2: #4dffb8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(88, 214, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 84% 14%, rgba(77, 255, 184, 0.08), transparent 18%),
+    linear-gradient(180deg, #041018 0%, #07131a 48%, #040b10 100%);
+}
+body::before {
+  content: ""; position: fixed; inset: 0;
+  background:
+    linear-gradient(120deg, rgba(88, 214, 255, 0.05), transparent 28%, transparent 68%, rgba(77, 255, 184, 0.05)),
+    repeating-linear-gradient(90deg, transparent 0, transparent 94px, rgba(255, 255, 255, 0.02) 95px);
+  pointer-events: none;
+}
+a { color: inherit; text-decoration: none; }
+.shell {
+  width: min(1220px, calc(100% - 32px)); margin: 18px auto 40px;
+  border-radius: 28px; overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(7, 17, 23, 0.96), rgba(5, 12, 17, 0.98));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42); position: relative;
+}
+.shell::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(88, 214, 255, 0.1), transparent 18%),
+    radial-gradient(circle at 26% 54%, rgba(77, 255, 184, 0.06), transparent 24%);
+  pointer-events: none;
+}
+.topbar, .main, .footer { position: relative; z-index: 1; }
+.topbar { z-index: 50; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 20px 30px; background: rgba(7, 16, 22, 0.92);
+  backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.brand { display: flex; flex-direction: column; line-height: 1; }
+.brand-mark {
+  color: var(--accent); font-size: 1.95rem; font-weight: 900;
+  letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 0 16px rgba(88, 214, 255, 0.3);
+}
+.brand-sub {
+  margin-top: 4px; color: rgba(236, 248, 251, 0.72); font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.nav-pages, .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nav-pages {
+  padding: 8px 10px; border-radius: 999px;
+  border: 1px solid rgba(88, 214, 255, 0.18); background: rgba(7, 15, 23, 0.56);
+}
+.nav a { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-pages a { padding: 9px 14px; border-radius: 999px; }
+.nav a:hover, .nav a:focus-visible, .nav a.active { color: var(--accent); }
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 160px; padding: 12px 18px; border-radius: 14px;
+  border: 1px solid rgba(88, 214, 255, 0.28); background: rgba(88, 214, 255, 0.08); color: var(--accent);
+}
+.main { padding: 52px 54px 60px; }
+.article-wrap { max-width: 760px; margin: 0 auto; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px;
+}
+.back-link:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(88, 214, 255, 0.08); color: var(--accent);
+  font-size: 0.82rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.article-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+.article-meta time { color: var(--muted); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pill {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(88, 214, 255, 0.18);
+  background: rgba(88, 214, 255, 0.08); color: rgba(236, 248, 251, 0.88);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 4px; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05;
+}
+.article-hero { width: 100%; border-radius: 18px; overflow: hidden; margin: 28px 0 0; border: 1px solid rgba(255, 255, 255, 0.06); }
+.article-hero img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; }
+.article-hero figcaption { padding: 10px 14px; font-size: 0.78rem; color: rgba(175, 198, 207, 0.55); background: rgba(7, 15, 23, 0.6); letter-spacing: 0.04em; }
+.article-hero figcaption a { color: rgba(175, 198, 207, 0.55); text-decoration: underline; }
+.article-photo { margin: 32px 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06); }
+.article-photo img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: center; }
+.article-photo figcaption { padding: 10px 16px; font-size: 0.78rem; color: rgba(175, 198, 207, 0.55); letter-spacing: 0.04em; background: rgba(7, 16, 22, 0.6); }
+.article-divider { height: 1px; background: rgba(88, 214, 255, 0.12); margin: 32px 0; }
+.article-body { color: var(--muted); font-size: 1.08rem; line-height: 1.82; }
+.article-body h2 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.55rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text); margin: 40px 0 14px;
+}
+.article-body h3 { color: var(--text); font-size: 1.18rem; margin: 28px 0 10px; }
+.article-body p { margin: 0 0 20px; }
+.article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 20px; }
+.article-body li { margin-bottom: 8px; }
+.article-body strong { color: var(--text); }
+.article-body a { color: var(--accent); text-decoration: underline; }
+.chart-wrap { background: rgba(7, 20, 28, 0.8); border: 1px solid rgba(88, 214, 255, 0.14); border-radius: 16px; padding: 28px 20px 18px; margin: 36px 0; overflow: hidden; }
+.chart-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 18px; }
+.chart-note { font-size: 0.72rem; color: rgba(175, 198, 207, 0.45); text-align: center; margin-top: 10px; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+.stat-card { background: rgba(88, 214, 255, 0.04); border: 1px solid rgba(88, 214, 255, 0.14); border-radius: 14px; padding: 22px 18px; text-align: center; }
+.stat-card .stat-number { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 2.4rem; letter-spacing: 0.03em; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+.stat-card .stat-label { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.watch-list { display: flex; flex-direction: column; gap: 14px; margin: 32px 0; }
+.watch-list-item { padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(88, 214, 255, 0.14); background: rgba(7, 20, 28, 0.74); }
+.watch-list-item strong { display: block; color: var(--accent); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.watch-list-item span { display: block; margin-top: 8px; color: var(--text); font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.social-video { margin: 42px 0 0; padding: 24px; border: 1px solid rgba(88, 214, 255, 0.2); border-radius: 20px; background: rgba(7, 20, 28, 0.74); }
+.social-video h2 { margin: 0 0 8px; color: var(--text); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 1.5rem; letter-spacing: 0.03em; text-transform: uppercase; }
+.social-video > p { margin: 0 0 18px; color: var(--muted); }
+.social-video-player { position: relative; aspect-ratio: 9 / 16; width: min(100%, 360px); margin: 0 auto 20px; border-radius: 14px; overflow: hidden; background: #020608; }
+.social-video-player iframe, .social-video-player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.social-video-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.social-video-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 10px 14px; border: 1px solid rgba(88, 214, 255, 0.25); border-radius: 12px; color: var(--accent); font-weight: 800; text-decoration: none; }
+.social-video-links a:hover, .social-video-links a:focus-visible { background: rgba(88, 214, 255, 0.1); }
+.social-video-pending { padding: 18px; border: 1px dashed rgba(88, 214, 255, 0.32); border-radius: 14px; color: var(--accent); text-align: center; font-weight: 800; letter-spacing: 0.04em; }
+.sources-block { margin-top: 48px; padding: 24px; border-radius: 16px; border: 1px solid rgba(88, 214, 255, 0.1); background: rgba(7, 18, 26, 0.6); }
+.sources-block h3 { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.sources-block ol { margin: 0; padding-left: 20px; color: rgba(175, 198, 207, 0.5); font-size: 0.78rem; line-height: 1.7; }
+.sources-block ol li { margin-bottom: 6px; }
+.sources-block a { color: rgba(88, 214, 255, 0.6); text-decoration: underline; }
+.faq-block { display: flex; flex-direction: column; gap: 12px; margin: 32px 0; }
+.faq-item { padding: 20px 24px; border-radius: 14px; border: 1px solid rgba(88, 214, 255, 0.12); background: rgba(7, 18, 26, 0.6); }
+.faq-q { font-weight: 700; color: var(--text); font-size: 1rem; margin-bottom: 8px; }
+.faq-a { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+.article-cta { margin-top: 48px; padding: 28px; border-radius: 22px; border: 1px solid rgba(88, 214, 255, 0.2); background: rgba(88, 214, 255, 0.05); text-align: center; }
+.article-cta p { margin: 0 0 18px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 16px; border: 1px solid transparent; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.btn-primary { color: #041117; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 34px rgba(88, 214, 255, 0.18); }
+.footer { padding: 24px 28px 34px; color: rgba(175, 198, 207, 0.74); text-align: center; font-size: 0.92rem; }
+.nav-item { position: relative; }
+.nav-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 9px 14px; border-radius: 999px; border: none; background: transparent; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 700; letter-spacing: 0.04em; color: rgba(239, 252, 255, 0.9); transition: color 0.15s; }
+.nav-toggle:hover, .nav-toggle:focus-visible, .nav-toggle.active, .nav-item:hover .nav-toggle, .nav-item:focus-within .nav-toggle { color: var(--accent); outline: none; }
+.nav-caret { font-size: 0.68rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-item:hover .nav-caret, .nav-item:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dropdown { display: flex; flex-direction: column; position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%) translateY(-6px); min-width: 210px; padding: 8px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(8, 16, 24, 0.97); backdrop-filter: blur(20px); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55); z-index: 200; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease 0.35s, visibility 0.25s ease 0.35s, transform 0.25s ease 0.35s; }
+.nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transition: opacity 0.18s ease 0s, visibility 0.18s ease 0s, transform 0.18s ease 0s; opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.nav-dropdown a { padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; letter-spacing: 0.04em; color: rgba(220, 240, 248, 0.78); transition: background 0.12s, color 0.12s; }
+.nav-dropdown a:hover, .nav-dropdown a:focus-visible, .nav-dropdown a.active { background: rgba(97, 255, 215, 0.08); color: var(--accent); }
+.nav-dropdown-divider { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 4px 6px; }
+@media (max-width: 1080px) { .topbar { flex-direction: column; align-items: flex-start; } .main { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 900px) { .nav-dropdown { left: 0; transform: translateY(-6px); } .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transform: translateY(0); } }
+@media (max-width: 680px) { .shell { width: calc(100% - 16px); margin: 8px auto 18px; border-radius: 22px; } .topbar { padding: 16px; } h1 { font-size: 2rem; } .stat-row { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] > [aria-hidden="true"] { transform: rotate(90deg); } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">Fused</span>
+          <span class="brand-sub">Technology Solutions</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <div class="nav-pages">
+            <a href="/">Home</a>
+            <div class="nav-item" id="nav-tech">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-tech">
+                Technology Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-tech" role="menu">
+                <a href="/projects/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/process/" role="menuitem">How It Works</a>
+                <a href="/pricing/" role="menuitem">Pricing</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/projects/faq/" role="menuitem">FAQ</a>
+              </div>
+            </div>
+            <div class="nav-item" id="nav-reserve">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-reserve">
+                Silver Reserve <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-reserve" role="menu">
+                <a href="/reserve/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/reserve/#how-it-works" role="menuitem">How It Works</a>
+                <a href="/reserve/#plans" role="menuitem">Plans</a>
+                <a href="/reserve/#benefits" role="menuitem">Benefits</a>
+                <a href="/reserve/#inventory" role="menuitem">Inventory</a>
+                <a href="/reserve/#join" role="menuitem">Join</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/reserve/faq/" role="menuitem">FAQ</a>
+              </div>
+            </div>
+            <div class="nav-item" id="nav-education">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-education">
+                Education <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-education" role="menu">
+                <a href="/education/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/education/authority-assessment/" role="menuitem">Authority Assessment</a>
+              </div>
+            </div>
+            <a href="/blog/" class="active">Blog</a>
+          </div>
+          <div class="nav-actions">
+            <a class="nav-cta" href="/#contact">Get Started</a>
+          </div>
+        </nav>
+      </header>
+
+      <main class="main">
+        <div class="article-wrap">
+          <a class="back-link" href="/blog/">&larr; Back to Blog</a>
+
+          <div class="eyebrow">AI Tools &middot; SOPs</div>
+
+          <h1>Our AI Job Warned Us Its Login Would Expire. The Next Night It Did.</h1>
+
+          <div class="article-meta">
+            <time datetime="2026-12-04">December 4, 2026</time>
+            <span class="pill">AI Tools</span>
+            <span class="pill">SOPs</span>
+          </div>
+
+          <figure class="article-hero">
+            <img src="/blog/check-the-login-before-the-ai-job/hero.jpg" alt="The job log for December 1 showing a start at 21:00:04 and an end at 21:00:18, fourteen seconds later" width="1200" height="630" fetchpriority="high" />
+          </figure>
+
+          <div class="article-divider"></div>
+
+          <div class="article-body">
+            <div class="math-box" role="img" aria-label="Our nightly AI job, November 30 to December 3, 2026"><p><strong>Nov 30 report</strong> &rarr; Login ends by Dec 2</p><p><strong>Dec 1 run</strong> &rarr; Stopped after 14 seconds, nothing made</p><p><strong>The fix</strong> &rarr; A check that reads the end date before the job</p></div><p>Our nightly AI job writes me a report every night. On November 30 the report said the tool&#39;s login would end by December 2. The next night the login had ended, and the job stopped after 14 seconds. It made nothing.</p>
+            <!-- SOCIAL_VIDEO_START -->
+            <aside class="social-video" aria-label="Watch this reel on social media"><h2>Watch the reel</h2><p>Play the Fused reel here.</p><div class="social-video-player"><video controls playsinline preload="metadata"><source src="https://fuseddistribution.com/reels/check-the-login-before-the-ai-job/check-the-login-before-the-ai-job.mp4" type="video/mp4" />Your browser does not support embedded video. Use the links below to watch.</video></div></aside>
+            <!-- SOCIAL_VIDEO_END -->
+            <p>The warning was right. It just went to a person, and the job had no way to act on it. So I wrote a check the job can run for itself before it starts.</p>
+            <p>If anything in your business runs on its own, a backup, a report, an AI task that works overnight, this is a small fix worth doing.</p>
+            <h2>The warning was in my own report</h2>
+            <p>Every night at 9 pm a script on a Mac in our office starts an AI job that builds a blog post and a short video, then writes a summary for me. Item 5 on the November 30 summary:</p>
+            <figure class="article-photo"><img src="/blog/check-the-login-before-the-ai-job/images/report.jpg" alt="The warning in the nightly report" loading="lazy" /><figcaption>From the nightly report of November 30, 2026, item 5 of the list of things to look at.</figcaption></figure>
+            <p>That&#39;s a clear warning with a date and the fix. It also landed in a list of five things to look at, written late at night, for a person to read the next day.</p>
+            <h2>The next night</h2>
+            <p>Here is the job&#39;s own log for December 1:</p>
+            <figure class="article-photo"><img src="/blog/check-the-login-before-the-ai-job/images/runner.jpg" alt="The job&#39;s log for December 1" loading="lazy" /><figcaption>From the job&#39;s log file, December 1, 2026.</figcaption></figure>
+            <p>Started at 21:00:04. Finished at 21:00:18. Fourteen seconds, no post, no video, no report. The tool&#39;s own output file shows why:</p>
+            <figure class="article-photo"><img src="/blog/check-the-login-before-the-ai-job/images/claudelog.jpg" alt="The tool&#39;s output that night" loading="lazy" /><figcaption>The whole output file for December 1, 2026, shortened at the full stops.</figcaption></figure>
+            <p>The tool warned too, one line above the error. Two warnings, both correct, both in places a person reads later. The job read neither.</p>
+            <p>The log line also says &quot;exit 0,&quot; which normally means everything went fine. That&#39;s a separate bug in how our log saves the exit code, and <a href="/blog/test-the-time-limit-on-your-ai-job/">the time limit post</a> covers it.</p>
+            <h2>The end date is written down</h2>
+            <p>A login for a tool like this has an end date. The tool will tell you what it is if you ask:</p>
+            <figure class="article-photo"><img src="/blog/check-the-login-before-the-ai-job/images/status.jpg" alt="The login status" loading="lazy" /><figcaption>Login status on December 3, 2026, after the login was renewed. Private fields removed.</figcaption></figure>
+            <p>That last line is the exact date and time the current login ends. Right now it says January 1, 2027. If the job can read that line, the job can warn itself.</p>
+            <h2>The check that runs first</h2>
+            <p>I wrote a short script that runs before the job. It does three things:</p>
+            <ol>
+            <li>Asks the tool for its login status.</li>
+            <li>Reads the end date and works out the days left.</li>
+            <li>If the login is missing or ends in under three days, it stops and prints why, before any work starts. Otherwise it says OK.</li>
+            </ol>
+            <p>I ran it twice on December 3. Once for real, and once pretending it was December 30, two days before the end date:</p>
+            <figure class="article-photo"><img src="/blog/check-the-login-before-the-ai-job/images/preflight.jpg" alt="Two runs of the check" loading="lazy" /><figcaption>Run December 3, 2026. The second run passes a pretend date of December 30.</figcaption></figure>
+            <p>The real run shows 28.3 days left and says start the job. The pretend run shows 1.3 days left, says STOP, and exits with code 2, which a script can act on.</p>
+            <p>Three days is a choice, not a rule. It gives me a weekday or two to renew, even if a warning lands on a Friday night.</p>
+            <h2>Where it goes next</h2>
+            <p>The check is written and tested, but it isn&#39;t wired into the nightly job yet. I&#39;m not changing the script that starts the job while that job is running, so the change is written up as a proposal for me to apply by day. Until then, the new end date, January 1, 2027, is at the top of my nightly report.</p>
+            <p>The other half of the fix is where a STOP goes. A failure that only reaches a log file is the same as no failure. It needs to land somewhere I read every day, which is the same lesson as <a href="/blog/the-automation-that-failed-quietly/">the automation that failed quietly</a>.</p>
+            <h2>How to set this up for your own jobs</h2>
+            <ol>
+            <li><strong>List every login, token and key</strong> each scheduled job needs. Email, cloud storage, your AI tool, your social scheduler.</li>
+            <li><strong>Find where each end date lives.</strong> A status command, the account page, or the email you got when you made the key. Write the date next to the job.</li>
+            <li><strong>Add a check before the job starts</strong> that reads the login status and the end date.</li>
+            <li><strong>Stop early and say why</strong> if the login is missing or ends within a few days. Send that message somewhere a person reads daily.</li>
+            <li><strong>Test the check</strong> with a pretend later date or a date that has already passed. It should stop.</li>
+            <li><strong>When you renew, write down the new end date</strong> and run the check again.</li>
+            </ol>
+            <p>Many tools also offer a longer lasting token made for unattended jobs. For anything that runs while you sleep, that&#39;s usually the better choice than a login made for a person at a keyboard. Never paste the token itself into a report, a log or a screenshot.</p>
+            <h2>What this doesn&#39;t show</h2>
+            <p>One job, one tool, one missed night. The check reads one tool&#39;s status output, and other tools show their end dates in different places, some only by email. The point isn&#39;t this exact script. It&#39;s that the date already exists, so the job should read it instead of hoping a person remembers.</p>
+            <p>If you keep <a href="/blog/write-down-every-ai-mistake-for-a-week/">a weekly log of AI mistakes</a>, a missed night like this is exactly the kind of row that tells you what to fix first.</p>
+            <h2>Get the SOPs</h2>
+            <p>SOP 21 in my free pack is this check, step by step, and SOP 16 covers making failures land where you&#39;ll see them. Read them on the <a href="/ai-sops/">example AI SOPs page</a> or download the PDF from there.</p>
+            <h2>Sources and local evidence</h2>
+            <ul>
+            <li>The nightly report of November 30, 2026, and the job&#39;s log and output files for December 1, 2026.</li>
+            <li>The login status and both runs of the check: December 3, 2026, output saved, private fields removed.</li>
+            <li>Background photos in the reel: Stefan Lobont on Pexels (https://www.pexels.com/photo/black-flat-screen-computer-monitor-4069064/); Артем Зелюткин on Pexels (https://www.pexels.com/photo/metal-padlock-securing-a-door-latch-37095097/); Natalia S on Pexels (https://www.pexels.com/photo/a-black-and-white-calendar-with-a-pen-on-top-28353121/). The photos set the scene only. Every log and terminal screen in the reel is real output.</li>
+            </ul>
+            <h2>Related</h2>
+            <ul>
+            <li><a href="/blog/test-the-time-limit-on-your-ai-job/">Our AI job had a five hour limit. It ran for twelve.</a></li>
+            <li><a href="/blog/the-automation-that-failed-quietly/">Our automation stopped backing up for three days. Nothing told us.</a></li>
+            <li><a href="/blog/write-down-every-ai-mistake-for-a-week/">Write down every AI mistake for a week</a></li>
+            </ul>
+            <p>Read next: <a href="/blog/count-with-a-script-not-ai/">I asked our AI to count our posts. It said 30. The answer was 49.</a></p>
+          </div>
+
+          <div class="article-cta">
+            <p>The end date is written down. Have the job read it.</p>
+            <a class="btn btn-primary" href="/#contact">Talk to Fused</a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        &copy; 2026 Fused Technology Solutions. All rights reserved.
+        &nbsp;&middot;&nbsp;
+        <a href="/privacy/" style="color:inherit;opacity:0.7;text-decoration:underline;">Privacy Policy</a>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var toggles = document.querySelectorAll('.nav-toggle');
+        function closeAll(except) {
+          toggles.forEach(function (btn) { if (btn !== except) btn.setAttribute('aria-expanded', 'false'); });
+        }
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            closeAll(btn);
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(null); });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "key_stat": {
+    "value": "14",
+    "label": "seconds our nightly AI job ran the night its login expired"
+  }
+}

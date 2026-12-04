@@ -1,0 +1,7 @@
+{
+  "slug": "count-with-a-script-not-ai",
+  "accessedAt": "2026-12-03",
+  "sources": [],
+  "notes": "Built by Claude nightly 2026-12-03 for 2026-12-04. No slate; topic expansion seed 'When a local script is better than an AI agent' (Gemma). Small local model only (gemma e2b); article says a larger model may do better.",
+  "localEvidence": "Fused Tech Reels/Raw/evidence/T-28 - Script or AI to count/ (november_posts.txt, gemma_prompt.txt, gemma_runs.txt, ask_gemma.py, count_script.py, script_run.txt)."
+}

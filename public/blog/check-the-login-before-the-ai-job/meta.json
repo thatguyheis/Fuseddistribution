@@ -1,0 +1,33 @@
+{
+  "title": "Our AI Job Warned Us Its Login Would Expire. The Next Night It Did.",
+  "slug": "check-the-login-before-the-ai-job",
+  "brand": "tech",
+  "description": "Our nightly AI report warned the login would end by December 2. The next night the job stopped in 14 seconds. The check that reads the end date first.",
+  "ogDescription": "Two correct warnings, both for a person. The job read neither and stopped in 14 seconds.",
+  "date": "2026-12-04",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "The job log for December 1 showing a start at 21:00:04 and an end at 21:00:18, fourteen seconds later",
+  "ctaLine": "The end date is written down. Have the job read it.",
+  "contentGraphic": {
+    "label": "Our nightly AI job, November 30 to December 3, 2026",
+    "rows": [
+      {
+        "condition": "Nov 30 report",
+        "action": "Login ends by Dec 2"
+      },
+      {
+        "condition": "Dec 1 run",
+        "action": "Stopped after 14 seconds, nothing made"
+      },
+      {
+        "condition": "The fix",
+        "action": "A check that reads the end date before the job"
+      }
+    ]
+  },
+  "author": "Nick"
+}

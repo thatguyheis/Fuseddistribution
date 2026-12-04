@@ -1,0 +1,33 @@
+{
+  "title": "I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.",
+  "slug": "count-with-a-script-not-ai",
+  "brand": "tech",
+  "description": "I asked our local AI how many posts we published in November. It said 30, three runs in a row. A seven line script said 49 in a tenth of a second.",
+  "ogDescription": "30 posts and no empty days, three times. The real answer: 49 posts and 12 empty days.",
+  "date": "2026-12-04",
+  "tags": [
+    "AI Tools",
+    "SOPs",
+    "Small Business"
+  ],
+  "alt": "Three answers from our local AI saying 30 posts, next to a script's answer of 49 posts and 12 days with no post",
+  "ctaLine": "A count you can run again beats a count that sounds right.",
+  "contentGraphic": {
+    "label": "Our November post list, December 3, 2026",
+    "rows": [
+      {
+        "condition": "Local AI, three runs",
+        "action": "30 posts, no empty days, every time"
+      },
+      {
+        "condition": "Seven line script",
+        "action": "49 posts, 12 empty days, 0.1 seconds"
+      },
+      {
+        "condition": "Who does what",
+        "action": "Script counts, AI writes the words"
+      }
+    ]
+  },
+  "author": "Nick"
+}

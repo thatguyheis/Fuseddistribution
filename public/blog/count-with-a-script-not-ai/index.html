@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.</title>
+    <meta name="description" content="I asked our local AI how many posts we published in November. It said 30, three runs in a row. A seven line script said 49 in a tenth of a second." />
+    <meta property="og:type" content="article" />
+    <meta property="article:published_time" content="2026-12-04T00:00:00Z" />
+
+    <meta property="article:author" content="https://fuseddistribution.com/about/" />
+    <meta property="og:url" content="https://fuseddistribution.com/blog/count-with-a-script-not-ai/" />
+    <meta property="og:title" content="I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49." />
+    <meta property="og:description" content="30 posts and no empty days, three times. The real answer: 49 posts and 12 empty days." />
+    <meta property="og:image" content="https://fuseddistribution.com/blog/count-with-a-script-not-ai/hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://fuseddistribution.com/blog/count-with-a-script-not-ai/hero.jpg" />
+    <link rel="canonical" href="https://fuseddistribution.com/blog/count-with-a-script-not-ai/" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.",
+      "description": "I asked our local AI how many posts we published in November. It said 30, three runs in a row. A seven line script said 49 in a tenth of a second.",
+      "url": "https://fuseddistribution.com/blog/count-with-a-script-not-ai/",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "Nick Hughes",
+        "url": "https://fuseddistribution.com/about/",
+        "sameAs": [
+          "https://www.facebook.com/fuseddistribution",
+          "https://www.instagram.com/fuseddistribution"
+        ],
+        "knowsAbout": ["web design","local SEO","AI automation","video marketing"]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Fused Distribution",
+        "@id": "https://fuseddistribution.com/#organization",
+        "logo": { "@type": "ImageObject", "url": "https://fuseddistribution.com/og-image.png" }
+      },
+      "image": "https://fuseddistribution.com/blog/count-with-a-script-not-ai/hero.jpg",
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://fuseddistribution.com/blog/count-with-a-script-not-ai/" }
+    }
+    </script>
+    <style>
+:root {
+  --bg: #07131a;
+  --panel: rgba(11, 24, 32, 0.82);
+  --line: rgba(87, 219, 255, 0.16);
+  --text: #ecf8fb;
+  --muted: #afc6cf;
+  --accent: #58d6ff;
+  --accent-2: #4dffb8;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 10% 12%, rgba(88, 214, 255, 0.12), transparent 24%),
+    radial-gradient(circle at 84% 14%, rgba(77, 255, 184, 0.08), transparent 18%),
+    linear-gradient(180deg, #041018 0%, #07131a 48%, #040b10 100%);
+}
+body::before {
+  content: ""; position: fixed; inset: 0;
+  background:
+    linear-gradient(120deg, rgba(88, 214, 255, 0.05), transparent 28%, transparent 68%, rgba(77, 255, 184, 0.05)),
+    repeating-linear-gradient(90deg, transparent 0, transparent 94px, rgba(255, 255, 255, 0.02) 95px);
+  pointer-events: none;
+}
+a { color: inherit; text-decoration: none; }
+.shell {
+  width: min(1220px, calc(100% - 32px)); margin: 18px auto 40px;
+  border-radius: 28px; overflow: visible;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(7, 17, 23, 0.96), rgba(5, 12, 17, 0.98));
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42); position: relative;
+}
+.shell::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 72% 18%, rgba(88, 214, 255, 0.1), transparent 18%),
+    radial-gradient(circle at 26% 54%, rgba(77, 255, 184, 0.06), transparent 24%);
+  pointer-events: none;
+}
+.topbar, .main, .footer { position: relative; z-index: 1; }
+.topbar { z-index: 50; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 20px 30px; background: rgba(7, 16, 22, 0.92);
+  backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.brand { display: flex; flex-direction: column; line-height: 1; }
+.brand-mark {
+  color: var(--accent); font-size: 1.95rem; font-weight: 900;
+  letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 0 16px rgba(88, 214, 255, 0.3);
+}
+.brand-sub {
+  margin-top: 4px; color: rgba(236, 248, 251, 0.72); font-size: 0.75rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+}
+.nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.nav-pages, .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nav-pages {
+  padding: 8px 10px; border-radius: 999px;
+  border: 1px solid rgba(88, 214, 255, 0.18); background: rgba(7, 15, 23, 0.56);
+}
+.nav a { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-pages a { padding: 9px 14px; border-radius: 999px; }
+.nav a:hover, .nav a:focus-visible, .nav a.active { color: var(--accent); }
+.nav-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 160px; padding: 12px 18px; border-radius: 14px;
+  border: 1px solid rgba(88, 214, 255, 0.28); background: rgba(88, 214, 255, 0.08); color: var(--accent);
+}
+.main { padding: 52px 54px 60px; }
+.article-wrap { max-width: 760px; margin: 0 auto; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 6px; color: var(--muted);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 32px;
+}
+.back-link:hover { color: var(--accent); }
+.eyebrow {
+  display: inline-block; padding: 8px 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(88, 214, 255, 0.08); color: var(--accent);
+  font-size: 0.82rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.article-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 24px; }
+.article-meta time { color: var(--muted); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.pill {
+  padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(88, 214, 255, 0.18);
+  background: rgba(88, 214, 255, 0.08); color: rgba(236, 248, 251, 0.88);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+h1 {
+  margin: 0 0 4px; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.6rem); letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.05;
+}
+.article-hero { width: 100%; border-radius: 18px; overflow: hidden; margin: 28px 0 0; border: 1px solid rgba(255, 255, 255, 0.06); }
+.article-hero img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; }
+.article-hero figcaption { padding: 10px 14px; font-size: 0.78rem; color: rgba(175, 198, 207, 0.55); background: rgba(7, 15, 23, 0.6); letter-spacing: 0.04em; }
+.article-hero figcaption a { color: rgba(175, 198, 207, 0.55); text-decoration: underline; }
+.article-photo { margin: 32px 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06); }
+.article-photo img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: center; }
+.article-photo figcaption { padding: 10px 16px; font-size: 0.78rem; color: rgba(175, 198, 207, 0.55); letter-spacing: 0.04em; background: rgba(7, 16, 22, 0.6); }
+.article-divider { height: 1px; background: rgba(88, 214, 255, 0.12); margin: 32px 0; }
+.article-body { color: var(--muted); font-size: 1.08rem; line-height: 1.82; }
+.article-body h2 {
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 1.55rem; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text); margin: 40px 0 14px;
+}
+.article-body h3 { color: var(--text); font-size: 1.18rem; margin: 28px 0 10px; }
+.article-body p { margin: 0 0 20px; }
+.article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 20px; }
+.article-body li { margin-bottom: 8px; }
+.article-body strong { color: var(--text); }
+.article-body a { color: var(--accent); text-decoration: underline; }
+.chart-wrap { background: rgba(7, 20, 28, 0.8); border: 1px solid rgba(88, 214, 255, 0.14); border-radius: 16px; padding: 28px 20px 18px; margin: 36px 0; overflow: hidden; }
+.chart-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 18px; }
+.chart-note { font-size: 0.72rem; color: rgba(175, 198, 207, 0.45); text-align: center; margin-top: 10px; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+.stat-card { background: rgba(88, 214, 255, 0.04); border: 1px solid rgba(88, 214, 255, 0.14); border-radius: 14px; padding: 22px 18px; text-align: center; }
+.stat-card .stat-number { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 2.4rem; letter-spacing: 0.03em; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+.stat-card .stat-label { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+.watch-list { display: flex; flex-direction: column; gap: 14px; margin: 32px 0; }
+.watch-list-item { padding: 16px 18px; border-radius: 16px; border: 1px solid rgba(88, 214, 255, 0.14); background: rgba(7, 20, 28, 0.74); }
+.watch-list-item strong { display: block; color: var(--accent); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.watch-list-item span { display: block; margin-top: 8px; color: var(--text); font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.social-video { margin: 42px 0 0; padding: 24px; border: 1px solid rgba(88, 214, 255, 0.2); border-radius: 20px; background: rgba(7, 20, 28, 0.74); }
+.social-video h2 { margin: 0 0 8px; color: var(--text); font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 1.5rem; letter-spacing: 0.03em; text-transform: uppercase; }
+.social-video > p { margin: 0 0 18px; color: var(--muted); }
+.social-video-player { position: relative; aspect-ratio: 9 / 16; width: min(100%, 360px); margin: 0 auto 20px; border-radius: 14px; overflow: hidden; background: #020608; }
+.social-video-player iframe, .social-video-player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.social-video-links { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.social-video-links a { display: inline-flex; align-items: center; min-height: 42px; padding: 10px 14px; border: 1px solid rgba(88, 214, 255, 0.25); border-radius: 12px; color: var(--accent); font-weight: 800; text-decoration: none; }
+.social-video-links a:hover, .social-video-links a:focus-visible { background: rgba(88, 214, 255, 0.1); }
+.social-video-pending { padding: 18px; border: 1px dashed rgba(88, 214, 255, 0.32); border-radius: 14px; color: var(--accent); text-align: center; font-weight: 800; letter-spacing: 0.04em; }
+.sources-block { margin-top: 48px; padding: 24px; border-radius: 16px; border: 1px solid rgba(88, 214, 255, 0.1); background: rgba(7, 18, 26, 0.6); }
+.sources-block h3 { font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif; font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.sources-block ol { margin: 0; padding-left: 20px; color: rgba(175, 198, 207, 0.5); font-size: 0.78rem; line-height: 1.7; }
+.sources-block ol li { margin-bottom: 6px; }
+.sources-block a { color: rgba(88, 214, 255, 0.6); text-decoration: underline; }
+.faq-block { display: flex; flex-direction: column; gap: 12px; margin: 32px 0; }
+.faq-item { padding: 20px 24px; border-radius: 14px; border: 1px solid rgba(88, 214, 255, 0.12); background: rgba(7, 18, 26, 0.6); }
+.faq-q { font-weight: 700; color: var(--text); font-size: 1rem; margin-bottom: 8px; }
+.faq-a { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+.article-cta { margin-top: 48px; padding: 28px; border-radius: 22px; border: 1px solid rgba(88, 214, 255, 0.2); background: rgba(88, 214, 255, 0.05); text-align: center; }
+.article-cta p { margin: 0 0 18px; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 22px; border-radius: 16px; border: 1px solid transparent; font-size: 0.9rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+.btn-primary { color: #041117; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 34px rgba(88, 214, 255, 0.18); }
+.footer { padding: 24px 28px 34px; color: rgba(175, 198, 207, 0.74); text-align: center; font-size: 0.92rem; }
+.nav-item { position: relative; }
+.nav-toggle { display: inline-flex; align-items: center; gap: 5px; padding: 9px 14px; border-radius: 999px; border: none; background: transparent; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 700; letter-spacing: 0.04em; color: rgba(239, 252, 255, 0.9); transition: color 0.15s; }
+.nav-toggle:hover, .nav-toggle:focus-visible, .nav-toggle.active, .nav-item:hover .nav-toggle, .nav-item:focus-within .nav-toggle { color: var(--accent); outline: none; }
+.nav-caret { font-size: 0.68rem; transition: transform 0.2s ease; display: inline-block; }
+.nav-item:hover .nav-caret, .nav-item:focus-within .nav-caret { transform: rotate(180deg); }
+.nav-dropdown { display: flex; flex-direction: column; position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%) translateY(-6px); min-width: 210px; padding: 8px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(8, 16, 24, 0.97); backdrop-filter: blur(20px); box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55); z-index: 200; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease 0.35s, visibility 0.25s ease 0.35s, transform 0.25s ease 0.35s; }
+.nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transition: opacity 0.18s ease 0s, visibility 0.18s ease 0s, transform 0.18s ease 0s; opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.nav-dropdown a { padding: 9px 14px; border-radius: 10px; font-size: 0.88rem; letter-spacing: 0.04em; color: rgba(220, 240, 248, 0.78); transition: background 0.12s, color 0.12s; }
+.nav-dropdown a:hover, .nav-dropdown a:focus-visible, .nav-dropdown a.active { background: rgba(97, 255, 215, 0.08); color: var(--accent); }
+.nav-dropdown-divider { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 4px 6px; }
+@media (max-width: 1080px) { .topbar { flex-direction: column; align-items: flex-start; } .main { padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 900px) { .nav-dropdown { left: 0; transform: translateY(-6px); } .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transform: translateY(0); } }
+@media (max-width: 680px) { .shell { width: calc(100% - 16px); margin: 8px auto 18px; border-radius: 22px; } .topbar { padding: 16px; } h1 { font-size: 2rem; } .stat-row { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] > [aria-hidden="true"] { transform: rotate(90deg); } }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">Fused</span>
+          <span class="brand-sub">Technology Solutions</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <div class="nav-pages">
+            <a href="/">Home</a>
+            <div class="nav-item" id="nav-tech">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-tech">
+                Technology Solutions <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-tech" role="menu">
+                <a href="/projects/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/process/" role="menuitem">How It Works</a>
+                <a href="/pricing/" role="menuitem">Pricing</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/projects/faq/" role="menuitem">FAQ</a>
+              </div>
+            </div>
+            <div class="nav-item" id="nav-reserve">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-reserve">
+                Silver Reserve <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-reserve" role="menu">
+                <a href="/reserve/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/reserve/#how-it-works" role="menuitem">How It Works</a>
+                <a href="/reserve/#plans" role="menuitem">Plans</a>
+                <a href="/reserve/#benefits" role="menuitem">Benefits</a>
+                <a href="/reserve/#inventory" role="menuitem">Inventory</a>
+                <a href="/reserve/#join" role="menuitem">Join</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/reserve/faq/" role="menuitem">FAQ</a>
+              </div>
+            </div>
+            <div class="nav-item" id="nav-education">
+              <button class="nav-toggle" aria-expanded="false" aria-controls="dropdown-education">
+                Education <span class="nav-caret" aria-hidden="true">&#9662;</span>
+              </button>
+              <div class="nav-dropdown" id="dropdown-education" role="menu">
+                <a href="/education/" role="menuitem">Overview</a>
+                <div class="nav-dropdown-divider"></div>
+                <a href="/education/authority-assessment/" role="menuitem">Authority Assessment</a>
+              </div>
+            </div>
+            <a href="/blog/" class="active">Blog</a>
+          </div>
+          <div class="nav-actions">
+            <a class="nav-cta" href="/#contact">Get Started</a>
+          </div>
+        </nav>
+      </header>
+
+      <main class="main">
+        <div class="article-wrap">
+          <a class="back-link" href="/blog/">&larr; Back to Blog</a>
+
+          <div class="eyebrow">AI Tools &middot; SOPs</div>
+
+          <h1>I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.</h1>
+
+          <div class="article-meta">
+            <time datetime="2026-12-04">December 4, 2026</time>
+            <span class="pill">AI Tools</span>
+            <span class="pill">SOPs</span>
+          </div>
+
+          <figure class="article-hero">
+            <img src="/blog/count-with-a-script-not-ai/hero.jpg" alt="Three answers from our local AI saying 30 posts, next to a script&#39;s answer of 49 posts and 12 days with no post" width="1200" height="630" fetchpriority="high" />
+          </figure>
+
+          <div class="article-divider"></div>
+
+          <div class="article-body">
+            <div class="math-box" role="img" aria-label="Our November post list, December 3, 2026"><p><strong>Local AI, three runs</strong> &rarr; 30 posts, no empty days, every time</p><p><strong>Seven line script</strong> &rarr; 49 posts, 12 empty days, 0.1 seconds</p><p><strong>Who does what</strong> &rarr; Script counts, AI writes the words</p></div><p>I pasted our list of November blog posts into our local AI and asked two plain questions: how many posts are there, and which days had no post? It said 30 posts and no empty days. I asked again, twice. Same answer both times.</p>
+            <!-- SOCIAL_VIDEO_START -->
+            <aside class="social-video" aria-label="Watch this reel on social media"><h2>Watch the reel</h2><p>Play the Fused reel here.</p><div class="social-video-player"><video controls playsinline preload="metadata"><source src="https://fuseddistribution.com/reels/count-with-a-script-not-ai/count-with-a-script-not-ai.mp4" type="video/mp4" />Your browser does not support embedded video. Use the links below to watch.</video></div></aside>
+            <!-- SOCIAL_VIDEO_END -->
+            <p>The real answer is 49 posts and 12 days with none. A script with seven lines of code got both right in a tenth of a second.</p>
+            <p>If you ever ask AI how many, what&#39;s the total, or what&#39;s missing, this is the test worth running once.</p>
+            <h2>The question</h2>
+            <p>Every post on our site has a line in one file, with its date and its name. I pulled the 49 lines dated November 2026 and pasted them into a chat with the AI model that runs on a Mac in our office. Then I asked:</p>
+            <figure class="article-photo"><img src="/blog/count-with-a-script-not-ai/images/ask.jpg" alt="The list and the question" loading="lazy" /><figcaption>The first five of 49 lines from our blog&#39;s post list, and the two questions I asked.</figcaption></figure>
+            <p>Nothing tricky. One line per post, the date at the start of every line. A person with a pencil could do it in a few minutes.</p>
+            <h2>Three runs, the same wrong answer</h2>
+            <p>I sent the same list and the same question three times on December 3, 2026:</p>
+            <figure class="article-photo"><img src="/blog/count-with-a-script-not-ai/images/gemma.jpg" alt="Three answers from our local AI" loading="lazy" /><figcaption>gemma e2b, running on our own Mac, December 3, 2026. Same list, same question, three runs.</figcaption></figure>
+            <p>Each run took between 11 and 15 seconds. Each run said there are 30 posts in the list and that there were no days in November with no post. Both parts were wrong, and they were wrong the same way every time.</p>
+            <p>That consistency is the trap. When three answers match, it feels checked. I saw the same thing when <a href="/blog/ai-same-price-four-times-wrong-every-time/">our AI gave the same price four times and was wrong every time</a>. Matching answers tell you the model is steady. They don&#39;t tell you it&#39;s right.</p>
+            <h2>The script</h2>
+            <p>Then I wrote a short Python script that reads the same file:</p>
+            <figure class="article-photo"><img src="/blog/count-with-a-script-not-ai/images/code.jpg" alt="The whole script" loading="lazy" /><figcaption>count_script.py, seven lines of Python.</figcaption></figure>
+            <p>It collects the dates it sees, counts the lines, and walks through November 1 to 30 looking for dates that never appear. Here is what it printed:</p>
+            <figure class="article-photo"><img src="/blog/count-with-a-script-not-ai/images/script.jpg" alt="The script&#39;s answer" loading="lazy" /><figcaption>Run December 3, 2026, on the same 49 line list.</figcaption></figure>
+            <p>49 posts. 12 days with no post. It also listed the 12 dates. Total time, 0.105 seconds.</p>
+            <p>To check the script, I drew the month from the same list, one square per day with the number of posts on it:</p>
+            <figure class="article-photo"><img src="/blog/count-with-a-script-not-ai/images/calendar.jpg" alt="November, day by day" loading="lazy" /><figcaption>Drawn from our post list. Red squares are days with no post.</figcaption></figure>
+            <p>You can count the red squares yourself. There are 12, including November 14 to 16 and November 18 to 21.</p>
+            <h2>Why the AI got it wrong</h2>
+            <p>A language model writes the next likely words based on what it has read. It doesn&#39;t keep a running tally as it reads down a list the way a script or a spreadsheet does. On a short list it often gets lucky. On 49 lines that look almost the same, our small model lost count and settled on a round number that sounded right.</p>
+            <p>Larger models may do better, and some chat tools run code behind the scenes. But you can&#39;t tell from the answer whether a model counted or guessed. The only way to know is to check it against a count you trust, and once you have that count, you don&#39;t need the model&#39;s.</p>
+            <h2>What goes where</h2>
+            <p>I now split the work like this:</p>
+            <ol>
+            <li><strong>Counting, adding up and finding gaps go to a script or a spreadsheet.</strong> How many orders this week, which invoices are unpaid, which days we missed, the total of a column. A COUNTIF in a spreadsheet does the same job as my script.</li>
+            <li><strong>AI writes the words around the answer.</strong> Once the script says 49 posts and 12 empty days, AI can draft the summary, the email or the report. I paste in the numbers and tell it to use only those. This is the same split I use for <a href="/blog/ai-same-price-four-times-wrong-every-time/">prices and totals</a>.</li>
+            <li><strong>If I can&#39;t write the script, AI can.</strong> Asking an AI to write a short counting script and then running that script on the real file is a very different thing from asking it for the count. The script either counts right or it doesn&#39;t, and you can test it.</li>
+            </ol>
+            <h2>How to test it on your own work</h2>
+            <ol>
+            <li><strong>Pick a list you already know the answer for.</strong> Last month&#39;s orders, a list of customers, a column you&#39;ve already added up.</li>
+            <li><strong>Ask your AI tool the count</strong> the way you normally would.</li>
+            <li><strong>Compare.</strong> If it&#39;s off, you&#39;ve learned where not to use it.</li>
+            <li><strong>Then ask it for a formula or a script</strong> that does the count, and run that on the same list. Check it once against the known answer.</li>
+            <li><strong>Keep the formula or script</strong> next to the report, so anyone can run it again next month.</li>
+            </ol>
+            <p>A count you can run again beats a count that sounds right.</p>
+            <h2>What this doesn&#39;t show</h2>
+            <p>This is one list, one question and one small model running on a Mac, three runs on one evening. A larger cloud model might get this exact list right. The lesson isn&#39;t that AI can&#39;t count. It&#39;s that a chat answer gives you no way to see whether it counted, and a script does.</p>
+            <p>If you want to see how a weekly check catches this kind of mistake before it reaches anyone, <a href="/blog/write-down-every-ai-mistake-for-a-week/">writing down every AI mistake for a week</a> is the habit that does it.</p>
+            <h2>Get the SOPs</h2>
+            <p>SOP 20 in my free pack is this split, step by step: what goes to a script, what goes to AI, and how to test both. SOP 14 covers AI and numbers. Read them on the <a href="/ai-sops/">example AI SOPs page</a> or download the PDF from there.</p>
+            <h2>Sources and local evidence</h2>
+            <ul>
+            <li>Our post list: the blog&#39;s own posts.json, the 49 entries dated November 2026, pulled December 3, 2026.</li>
+            <li>The AI runs: gemma e2b on our Mac through LiteRT LM, the same prompt three times, December 3, 2026, output saved.</li>
+            <li>The script and its output: count_script.py, run December 3, 2026, output saved.</li>
+            <li>Background photos in the reel: Mikhail Nilov on Pexels (https://www.pexels.com/photo/person-in-white-dress-shirt-holding-black-pen-and-black-calculator-8297150/); PNW Production on Pexels (https://www.pexels.com/photo/pencil-on-white-paper-8250866/). The photos set the scene only. Every log and terminal screen in the reel is real output.</li>
+            </ul>
+            <h2>Related</h2>
+            <ul>
+            <li><a href="/blog/ai-same-price-four-times-wrong-every-time/">Our AI gave the same price four times. It was wrong every time.</a></li>
+            <li><a href="/blog/ai-invented-a-statistic/">AI will invent a statistic and say it with total confidence</a></li>
+            <li><a href="/blog/local-ai-vs-cloud-ai/">Some of our AI runs on a desk, not in the cloud</a></li>
+            </ul>
+            <p>Read next: <a href="/blog/check-the-login-before-the-ai-job/">Our AI job warned us its login would expire. The next night it did.</a></p>
+          </div>
+
+          <div class="article-cta">
+            <p>A count you can run again beats a count that sounds right.</p>
+            <a class="btn btn-primary" href="/#contact">Talk to Fused</a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        &copy; 2026 Fused Technology Solutions. All rights reserved.
+        &nbsp;&middot;&nbsp;
+        <a href="/privacy/" style="color:inherit;opacity:0.7;text-decoration:underline;">Privacy Policy</a>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var toggles = document.querySelectorAll('.nav-toggle');
+        function closeAll(except) {
+          toggles.forEach(function (btn) { if (btn !== except) btn.setAttribute('aria-expanded', 'false'); });
+        }
+        toggles.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            closeAll(btn);
+            btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          });
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.nav-item')) closeAll(null); });
+      })();
+    </script>
+  </body>
+</html>

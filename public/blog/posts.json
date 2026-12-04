@@ -1,5 +1,35 @@
 [
   {
+    "slug": "count-with-a-script-not-ai",
+    "title": "I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.",
+    "date": "2026-12-04",
+    "excerpt": "I asked our local AI how many posts we published in November. It said 30, three runs in a row. A seven line script said 49.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/count-with-a-script-not-ai/hero.jpg",
+    "imageAlt": "Three answers from our local AI saying 30 posts, next to a script's answer of 49 posts and 12 days with no post"
+  },
+  {
+    "slug": "check-the-login-before-the-ai-job",
+    "title": "Our AI Job Warned Us Its Login Would Expire. The Next Night It Did.",
+    "date": "2026-12-04",
+    "excerpt": "Our nightly AI report warned the login would end by December 2. The next night the job stopped in 14 seconds.",
+    "tags": [
+      "AI Tools",
+      "SOPs",
+      "Small Business"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/check-the-login-before-the-ai-job/hero.jpg",
+    "imageAlt": "The job log for December 1 showing a start at 21:00:04 and an end at 21:00:18, fourteen seconds later"
+  },
+  {
     "slug": "employee-vs-ai-turn-notes-into-an-sop",
     "title": "Turn Messy Notes Into an SOP an Employee or AI Can Follow",
     "date": "2026-12-02",

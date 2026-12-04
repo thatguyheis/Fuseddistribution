@@ -1,0 +1,7 @@
+{
+  "slug": "check-the-login-before-the-ai-job",
+  "accessedAt": "2026-12-03",
+  "sources": [],
+  "notes": "Built by Claude nightly 2026-12-03 for 2026-12-04. Topic bank BG-D124 (case file, pipeline stopped posting). Preflight check written and tested, not wired into the runner (proposal for Nick).",
+  "localEvidence": "Fused Tech Reels/Raw/evidence/T-29 - Check the login before the job/ (night_of_12-01.txt, auth_status_redacted.txt, preflight_login.py, preflight_run.txt). Logs: Fused Tech Reels/Daily/2026-12-01/."
+}
