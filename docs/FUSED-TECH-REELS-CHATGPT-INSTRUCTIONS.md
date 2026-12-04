@@ -4,7 +4,7 @@ Prepared 2026-11-15 for Nick.
 
 Attach two files with this one:
 
-1. `COINS-SINCE-1994-CHATGPT-HANDOFF.md` (the method). On Nick's Mac: `/Users/nick/projects/fuseddistribution/Coins since 1994/COINS-SINCE-1994-CHATGPT-HANDOFF.md`
+1. `COINS-SINCE-1994-CHATGPT-HANDOFF.md` (the method). On Nick's Mac: `/Users/nick/projects/fuseddistribution/Coins since 1994/work/retired/COINS-SINCE-1994-CHATGPT-HANDOFF_retired-2026-11-30.md (retired 2026-11-30, C1994 rules stale)`
 2. This file (what changes for Fused tech reels).
 
 ## 1. Your job in one paragraph
@@ -21,8 +21,8 @@ Take these from the handoff without change:
 - Stage order: idea sheet, Nick's approval, script, voice, render, check. Nothing is voiced or rendered before approval.
 - Script shape: hook, one idea, closing. 145 to 170 spoken words, 9 to 11 segments, each under 240 characters, each naming its pictures.
 - Chart kinds and data shapes (handoff section 8). At least 4 seconds per chart. Every value has a source.
-- Motion: slow zoom on stills, push, flip, zoom through and wipe transitions, soft whoosh.
-- Captions: capitals, two or three words at a time, spoken word highlighted, digits for numbers.
+- Motion: the mixed 3.1 visual style below: slow push/drift, ordinary defocus and selective directional whips with soft whoosh. Do not default to the old generic flip, zoom-through or cyan wipe.
+- Captions and overlays: preserve the current Fused spoken-word timing and style. Time cyan marker/circle/underline overlays to the corresponding spoken word, keep captions clear across changes, and use the exact production SOP for the renderer in use.
 - File format: 720 x 1280, 30 fps, H.264, AAC, about minus 16 LUFS, under 25 MB.
 - The `segments`, `enrich` and `say` format (handoff section 10).
 - The checks (handoff section 12) and the honest per reel report.
@@ -36,15 +36,32 @@ Take these from the handoff without change:
 | Brand | Coins and Auctions Since 1994 | Fused Distribution, https://fuseddistribution.com |
 | Unit | One auction lot | One tech lesson: one learner problem and one tool |
 | Evidence pictures (`c1`, `c2`) | Lot photos | Real screenshots, screen clips or output files from the actual tool, with private details removed |
-| Supporting pictures (`p123`) | Pexels photos | Pexels photos, or a clearly labeled teaching diagram |
+| Supporting pictures (`p123`) | Pexels photos | Pexels backgrounds beneath actual full-colour tool evidence or a clearly labeled teaching card; diagrams may supplement the scene |
 | Story | History of the coin | How the tool or step works, shown on a real example |
 | Top label | "LOT ###" plus coin name | Tool name plus lesson title, for example "BUFFER" over "Draft or scheduled?" |
-| Colors | Gold accent | Fused colors: background `#041018`, accent `#58d6ff`, text white, muted `#afc6cf` |
+| Colors | Gold accent | Fused colors: dark background `#041018`, accent `#58d6ff`, text white, muted `#afc6cf`; monochrome stock backgrounds, truthful full-colour evidence |
 | Opening | `boxintro.mp4`, 5 s, hook spoken over it | No intro clip. Frame zero is the approved hero image for the lesson, hook spoken over it from second zero |
 | Ending | Auction closing line plus dated outro clip | One tie back line that answers the hook, then the call to action card. No outro clip unless Nick supplies one |
 | Voice | C1994 reference, 0.4 / 0.5 / 0.6 | Nick's Fused voice: `video/voice-sample/voice-reference.wav`, settings from `video/tts-runtime.json` (0.75 / 0.3 / 0.8) |
 | Buffer | C1994 account | Fused account, through the existing Fused publishing owner. Not your step. |
 | Work folder | `Coins since 1994/` | A separate folder for tech reels (section 8) |
+
+### Required mixed v3/v3.1 style for every Fused tech reel
+
+Default to the mixed archival editorial look for **all** new Fused tech reels. Adapt the Coins Since 1994 v3.1 visual methods, not its brand or production workflow:
+
+- **Background:** Use a relevant Pexels image behind the beat when it adds context. Convert the photo to black and white and grade/darken it so the foreground stays readable. Add a gentle camera push or drift. Pexels imagery is illustrative, never evidence of tool behavior.
+- **Foreground:** Show real screenshots, recordings and output artifacts in truthful full colour, untouched except privacy blur. Use a clean light card over the monochrome photo for legibility, or full-bleed evidence where necessary. Label fictional or simulated teaching examples.
+- **Motion/overlays:** Replace old default flip/zoom-through/cyan-wipe transitions with a slow push, a 0.45-second defocus for ordinary transitions, and selective 0.45-second left/up whips for reveals or chapter changes. Add the existing subtle whoosh only under whips. Timed Fused-cyan marker sweeps, circles and underlines should identify the fact currently spoken. Red is reserved for wrong, old or removed states.
+- **Composition:** Start on the approved hook/hero at frame zero. Change the visual around every 2-5 seconds when it helps explain the line. Protect evidence, captions and app safe zones. End with the approved Fused tie-back and CTA on the existing close card.
+- **Stock handling:** Check `~/Documents/ChatGPT/Stock Photos/Pexels/` first. Search the Pexels API for new relevant photos when the library lacks one. Keep selected originals, source URLs, creator, retrieval details and SHA-256 with the reel package for repeatable renders. Credit Pexels and photographers in the companion blog or delivery notes.
+- **Review:** Inspect the exact exported MP4, not only the scene plan. Verify monochrome backgrounds, full-colour legible evidence, safe/timed overlays, clean caption replacement, the frame-zero hook, transitions and the end card.
+
+Use the local tech workspace `FUSED-TECH-REELS-CHATGPT-INSTRUCTIONS.md` and `LOCAL-PRODUCTION-SOP.md` as the full production authority. This mixed style does not import the coin voice, gold palette, LOT tags, logo, intro/outro, account credentials or posting workflow.
+
+### Companion blog and publication
+
+Track one companion blog draft for each approved tech reel. Publish only the article batch Nick explicitly identifies or approves, using the existing authorized Fused website process. Verify each live canonical URL, title, article, images and matching reel link, then record the confirmed URL. A successful local build or deploy command is not verification that the public page is live. A request for a particular batch does not authorize future publication. Rendering a reel never posts it or changes social schedules.
 
 Never use the Coins Since 1994 voice, intro, outro, lot label or Buffer key for Fused work, and never the other way round.
 
