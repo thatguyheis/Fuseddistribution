@@ -1,0 +1,170 @@
+{
+  "slug": "shrink-a-reel-without-starting-over",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Sentinel_4b6b5cc1e85081918b10af106cede03c",
+    "publicationRequest": "Sentinel_674c44bc2d1481918ee6d48ae4686e85"
+  },
+  "sha256": "524d37a75734b7940608dcde6ecb9a9a4b8216db7643313f2a6198d7eec5d99a",
+  "bytes": 5390282,
+  "seconds": 47.1,
+  "scriptSha256": "45b13c05ea7ad2a775b92b3c94b94d8297f80ffc9db65270d0469a06805eea31",
+  "narration": [
+    "Why can’t you send the video you just made?",
+    "In our Mac workflow, the video file needs to be under fifty megabytes.",
+    "Keep the original. Make a smaller delivery copy from the exact same footage.",
+    "Use an encoder to lower the video bitrate instead of trimming out part of the reel.",
+    "Aim below the limit, not right at it. The audio and container take space too.",
+    "Read the exported file size in bytes. Do not rely on a rounded number.",
+    "Play the start, middle, and end. Make sure the captions still read clearly.",
+    "Send the smaller copy only after it plays and fits the limit.",
+    "Where does your video usually get stuck? Comment GROW."
+  ],
+  "approvedHook": "Why can’t you send the video you just made?",
+  "approvedCta": "Where does your video usually get stuck? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "5bf01c11ca78e01c88374ac78f8b30800ebf82b2981f2ddedbb943c9611be604",
+  "visualReview": {
+    "sha256": "524d37a75734b7940608dcde6ecb9a9a4b8216db7643313f2a6198d7eec5d99a",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "checkedFrames": [
+      {
+        "timeSeconds": 0,
+        "captionBandMeanAbsolutePixelError": 0.822
+      },
+      {
+        "timeSeconds": 2.2333333333333334,
+        "captionBandMeanAbsolutePixelError": 1.039
+      },
+      {
+        "timeSeconds": 6.9,
+        "captionBandMeanAbsolutePixelError": 0.623
+      },
+      {
+        "timeSeconds": 12.6,
+        "captionBandMeanAbsolutePixelError": 0.798
+      },
+      {
+        "timeSeconds": 16,
+        "captionBandMeanAbsolutePixelError": 1.001
+      },
+      {
+        "timeSeconds": 16.5,
+        "captionBandMeanAbsolutePixelError": 0.996
+      },
+      {
+        "timeSeconds": 17,
+        "captionBandMeanAbsolutePixelError": 0.949
+      },
+      {
+        "timeSeconds": 17.5,
+        "captionBandMeanAbsolutePixelError": 1.014
+      },
+      {
+        "timeSeconds": 18,
+        "captionBandMeanAbsolutePixelError": 1.024
+      },
+      {
+        "timeSeconds": 18.266666666666666,
+        "captionBandMeanAbsolutePixelError": 1.078
+      },
+      {
+        "timeSeconds": 23.633333333333333,
+        "captionBandMeanAbsolutePixelError": 0.667
+      },
+      {
+        "timeSeconds": 28.5,
+        "captionBandMeanAbsolutePixelError": 0.858
+      },
+      {
+        "timeSeconds": 33.13333333333333,
+        "captionBandMeanAbsolutePixelError": 0.673
+      },
+      {
+        "timeSeconds": 37.9,
+        "captionBandMeanAbsolutePixelError": 1.064
+      },
+      {
+        "timeSeconds": 44.06666666666667,
+        "captionBandMeanAbsolutePixelError": 0.951
+      },
+      {
+        "timeSeconds": 45.8,
+        "captionBandMeanAbsolutePixelError": 0.881
+      }
+    ]
+  },
+  "speech": [
+    {
+      "expected": "Why can’t you send the video you just made?",
+      "heard": "Why can't you send the video you just made?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "In our Mac workflow, the video file needs to be under fifty megabytes.",
+      "heard": "In our Mac workflow, the video file needs to be under 50 megabytes.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Keep the original. Make a smaller delivery copy from the exact same footage.",
+      "heard": "Keep the original. Make a smaller delivery copy from the exact same footage.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Use an encoder to lower the video bitrate instead of trimming out part of the reel.",
+      "heard": "Use an encoder to lower the video bitrate instead of trimming out part of the reel",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Aim below the limit, not right at it. The audio and container take space too.",
+      "heard": "Aim below the limit, not right at it. The audio and container take space too.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Read the exported file size in bytes. Do not rely on a rounded number.",
+      "heard": "Read the exported file size invites. Do not rely on a rounded number.",
+      "score": 0.9636,
+      "issues": []
+    },
+    {
+      "expected": "Play the start, middle, and end. Make sure the captions still read clearly.",
+      "heard": "Play the start, middle, and end. Make sure the captions still read clearly -",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Send the smaller copy only after it plays and fits the limit.",
+      "heard": "Send the smaller copy only after it plays and fits the limit.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Where does your video usually get stuck? Comment GROW.",
+      "heard": "Where does your video usually get stuck? Comment. Grow.",
+      "score": 1.0,
+      "issues": []
+    }
+  ]
+}

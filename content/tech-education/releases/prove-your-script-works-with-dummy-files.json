@@ -1,0 +1,166 @@
+{
+  "slug": "prove-your-script-works-with-dummy-files",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Sentinel_4b6b5cc1e85081918b10af106cede03c",
+    "publicationRequest": "Sentinel_674c44bc2d1481918ee6d48ae4686e85"
+  },
+  "sha256": "27d7d9f28f784b61e3555e5b190fb7a13ee2fa248fc64c656db7f3dabdb68f82",
+  "bytes": 5479086,
+  "seconds": 45.27,
+  "scriptSha256": "5604e6d7e2fad983c35340ef8122116de98ae25de28a2feb71de5ae958915f51",
+  "narration": [
+    "Can you show your script without showing customer files?",
+    "Start with a new folder that has never held a customer file.",
+    "Make three files with invented names and neutral contents. Leave the real folder closed.",
+    "Show what those files look like before running the script.",
+    "Point the script at the demo folder and watch the result.",
+    "Show the new names and count them. Here, the script renamed three files.",
+    "Check the paths, tabs, and notifications before recording, not just the folder itself.",
+    "Save the demo folder separately so you can run the same example again.",
+    "What could you safely show from your own work? Comment GROW."
+  ],
+  "approvedHook": "Can you show your script without showing customer files?",
+  "approvedCta": "What could you safely show from your own work? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "72a6b10f474edaa8a13d01fb39a96732fb796567821fd6fad7dd20c74ba2fcfe",
+  "visualReview": {
+    "sha256": "27d7d9f28f784b61e3555e5b190fb7a13ee2fa248fc64c656db7f3dabdb68f82",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "checkedFrames": [
+      {
+        "timeSeconds": 0,
+        "captionBandMeanAbsolutePixelError": 0.547
+      },
+      {
+        "timeSeconds": 2.2,
+        "captionBandMeanAbsolutePixelError": 0.874
+      },
+      {
+        "timeSeconds": 6.566666666666666,
+        "captionBandMeanAbsolutePixelError": 0.968
+      },
+      {
+        "timeSeconds": 11.833333333333334,
+        "captionBandMeanAbsolutePixelError": 0.707
+      },
+      {
+        "timeSeconds": 16,
+        "captionBandMeanAbsolutePixelError": 0.929
+      },
+      {
+        "timeSeconds": 16.5,
+        "captionBandMeanAbsolutePixelError": 0.913
+      },
+      {
+        "timeSeconds": 17,
+        "captionBandMeanAbsolutePixelError": 0.807
+      },
+      {
+        "timeSeconds": 17.5,
+        "captionBandMeanAbsolutePixelError": 0.821
+      },
+      {
+        "timeSeconds": 18,
+        "captionBandMeanAbsolutePixelError": 0.714
+      },
+      {
+        "timeSeconds": 20.633333333333333,
+        "captionBandMeanAbsolutePixelError": 0.593
+      },
+      {
+        "timeSeconds": 25.3,
+        "captionBandMeanAbsolutePixelError": 1.052
+      },
+      {
+        "timeSeconds": 30.266666666666666,
+        "captionBandMeanAbsolutePixelError": 1.168
+      },
+      {
+        "timeSeconds": 34.766666666666666,
+        "captionBandMeanAbsolutePixelError": 1.192
+      },
+      {
+        "timeSeconds": 41.6,
+        "captionBandMeanAbsolutePixelError": 0.673
+      },
+      {
+        "timeSeconds": 43.96666666666667,
+        "captionBandMeanAbsolutePixelError": 0.673
+      }
+    ]
+  },
+  "speech": [
+    {
+      "expected": "Can you show your script without showing customer files?",
+      "heard": "Can you show your script without showing customer files?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Start with a new folder that has never held a customer file.",
+      "heard": "Start with a new folder that has never held a customer file.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Make three files with invented names and neutral contents. Leave the real folder closed.",
+      "heard": "Make three files with invented names and neutral contents. Leave the real folder closed.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Show what those files look like before running the script.",
+      "heard": "Show what those files look like before running the script",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Point the script at the demo folder and watch the result.",
+      "heard": "Point the script at the demo folder and watch the result.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Show the new names and count them. Here, the script renamed three files.",
+      "heard": "Show the new names and count them. Here, the script renamed three files.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Check the paths, tabs, and notifications before recording, not just the folder itself.",
+      "heard": "Check the paths, tabs, and notifications before recording, not just the folder it's",
+      "score": 0.9781,
+      "issues": []
+    },
+    {
+      "expected": "Save the demo folder separately so you can run the same example again.",
+      "heard": "Save the demo folder separately so you can run the same example again. and",
+      "score": 0.9744,
+      "issues": []
+    },
+    {
+      "expected": "What could you safely show from your own work? Comment GROW.",
+      "heard": "What could you safely show from your own work? Comment, Grow!",
+      "score": 1.0,
+      "issues": []
+    }
+  ]
+}

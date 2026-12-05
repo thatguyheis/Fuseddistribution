@@ -1,0 +1,13 @@
+{
+  "topic": "Check Reel Captions With the Sound Off",
+  "researchedAt": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.w3.org/WAI/media/av/captions/",
+      "title": "W3C guide to captions",
+      "claim": "Captions provide a synchronized text version of speech and relevant audio.",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "scopeNote": "The reel uses a single controlled example. Stock photos illustrate the workflow and are not evidence."
+}

@@ -1,0 +1,170 @@
+{
+  "slug": "make-overnight-jobs-leave-a-receipt",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Sentinel_4b6b5cc1e85081918b10af106cede03c",
+    "publicationRequest": "Sentinel_674c44bc2d1481918ee6d48ae4686e85"
+  },
+  "sha256": "d892c8c30be367131173ebdd6c73eb04b301c9af9125d09224e56146cd40d983",
+  "bytes": 5129249,
+  "seconds": 45.27,
+  "scriptSha256": "f6412bca2af522a964d81e78bfc3f914e474c54be4e845c79db98f8320e1c352",
+  "narration": [
+    "Did your AI finish the job or just stop?",
+    "A green status can mean the script stopped without reporting an error.",
+    "It does not mean an actual video exists. That is the first thing I check.",
+    "Write down each expected file, whether it exists, and how big it is.",
+    "In this test, the job returns zero, but the expected video is missing.",
+    "If two outputs are good and one is missing, record all three separately.",
+    "The last line should say what is missing and where to look next.",
+    "Do this with one overnight job you would rather not check by hand.",
+    "What would you want to see in the morning? Comment GROW."
+  ],
+  "approvedHook": "Did your AI finish the job or just stop?",
+  "approvedCta": "What would you want to see in the morning? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "f89d672b9f24c9ae3077d08b1f239610aad93dabfbba81d5584883ffeb31824d",
+  "visualReview": {
+    "sha256": "d892c8c30be367131173ebdd6c73eb04b301c9af9125d09224e56146cd40d983",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "checkedFrames": [
+      {
+        "timeSeconds": 0,
+        "captionBandMeanAbsolutePixelError": 0.531
+      },
+      {
+        "timeSeconds": 2.0,
+        "captionBandMeanAbsolutePixelError": 0.746
+      },
+      {
+        "timeSeconds": 6.133333333333334,
+        "captionBandMeanAbsolutePixelError": 0.645
+      },
+      {
+        "timeSeconds": 11.033333333333333,
+        "captionBandMeanAbsolutePixelError": 1.002
+      },
+      {
+        "timeSeconds": 16,
+        "captionBandMeanAbsolutePixelError": 0.731
+      },
+      {
+        "timeSeconds": 16.3,
+        "captionBandMeanAbsolutePixelError": 0.639
+      },
+      {
+        "timeSeconds": 16.5,
+        "captionBandMeanAbsolutePixelError": 0.636
+      },
+      {
+        "timeSeconds": 17,
+        "captionBandMeanAbsolutePixelError": 0.652
+      },
+      {
+        "timeSeconds": 17.5,
+        "captionBandMeanAbsolutePixelError": 0.604
+      },
+      {
+        "timeSeconds": 18,
+        "captionBandMeanAbsolutePixelError": 0.572
+      },
+      {
+        "timeSeconds": 21.233333333333334,
+        "captionBandMeanAbsolutePixelError": 0.82
+      },
+      {
+        "timeSeconds": 26.166666666666668,
+        "captionBandMeanAbsolutePixelError": 1.063
+      },
+      {
+        "timeSeconds": 31.1,
+        "captionBandMeanAbsolutePixelError": 0.644
+      },
+      {
+        "timeSeconds": 35.8,
+        "captionBandMeanAbsolutePixelError": 0.974
+      },
+      {
+        "timeSeconds": 42.1,
+        "captionBandMeanAbsolutePixelError": 0.512
+      },
+      {
+        "timeSeconds": 43.96666666666667,
+        "captionBandMeanAbsolutePixelError": 0.478
+      }
+    ]
+  },
+  "speech": [
+    {
+      "expected": "Did your AI finish the job or just stop?",
+      "heard": "Did your AI finish the job or just stop?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "A green status can mean the script stopped without reporting an error.",
+      "heard": "A green status can mean the script stops without reporting an error.",
+      "score": 0.9649,
+      "issues": []
+    },
+    {
+      "expected": "It does not mean an actual video exists. That is the first thing I check.",
+      "heard": "It does not mean an actual video exists, that is the first thing I check.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Write down each expected file, whether it exists, and how big it is.",
+      "heard": "Write down each expected file, whether it exists and how big it is.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "In this test, the job returns zero, but the expected video is missing.",
+      "heard": "In this test, the job returns zero, but the expected video is missing.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "If two outputs are good and one is missing, record all three separately.",
+      "heard": "If two outputs are good and one is missing, record all three separately.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "The last line should say what is missing and where to look next.",
+      "heard": "The last line should say, what is missing and where to look next?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Do this with one overnight job you would rather not check by hand.",
+      "heard": "Do this with one overnight job. You would rather not check by hand",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "What would you want to see in the morning? Comment GROW.",
+      "heard": "What would you want to see in the morning? Comment, grow.",
+      "score": 1.0,
+      "issues": []
+    }
+  ]
+}

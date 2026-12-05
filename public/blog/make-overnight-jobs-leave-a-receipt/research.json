@@ -1,0 +1,13 @@
+{
+  "topic": "Make Your Overnight Job Leave a Receipt",
+  "researchedAt": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://docs.python.org/3/library/subprocess.html",
+      "title": "Python subprocess documentation",
+      "claim": "The return code describes the child process. The file check is a separate test.",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "scopeNote": "The reel uses a single controlled example. Stock photos illustrate the workflow and are not evidence."
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "make-overnight-jobs-leave-a-receipt",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-05T21:13:12.828Z",
+  "review_notes": [
+    "Reviewed the four approved drafts against the teaching examples, source and photo credit links, exact release media, and inspected frame-zero cover images. The published cover uses the approved export’s opening frame."
+  ],
+  "artifactSha256": {
+    "verified.md": "72f3650442dd776117dbe120961f8dece808fb35170a5681926108facbfef7d4",
+    "index.html": "bd76e0c07d8cf4f47f7ea6780543571ae5c736284d15a1737545fcc81f58b786",
+    "meta.json": "b072ac9e553ca85f8761274d0d097a883cce4f5ed6d01ebf564aba708dc0bce9",
+    "research.json": "ce7ff54bfdc0dbdc91df69f74268b1d569d755a1a03adc97e2c3ec3a78647497",
+    "hero.jpg": "f89d672b9f24c9ae3077d08b1f239610aad93dabfbba81d5584883ffeb31824d",
+    "photo-post.jpg": "0226270a580dc57beb7757b3fcc1891ff840e3ad78910ffdbf7aa811d39379dd",
+    "reel-script.md": "f6412bca2af522a964d81e78bfc3f914e474c54be4e845c79db98f8320e1c352",
+    "reel-data.md": "ac145267602a84973b2f8c76b6ffabad622ee5b4b52ae461c059fe8301a68642",
+    "social-copy.json": "9fefe5249727501d07fe43f6b2c1bfc53c5d6a8a3afe565777fe2824d4f12a37"
+  }
+}

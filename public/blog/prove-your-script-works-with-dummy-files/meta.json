@@ -1,0 +1,31 @@
+{
+  "title": "Prove Your Script Works With Dummy Files",
+  "slug": "prove-your-script-works-with-dummy-files",
+  "description": "Prove that a file script works by running it on made-up inputs. Show the real before and after without exposing customer records, account names, or file paths.",
+  "alt": "Script demonstration using invented test files",
+  "squareCover": true,
+  "date": "2026-12-05",
+  "tags": [
+    "AI Tools",
+    "Workflow"
+  ],
+  "brand": "tech",
+  "ctaLine": "What could you safely show from your own work?",
+  "contentGraphic": {
+    "label": "A safe script demo",
+    "rows": [
+      {
+        "condition": "Before",
+        "action": "Create invented test files"
+      },
+      {
+        "condition": "Run",
+        "action": "Use the test folder only"
+      },
+      {
+        "condition": "After",
+        "action": "Show actual output names"
+      }
+    ]
+  }
+}

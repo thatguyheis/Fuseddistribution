@@ -1,0 +1,13 @@
+{
+  "topic": "Shrink a Reel Without Starting Over",
+  "researchedAt": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ffmpeg.org/ffmpeg.html",
+      "title": "FFmpeg documentation",
+      "claim": "FFmpeg describes transcoding media streams to a different encoding.",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "scopeNote": "The reel uses a single controlled example. Stock photos illustrate the workflow and are not evidence."
+}

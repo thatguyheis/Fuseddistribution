@@ -1,0 +1,31 @@
+{
+  "title": "Make Your Overnight Job Leave a Receipt",
+  "slug": "make-overnight-jobs-leave-a-receipt",
+  "description": "Check the exact files an overnight job should produce and leave a receipt that shows what exists, what passed, and what needs another try the next morning.",
+  "alt": "Overnight job output and receipt checklist",
+  "squareCover": true,
+  "date": "2026-12-05",
+  "tags": [
+    "AI Tools",
+    "Workflow"
+  ],
+  "brand": "tech",
+  "ctaLine": "What would you want to see in the morning?",
+  "contentGraphic": {
+    "label": "Output check",
+    "rows": [
+      {
+        "condition": "Expected output",
+        "action": "Name the exact file"
+      },
+      {
+        "condition": "Process result",
+        "action": "Record the exit status"
+      },
+      {
+        "condition": "File result",
+        "action": "Check existence and size"
+      }
+    ]
+  }
+}

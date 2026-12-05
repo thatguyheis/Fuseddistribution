@@ -1,0 +1,170 @@
+{
+  "slug": "check-reel-captions-with-the-sound-off",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "Sentinel_4b6b5cc1e85081918b10af106cede03c",
+    "publicationRequest": "Sentinel_674c44bc2d1481918ee6d48ae4686e85"
+  },
+  "sha256": "6391ff591e50ce682c1aa1b685d4251194e71f465dc28a5c7e02d47b28fb2f30",
+  "bytes": 5679477,
+  "seconds": 45.27,
+  "scriptSha256": "226cfd39e09b785f3be21afb8dd253aeda0e496ff0cd11fdb3fdf15d9744cb57",
+  "narration": [
+    "Does your reel still make sense with the sound off?",
+    "Open the finished video at phone size, not the big preview in your editor.",
+    "Mute it and pause where a new idea starts. Can you follow the point?",
+    "Small type over a busy image can disappear even when it looked fine on a big screen.",
+    "Try a darker backing and fewer words, with room above the app controls.",
+    "Pause on the closing question. Make sure the full line fits on screen.",
+    "Scrub between two scenes. The new caption should replace the old one cleanly.",
+    "Turn sound back on and make sure the words match what you actually hear.",
+    "Which part of your reel is hardest to read? Comment GROW."
+  ],
+  "approvedHook": "Does your reel still make sense with the sound off?",
+  "approvedCta": "Which part of your reel is hardest to read? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "2fa31094d0b7f40ca7a976f975f1429f5e339b567f7516aa56bc7229331dc5b8",
+  "visualReview": {
+    "sha256": "6391ff591e50ce682c1aa1b685d4251194e71f465dc28a5c7e02d47b28fb2f30",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "checkedFrames": [
+      {
+        "timeSeconds": 0,
+        "captionBandMeanAbsolutePixelError": 0.488
+      },
+      {
+        "timeSeconds": 1.9333333333333333,
+        "captionBandMeanAbsolutePixelError": 0.689
+      },
+      {
+        "timeSeconds": 5.7,
+        "captionBandMeanAbsolutePixelError": 0.845
+      },
+      {
+        "timeSeconds": 10.366666666666667,
+        "captionBandMeanAbsolutePixelError": 0.589
+      },
+      {
+        "timeSeconds": 15.633333333333333,
+        "captionBandMeanAbsolutePixelError": 0.998
+      },
+      {
+        "timeSeconds": 16,
+        "captionBandMeanAbsolutePixelError": 1.019
+      },
+      {
+        "timeSeconds": 16.5,
+        "captionBandMeanAbsolutePixelError": 0.991
+      },
+      {
+        "timeSeconds": 17,
+        "captionBandMeanAbsolutePixelError": 0.982
+      },
+      {
+        "timeSeconds": 17.5,
+        "captionBandMeanAbsolutePixelError": 0.919
+      },
+      {
+        "timeSeconds": 18,
+        "captionBandMeanAbsolutePixelError": 0.531
+      },
+      {
+        "timeSeconds": 20.7,
+        "captionBandMeanAbsolutePixelError": 1.101
+      },
+      {
+        "timeSeconds": 25.566666666666666,
+        "captionBandMeanAbsolutePixelError": 1.153
+      },
+      {
+        "timeSeconds": 31.0,
+        "captionBandMeanAbsolutePixelError": 0.859
+      },
+      {
+        "timeSeconds": 36.03333333333333,
+        "captionBandMeanAbsolutePixelError": 0.64
+      },
+      {
+        "timeSeconds": 42.2,
+        "captionBandMeanAbsolutePixelError": 0.95
+      },
+      {
+        "timeSeconds": 43.96666666666667,
+        "captionBandMeanAbsolutePixelError": 0.892
+      }
+    ]
+  },
+  "speech": [
+    {
+      "expected": "Does your reel still make sense with the sound off?",
+      "heard": "Does your reel still make sense with the sound off?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Open the finished video at phone size, not the big preview in your editor.",
+      "heard": "Open the finished video at phone size, not the big preview in your edit",
+      "score": 0.9828,
+      "issues": []
+    },
+    {
+      "expected": "Mute it and pause where a new idea starts. Can you follow the point?",
+      "heard": "Mute it and pause where a new idea starts can you follow the point?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Small type over a busy image can disappear even when it looked fine on a big screen.",
+      "heard": "Small type over a busy image can disappear even when it looked fine on a big screen.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Try a darker backing and fewer words, with room above the app controls.",
+      "heard": "Try a darker backing and fewer words, with room above the app control.",
+      "score": 0.9912,
+      "issues": []
+    },
+    {
+      "expected": "Pause on the closing question. Make sure the full line fits on screen.",
+      "heard": "Pause on the closing question. Make sure the full line fits on screen.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Scrub between two scenes. The new caption should replace the old one cleanly.",
+      "heard": "Scrub between two scenes. The new caption should replace the old one cleanly.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Turn sound back on and make sure the words match what you actually hear.",
+      "heard": "turn sound back on, and make sure the words match what you actually...",
+      "score": 0.9643,
+      "issues": []
+    },
+    {
+      "expected": "Which part of your reel is hardest to read? Comment GROW.",
+      "heard": "Which part of your reel is hardest to read? Comment, grow.",
+      "score": 1.0,
+      "issues": []
+    }
+  ]
+}

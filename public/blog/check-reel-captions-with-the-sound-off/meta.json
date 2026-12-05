@@ -1,0 +1,31 @@
+{
+  "title": "Check Reel Captions With the Sound Off",
+  "slug": "check-reel-captions-with-the-sound-off",
+  "description": "Watch your reel on mute at phone size. Check contrast, caption timing, and placement, then compare the final exported captions with the spoken words.",
+  "alt": "Opening frame about reviewing reel captions",
+  "squareCover": true,
+  "date": "2026-12-05",
+  "tags": [
+    "AI Tools",
+    "Workflow"
+  ],
+  "brand": "tech",
+  "ctaLine": "Which part of your reel is hardest to read?",
+  "contentGraphic": {
+    "label": "Caption review checks",
+    "rows": [
+      {
+        "condition": "Mute",
+        "action": "Read the first line"
+      },
+      {
+        "condition": "Pause",
+        "action": "Check contrast and placement"
+      },
+      {
+        "condition": "Listen",
+        "action": "Compare text with audio"
+      }
+    ]
+  }
+}

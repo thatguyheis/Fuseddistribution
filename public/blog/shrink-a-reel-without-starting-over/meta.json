@@ -1,0 +1,31 @@
+{
+  "title": "Shrink a Reel Without Starting Over",
+  "slug": "shrink-a-reel-without-starting-over",
+  "description": "Make a smaller delivery copy of a finished reel without cutting footage. Check the file size, playback, duration, and captions before sending the new copy.",
+  "alt": "Opening frame about shrinking a reel",
+  "squareCover": true,
+  "date": "2026-12-05",
+  "tags": [
+    "AI Tools",
+    "Workflow"
+  ],
+  "brand": "tech",
+  "ctaLine": "Where does your video usually get stuck?",
+  "contentGraphic": {
+    "label": "Delivery copy checks",
+    "rows": [
+      {
+        "condition": "Master",
+        "action": "Keep the original"
+      },
+      {
+        "condition": "Copy",
+        "action": "Encode for the limit"
+      },
+      {
+        "condition": "Review",
+        "action": "Compare duration and playback"
+      }
+    ]
+  }
+}

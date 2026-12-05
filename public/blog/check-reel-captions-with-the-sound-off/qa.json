@@ -1,0 +1,22 @@
+{
+  "slug": "check-reel-captions-with-the-sound-off",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-05T21:13:12.840Z",
+  "review_notes": [
+    "Reviewed the four approved drafts against the teaching examples, source and photo credit links, exact release media, and inspected frame-zero cover images. The published cover uses the approved export’s opening frame."
+  ],
+  "artifactSha256": {
+    "verified.md": "5ecb23aefd1e919e40e3e758c0a1a3090f28783c4b88cec0f52ae32a3d2630f0",
+    "index.html": "76b1e8a9de92ad477f691981cf7907162178641509b9d8c3fd1bd43f3ed406d2",
+    "meta.json": "e2f73d188c15bd853a59d25d477d241185e54d6837a9e9fa41d0cfc8b34b0e8c",
+    "research.json": "72933f92e4f78e8538d803431c3b6a9b0eca9f2ccccb2d417e35bd9edd8c56f7",
+    "hero.jpg": "2fa31094d0b7f40ca7a976f975f1429f5e339b567f7516aa56bc7229331dc5b8",
+    "photo-post.jpg": "0cf97cce77d852960796dced426751fa98df0dea783808a20764b70d55aa2333",
+    "reel-script.md": "226cfd39e09b785f3be21afb8dd253aeda0e496ff0cd11fdb3fdf15d9744cb57",
+    "reel-data.md": "f9a8a491a7adb6e6c1bbab3ef652fe6947be65c72de98b13a1d93ddfcb0e2383",
+    "social-copy.json": "de129abd16be371696425d9fd13402eaede0a59182100d69859560a2834e1cbb"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "topic": "Prove Your Script Works With Dummy Files",
+  "researchedAt": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "title": "Python temporary directory documentation",
+      "claim": "TemporaryDirectory can create a separate directory with automatic cleanup.",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "scopeNote": "The reel uses a single controlled example. Stock photos illustrate the workflow and are not evidence."
+}

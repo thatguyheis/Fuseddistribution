@@ -1,5 +1,61 @@
 [
   {
+    "slug": "check-reel-captions-with-the-sound-off",
+    "title": "Check Reel Captions With the Sound Off",
+    "date": "2026-12-05",
+    "excerpt": "Watch your reel on mute at phone size. Check contrast, caption timing, and placement, then compare the final exported captions with the spoken words.",
+    "tags": [
+      "AI Tools",
+      "Workflow"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/check-reel-captions-with-the-sound-off/hero.jpg",
+    "imageAlt": "Opening frame about reviewing reel captions"
+  },
+  {
+    "slug": "prove-your-script-works-with-dummy-files",
+    "title": "Prove Your Script Works With Dummy Files",
+    "date": "2026-12-05",
+    "excerpt": "Prove that a file script works by running it on made-up inputs. Show the real before and after without exposing customer records, account names, or file paths.",
+    "tags": [
+      "AI Tools",
+      "Workflow"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/prove-your-script-works-with-dummy-files/hero.jpg",
+    "imageAlt": "Script demonstration using invented test files"
+  },
+  {
+    "slug": "shrink-a-reel-without-starting-over",
+    "title": "Shrink a Reel Without Starting Over",
+    "date": "2026-12-05",
+    "excerpt": "Make a smaller delivery copy of a finished reel without cutting footage. Check the file size, playback, duration, and captions before sending the new copy.",
+    "tags": [
+      "AI Tools",
+      "Workflow"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/shrink-a-reel-without-starting-over/hero.jpg",
+    "imageAlt": "Opening frame about shrinking a reel"
+  },
+  {
+    "slug": "make-overnight-jobs-leave-a-receipt",
+    "title": "Make Your Overnight Job Leave a Receipt",
+    "date": "2026-12-05",
+    "excerpt": "Check the exact files an overnight job should produce and leave a receipt that shows what exists, what passed, and what needs another try the next morning.",
+    "tags": [
+      "AI Tools",
+      "Workflow"
+    ],
+    "brand": "tech",
+    "author": "Nick",
+    "image": "/blog/make-overnight-jobs-leave-a-receipt/hero.jpg",
+    "imageAlt": "Overnight job output and receipt checklist"
+  },
+  {
     "slug": "count-with-a-script-not-ai",
     "title": "I Asked Our AI to Count Our Posts. It Said 30. The Answer Was 49.",
     "date": "2026-12-04",

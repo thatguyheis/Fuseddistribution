@@ -1,0 +1,22 @@
+{
+  "slug": "prove-your-script-works-with-dummy-files",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-05T21:13:12.838Z",
+  "review_notes": [
+    "Reviewed the four approved drafts against the teaching examples, source and photo credit links, exact release media, and inspected frame-zero cover images. The published cover uses the approved export’s opening frame."
+  ],
+  "artifactSha256": {
+    "verified.md": "9902281358358d576ac3f1b24c7b4bf8281bdc18e8e068b8e4d6234450bd8487",
+    "index.html": "a0440428592ef732f7fd57d2e4d834c585c90a23ad0139160609ffdc89581618",
+    "meta.json": "13179e0d07c945516fa56b0a0748850da8a967c49218b92e73f82c5589d9fa18",
+    "research.json": "0eba059deb2c4e905bce8eb11f2ad7089e137fc9ce89aa127bedcee3ff7b9fd5",
+    "hero.jpg": "72a6b10f474edaa8a13d01fb39a96732fb796567821fd6fad7dd20c74ba2fcfe",
+    "photo-post.jpg": "9aacdfe2aa7afa2424025e3abf58bc1adbb3637f63453a4748fcda62b80df33e",
+    "reel-script.md": "5604e6d7e2fad983c35340ef8122116de98ae25de28a2feb71de5ae958915f51",
+    "reel-data.md": "ac656e8e18d672563a620e2a5aab195b5886f63eb7d7d1e0601ba9f225df028d",
+    "social-copy.json": "4ebeb45f1fe4bb16938338bba25354eaf031b38f74294dfe509d8d1f25459e92"
+  }
+}
