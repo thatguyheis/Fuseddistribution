@@ -236,3 +236,18 @@ test("workflow update checks client identity, version and archive integrity on e
   db.exec("UPDATE clients SET paid=0 WHERE id='c1994'");
   assert.equal((await get(tokens.coin)).status, 403);
 });
+
+test("TikTok channel: default schedules to Instagram, Facebook and TikTok with no YouTube title", async () => {
+  const state = setup();
+  const live = { instagram: channels.instagram, facebook: channels.facebook, tiktok: "e".repeat(24) };
+  state.env.PUBLISH_PROFILE_C1994 = JSON.stringify({ ...profile, channels: live });
+  const ticket = await uploaded(state);
+  const first = await call(state.env, "schedule_post", { video_id: ticket.video_id, caption: "Lot 98", due_at: soon(60) });
+  assert.equal(first.error, undefined, first.error);
+  assert.deepEqual(first.posts.map(post => [post.service, post.status]), [["instagram", "scheduled"], ["facebook", "scheduled"], ["tiktok", "scheduled"]]);
+  const creates = state.buffer.calls.filter(entry => entry.query.includes("createPost")).map(entry => entry.variables.input);
+  assert.equal(creates[2].channelId, live.tiktok);
+  assert.equal(creates[2].metadata, undefined);
+  assert.equal(creates[2].schedulingType, "automatic");
+  assert.match((await call(state.env, "schedule_post", { video_id: ticket.video_id, caption: "x", channels: ["youtube"], due_at: soon(60) })).error, /Channel not connected: youtube/);
+});

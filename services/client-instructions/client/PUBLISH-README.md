@@ -1,6 +1,6 @@
 # Video publishing through the Fused MCP server
 
-This lets your AI agent (Claude Code or Codex CLI) upload a finished MP4 and schedule it to your own Buffer channels: YouTube, Instagram and Facebook. Posts go straight into your Buffer queue. Nobody reviews them first, so check the video and caption before you schedule.
+This lets your AI agent (Claude Code or Codex CLI) upload a finished MP4 and schedule it to your own Buffer channels: Instagram, Facebook and TikTok (YouTube only if it is connected in Buffer; it is not connected now, so post YouTube by hand). Posts go straight into your Buffer queue. Nobody reviews them first, so check the video and caption before you schedule.
 
 ## Setup (one time)
 
@@ -34,13 +34,13 @@ This lets your AI agent (Claude Code or Codex CLI) upload a finished MP4 and sch
 
 Just ask the agent in plain words, for example:
 
-> Upload ~/Videos/lot-12.mp4 with fused_publish and schedule it to YouTube, Instagram and Facebook for tomorrow at 5:30 pm Pacific. Caption: "1921 Morgan dollar. Lot 12 is open for bidding. https://auctions.coinssince1994.com". YouTube title: "1921 Morgan Dollar | Lot 12".
+> Upload ~/Videos/lot-12.mp4 with fused_publish and schedule it to Instagram, Facebook and TikTok for tomorrow at 5:30 pm Pacific. Caption: "Have you ever found a Morgan dollar?\n\nThese auctions are taking bids now, and the auction goes live on December 9th."
 
 What the agent does:
 
 1. `create_video_upload` with the file name, size and SHA-256. It gets back a one time upload link and a ready `curl` command.
 2. Runs the `curl` command to send the MP4.
-3. `schedule_post` with the video ID, caption, YouTube title, channels and time.
+3. `schedule_post` with the video ID, caption, channels and time. Leave channels out to post to every connected channel (Instagram, Facebook, TikTok). TikTok posts automatically.
 4. `get_post_status` later to confirm each post was sent and get the live link.
 
 ## Limits
@@ -55,7 +55,7 @@ What the agent does:
 | Buffer queue | 10 pending posts per channel. If a channel is full nothing is scheduled |
 | Daily use | 20 uploads and 30 posts per day |
 | Caption | 2,200 characters maximum, same text on every channel |
-| YouTube title | 100 characters maximum, required for YouTube |
+| YouTube title | 100 characters maximum, required only if YouTube is connected and chosen |
 
 Notes:
 

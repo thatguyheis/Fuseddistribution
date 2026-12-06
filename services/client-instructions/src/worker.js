@@ -115,7 +115,7 @@ function server(request, env, requestId, client) {
       (args, current) => createUpload(args, current, env, origin));
     publishTool("list_videos", "List your uploaded videos that have not expired, with their status and any scheduled posts.", z.strictObject({}),
       (args, current) => listVideos(current, env));
-    publishTool("schedule_post", "Step 2. Schedule an uploaded video to your Buffer channels (youtube, instagram, facebook) at due_at. Posts go to the Buffer queue with no further review. Safe to retry: a channel already scheduled for this video is never posted twice.", ScheduleSchema,
+    publishTool("schedule_post", "Step 2. Schedule an uploaded video to your Buffer channels (instagram, facebook, tiktok; youtube only if connected) at due_at. Posts go to the Buffer queue with no further review. Safe to retry: a channel already scheduled for this video is never posted twice.", ScheduleSchema,
       (args, current) => schedulePost(args, current, env, () => authorize(request, env)));
     publishTool("get_post_status", "Check a post created by schedule_post: scheduled, sent or error, with the live link once sent.", StatusSchema,
       (args, current) => postStatus(args, current, env));

@@ -11,7 +11,7 @@ const MIN_LEAD_MS = 15 * 60_000;
 const EXPIRY_MARGIN_MS = 60 * 60_000;
 const DAILY_LIMITS = { upload: 20, post: 30 };
 const BUFFER_API = "https://api.buffer.com";
-const SERVICES = ["youtube", "instagram", "facebook"];
+const SERVICES = ["youtube", "instagram", "facebook", "tiktok"];
 const VIDEO_ID = /^[a-z0-9]{2,16}-up-[a-f0-9]{12}$/;
 const POST_FIELDS = "id status dueAt channelId assets { id mimeType source }";
 
@@ -22,6 +22,7 @@ const ProfileSchema = z.strictObject({
     youtube: z.string().regex(/^[a-f0-9]{24}$/).optional(),
     instagram: z.string().regex(/^[a-f0-9]{24}$/).optional(),
     facebook: z.string().regex(/^[a-f0-9]{24}$/).optional(),
+    tiktok: z.string().regex(/^[a-f0-9]{24}$/).optional(),
   }),
   maxPending: z.number().int().min(1).max(2000).default(10),
 });
@@ -35,7 +36,7 @@ export const ScheduleSchema = z.strictObject({
   video_id: z.string().regex(VIDEO_ID),
   caption: z.string().trim().min(1).max(2200).describe("Post text for every chosen channel."),
   youtube_title: z.string().trim().min(1).max(100).optional().describe("Required when youtube is one of the channels."),
-  channels: z.array(z.enum(SERVICES)).min(1).max(3).optional().describe("Defaults to every connected channel."),
+  channels: z.array(z.enum(SERVICES)).min(1).max(4).optional().describe("Defaults to every connected channel."),
   due_at: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:\d{2})$/).describe("Publish time with offset, for example 2026-11-17T17:30:00-08:00. At least 15 minutes ahead and before the video expires."),
 });
 export const StatusSchema = z.strictObject({ post_id: z.string().regex(/^[a-f0-9]{24}$/) });
@@ -149,7 +150,9 @@ export async function listVideos(client, env) {
 function metadataFor(service, title) {
   if (service === "youtube") return { youtube: { title, categoryId: "27", privacy: "public", madeForKids: false, notifySubscribers: true, embeddable: true, license: "youtube" } };
   if (service === "instagram") return { instagram: { type: "reel", shouldShareToFeed: true } };
-  return { facebook: { type: "reel" } };
+  if (service === "facebook") return { facebook: { type: "reel" } };
+  // TikTok: no metadata; Buffer posts it automatically (same as the operator tool c1994_buffer.mjs).
+  return undefined;
 }
 
 export async function schedulePost(raw, client, env, recheck) {
