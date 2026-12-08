@@ -90,3 +90,6 @@ Currently, 83% of marketers say that video marketing is important, and 66% say t
 
 Read next: [Evergreen Content Ideas For Small Business Website](/blog/evergreen-content-ideas-for-small-business-website/)
 
+## Companion video credits
+
+Background photography: [Natalia S on Pexels](https://www.pexels.com/photo/a-black-and-white-calendar-with-a-pen-on-top-28353121/), [Mizuno K on Pexels](https://www.pexels.com/photo/vertical-shot-of-an-office-desk-with-pens-and-sticky-notes-12899094/), [Mikhail Nilov on Pexels](https://www.pexels.com/photo/man-holding-small-box-with-food-6969883/), [PNW Production on Pexels](https://www.pexels.com/photo/pencil-on-white-paper-8250866/), [Tima Miroshnichenko on Pexels](https://www.pexels.com/photo/document-on-top-of-a-box-6169580/), [Mikhail Nilov on Pexels](https://www.pexels.com/photo/a-person-holding-a-pen-and-a-document-8730901/), [Kampus Production on Pexels](https://www.pexels.com/photo/close-up-of-person-packing-an-order-into-a-cardboard-box-7857523/), [MART PRODUCTION on Pexels](https://www.pexels.com/photo/a-person-typing-on-a-laptop-7679690/), [Ron Lach on Pexels](https://www.pexels.com/photo/person-holding-white-paper-on-brown-table-7969736/), [Gül Işık on Pexels](https://www.pexels.com/photo/modern-office-supplies-shelf-in-london-29219839/).
