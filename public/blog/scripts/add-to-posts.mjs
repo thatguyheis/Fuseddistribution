@@ -24,7 +24,7 @@ if (excerpt.length > 160) excerpt = excerpt.slice(0, 157).replace(/\s+\S*$/, "")
 
 const entry = {
   slug, title: meta.title, date: meta.date, excerpt,
-  tags: meta.tags || [], brand: meta.brand || "tech", author: "Nick",
+  tags: meta.tags || [], brand: meta.brand || "tech", author: "Nick Hughes",
   image: `/blog/${slug}/hero.jpg`, imageAlt: meta.alt || meta.title,
 };
 const existingIndex = posts.findIndex((post) => post.slug === slug);

@@ -75,6 +75,7 @@ for (const k of required) {
 if (meta.slug !== slug) console.error(`warn: meta.slug "${meta.slug}" != --slug "${slug}"`);
 if (!["silver", "tech"].includes(meta.brand)) { console.error(`error: brand must be silver|tech`); process.exit(1); }
 const [tag1, tag2] = meta.tags;
+const nofollowLinks = new Set(Array.isArray(meta.nofollowLinks) ? meta.nofollowLinks : []);
 
 // ── helpers ───────────────────────────────────────────────────────────────
 const esc = (s) => String(s)
@@ -105,7 +106,8 @@ function inline(text) {
   t = t.replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>");
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
     const safeUrl = safeMarkdownUrl(url);
-    return safeUrl ? `<a href="${esc(safeUrl)}">${txt}</a>` : txt;
+    const rel = nofollowLinks.has(safeUrl) ? ' rel="nofollow"' : '';
+    return safeUrl ? `<a href="${esc(safeUrl)}"${rel}>${txt}</a>` : txt;
   });
   return t;
 }
@@ -511,6 +513,7 @@ ${CSS}
           <h1>${esc(d.title)}</h1>
 
           <div class="article-meta">
+            <span class="article-byline">Written by <a href="/about/" rel="author">Nick Hughes</a></span>
             <time datetime="${d.date}">${esc(d.humanDate)}</time>
             <span class="pill">${esc(d.tag1)}</span>
             <span class="pill">${esc(d.tag2)}</span>

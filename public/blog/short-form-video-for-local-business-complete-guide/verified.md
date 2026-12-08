@@ -28,6 +28,8 @@ Let’s brainstorm some specific content ideas that will resonate with your loca
 * **Behind-the-Scenes Content:** Give your audience a peek behind the curtain. A local brewery could film the brewing process.
 * **Local Events & Promotions:** Promote upcoming events or special offers. A local bookstore could announce a book signing.
 
+Restaurants and cafes short on filming time can also use AI video, and [this guide shows how restaurants are using it in 2026](https://www.flowjam.com/blog/ai-video-for-restaurants-2026).
+
 ## Content Ideas Specific to Local Businesses - Part 2
 
 Now, let’s expand on those ideas and add some more creative concepts. For more on this, see [How Often Should a Small Business Blog?](/blog/how-often-should-a-small-business-blog/).

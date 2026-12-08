@@ -9,7 +9,7 @@
       "Workflow"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/check-reel-captions-with-the-sound-off/hero.jpg",
     "imageAlt": "Opening frame about reviewing reel captions"
   },
@@ -23,7 +23,7 @@
       "Workflow"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/prove-your-script-works-with-dummy-files/hero.jpg",
     "imageAlt": "Script demonstration using invented test files"
   },
@@ -37,7 +37,7 @@
       "Workflow"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/shrink-a-reel-without-starting-over/hero.jpg",
     "imageAlt": "Opening frame about shrinking a reel"
   },
@@ -51,7 +51,7 @@
       "Workflow"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/make-overnight-jobs-leave-a-receipt/hero.jpg",
     "imageAlt": "Overnight job output and receipt checklist"
   },
@@ -66,7 +66,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/count-with-a-script-not-ai/hero.jpg",
     "imageAlt": "Three answers from our local AI saying 30 posts, next to a script's answer of 49 posts and 12 days with no post"
   },
@@ -81,7 +81,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/check-the-login-before-the-ai-job/hero.jpg",
     "imageAlt": "The job log for December 1 showing a start at 21:00:04 and an end at 21:00:18, fourteen seconds later"
   },
@@ -96,7 +96,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/employee-vs-ai-turn-notes-into-an-sop/hero.jpg",
     "imageAlt": "Pickup note alongside written operating procedure"
   },
@@ -111,7 +111,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/check-ai-draft-against-your-facts/hero.jpg",
     "imageAlt": "Draft announcement beside confirmed fact sheet"
   },
@@ -126,7 +126,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/check-ai-voice-against-the-script/hero.jpg",
     "imageAlt": "Script line next to the transcript of an AI voice take, with seven extra words the checker heard highlighted in red"
   },
@@ -141,7 +141,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/test-the-time-limit-on-your-ai-job/hero.jpg",
     "imageAlt": "Seven nights of start and end times from our nightly AI job, with two runs that went far past the five hour limit marked in red"
   },
@@ -156,7 +156,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-meeting-notes-that-are-useful/hero.jpg",
     "imageAlt": "Our AI's reply listing decisions and action items with owners, due dates and a quote from the meeting under each line"
   },
@@ -171,7 +171,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/write-down-every-ai-mistake-for-a-week/hero.jpg",
     "imageAlt": "Our AI mistake log for November 23 to 28 with six rows, two of them marked as the same repeated mistake"
   },
@@ -186,7 +186,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-ai-vs-cloud-ai/hero.jpg",
     "imageAlt": "Network connections of our local AI server during a request, showing only a connection from the Mac to itself"
   },
@@ -201,7 +201,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/swap-the-names-before-you-paste-into-ai/hero.jpg",
     "imageAlt": "AI reply that says Please call us at [Phone], where [Phone] stands for the customer's own number"
   },
@@ -216,7 +216,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/are-you-sure-flips-the-ai-answer/hero.jpg",
     "imageAlt": "Saved conversation where the local AI answers 372, then says Yes, I am sure and gives 408"
   },
@@ -231,7 +231,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/your-ai-doesnt-know-what-day-it-is/hero.jpg",
     "imageAlt": "Local AI reply saying it has no access to the current date, next to the FFmpeg 9.1 release listing"
   },
@@ -246,7 +246,7 @@
       "SOPs"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/the-automation-that-failed-quietly/hero.jpg",
     "imageAlt": "Git log of 16 commits that never reached GitHub, July 14 to July 17"
   },
@@ -261,7 +261,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-invented-a-statistic/hero.jpg",
     "imageAlt": "AI draft line crediting a study by Qualtrics with 86 percent, circled in red"
   },
@@ -276,7 +276,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-graded-its-own-work-wrong-article/hero.jpg",
     "imageAlt": "Archived page with the citations URL but an older post's title"
   },
@@ -291,7 +291,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-same-price-four-times-wrong-every-time/hero.jpg",
     "imageAlt": "Four AI runs showing the same wrong total of 190 dollars"
   },
@@ -306,7 +306,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-one-example-matches-your-format/hero.jpg",
     "imageAlt": "AI output with three options compared with the final one line ledger entry"
   },
@@ -321,7 +321,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/automate-it-means-a-list-of-steps/hero.jpg",
     "imageAlt": "Six step list for an estimate request marked rule, pattern, copy and judgment"
   },
@@ -336,7 +336,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-citations-check-source-supports-claim/hero.jpg",
     "imageAlt": "RFC 8259 section 4 passage about duplicate names in JSON objects"
   },
@@ -351,7 +351,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-document-hidden-instructions-prompt-injection/hero.jpg",
     "imageAlt": "OWASP 2026 Top 10 list with LLM01 Prompt Injection first"
   },
@@ -366,7 +366,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/shorter-ai-prompts-master-sop-task-brief/hero.jpg",
     "imageAlt": "Six rule estimate desk SOP with three rules highlighted for one reply"
   },
@@ -381,7 +381,7 @@
       "Whisper"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/whisper-correct-words-late-captions/hero.jpg",
     "imageAlt": "Original and delayed caption tracks compared"
   },
@@ -396,7 +396,7 @@
       "Business Process"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/summarize-your-own-document-with-ai/hero.jpg",
     "imageAlt": "Safe document summary review workflow graphic"
   },
@@ -411,7 +411,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/side-by-side-one-number-small-business-should-check-weekly/hero.jpg",
     "imageAlt": "Lead and customer cost comparison worksheet"
   },
@@ -426,7 +426,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/protect-google-workspace-business-email-with-spf-dkim-dmarc/hero.jpg",
     "imageAlt": "Email authentication setup flow for Workspace"
   },
@@ -441,7 +441,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/myth-check-one-number-small-business-should-check-weekly/hero.jpg",
     "imageAlt": "Customer acquisition cost fictional comparison table"
   },
@@ -456,7 +456,7 @@
       "Business Process"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/draft-a-customer-email-with-ai-and-review-before-sending/hero.jpg",
     "imageAlt": "A person reviews a customer email"
   },
@@ -471,7 +471,7 @@
       "Video Production"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/checking-names-and-numbers-in-whisper-transcripts/hero.jpg",
     "imageAlt": "Whisper transcript names and numbers checklist"
   },
@@ -486,7 +486,7 @@
       "Marketing"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/business-networking-retention-v2/hero.jpg",
     "imageAlt": "Illustrated small business connection network graphic"
   },
@@ -500,7 +500,7 @@
       "Automation"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-answer-json-validation-before-automation/hero.jpg",
     "imageAlt": "Four synthetic contact records checked locally"
   },
@@ -515,7 +515,7 @@
       "AI Tools"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/deleting-a-leaked-api-key-does-not-revoke-it/hero.jpg",
     "imageAlt": "Dummy credential removal and revocation simulation"
   },
@@ -529,7 +529,7 @@
       "Automation"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-quote-unit-price-versus-carton-price/hero.jpg",
     "imageAlt": "Synthetic quote compares item and carton"
   },
@@ -544,7 +544,7 @@
       "AI Tools"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/github-secrets-workflow-code-access/hero.jpg",
     "imageAlt": "GitHub workflow checks permissions and actions"
   },
@@ -559,7 +559,7 @@
       "AI Tools"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/nextjs-env-file-public-browser-variables/hero.jpg",
     "imageAlt": "Next.js build compares browser environment markers"
   },
@@ -574,7 +574,7 @@
       "Automation"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ffprobe-check-mp4-container-video-audio/hero.jpg",
     "imageAlt": "Measured video properties from ffprobe output"
   },
@@ -589,7 +589,7 @@
       "Automation"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/chatterbox-reuse-audio-check-inputs/hero.jpg",
     "imageAlt": "Chatterbox narration cache verifies matching inputs"
   },
@@ -604,7 +604,7 @@
       "Automation"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/python-find-missing-approval-file/hero.jpg",
     "imageAlt": "Python checks five required production files"
   },
@@ -619,7 +619,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/connect-your-reel-ending-to-its-opening-promise/hero.jpg",
     "imageAlt": "Reel promise connected to final action"
   },
@@ -634,7 +634,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/give-ai-a-video-brief-before-asking-for-a-script/hero.jpg",
     "imageAlt": "AI video brief with clear instructions"
   },
@@ -649,7 +649,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/test-your-ai-reel-with-the-sound-off/hero.jpg",
     "imageAlt": "Silent video review with readable captions"
   },
@@ -664,7 +664,7 @@
       "Storytelling"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-video-scene-changes-should-move-the-story-forward/hero.jpg",
     "imageAlt": "Decorative versus meaningful video scene changes"
   },
@@ -679,7 +679,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-ai-video-works-better-with-story-structure/hero.jpg",
     "imageAlt": "Clear story structure for AI video"
   },
@@ -694,7 +694,7 @@
       "Business Process"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/write-a-useful-ai-prompt-for-one-small-business-task/hero.jpg",
     "imageAlt": "Diagram outlining one useful AI prompt"
   },
@@ -709,7 +709,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/schedule-ai-tasks-to-follow-your-sop/hero.jpg",
     "imageAlt": "Schedule AI tasks with SOP rules"
   },
@@ -724,7 +724,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-is-an-sop-and-why-ai-needs-one/hero.jpg",
     "imageAlt": "AI teams following one shared SOP"
   },
@@ -739,7 +739,7 @@
       "Business Process"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/where-to-start-with-ai-low-cost-sop/hero.jpg",
     "imageAlt": "Start AI with a simple SOP"
   },
@@ -754,7 +754,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/move-personal-gmail-to-google-workspace-business-email/hero.jpg",
     "imageAlt": "Personal Gmail account transition paths graphic"
   },
@@ -769,7 +769,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-workspace-custom-domain-email-for-small-business/hero.jpg",
     "imageAlt": "Gmail custom domain setup flow graphic"
   },
@@ -784,7 +784,7 @@
       "Productivity"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-workspace-small-business-connected-workflow/hero.jpg",
     "imageAlt": "Google Workspace connected business workflow diagram"
   },
@@ -799,7 +799,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/verify-a-buffer-post-after-scheduling-it/hero.jpg",
     "imageAlt": "Illustrative Buffer post verification workflow diagram"
   },
@@ -814,7 +814,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/using-remotion-to-make-a-business-reel/hero.jpg",
     "imageAlt": "Remotion reusable business reel workflow graphic"
   },
@@ -829,7 +829,7 @@
       "Small Business"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/using-chatterbox-for-business-voiceovers/hero.jpg",
     "imageAlt": "Chatterbox business voiceover workflow guide graphic"
   },
@@ -843,7 +843,7 @@
       "Marketing"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/calculate-customer-acquisition-cost-weekly-step-by-step/hero.jpg",
     "imageAlt": "Owner calculates customer costs on worksheet"
   },
@@ -857,7 +857,7 @@
       "AI Video"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-reels-for-beginners-part-1/hero.jpg",
     "imageAlt": "A small business owner organizes real work clips into an AI reel plan"
   },
@@ -871,7 +871,7 @@
       "AI Video"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-reels-workflow-part-2/hero.jpg",
     "imageAlt": "A small business video workflow from raw footage to review and publishing"
   },
@@ -885,7 +885,7 @@
       "Marketing"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/the-one-number-small-business-should-check-weekly/hero.jpg",
     "imageAlt": "Small owner checks weekly customer costs"
   },
@@ -900,7 +900,7 @@
       "Marketing"
     ],
     "brand": "tech",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/business-networking-that-creates-opportunities/photo-post.jpg",
     "imageAlt": "Small business owners connecting over a conversation"
   },
@@ -915,7 +915,7 @@
       "1909 lincoln cent"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/1909-lincoln-cent-first-presidential-circulating-coin/hero.jpg",
     "imageAlt": "1909 VDB Lincoln cent obverse and"
   },
@@ -930,7 +930,7 @@
       "columbian exposition first"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/columbian-exposition-first-commemorative-half/hero.jpg",
     "imageAlt": "1892 Columbian proof half dollar, obverse"
   },
@@ -945,7 +945,7 @@
       "2021 american eagle"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/2021-american-eagle-silver-redesign/hero.jpg",
     "imageAlt": "2021 American Eagle designer set obverses"
   },
@@ -960,7 +960,7 @@
       "carver washington half"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/carver-washington-half-dollar-two-educators/hero.jpg",
     "imageAlt": "Carver-Washington half dollar obverse coin image"
   },
@@ -975,7 +975,7 @@
       "kennedy half dollar"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/kennedy-half-dollar-memorial-and-metal/hero.jpg",
     "imageAlt": "Kennedy half dollar obverse, owner photo"
   },
@@ -990,7 +990,7 @@
       "Silver Eagles"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/walking-liberty-half-dollar-silver-eagle/hero.jpg",
     "imageAlt": "Walking Liberty on two silver coins"
   },
@@ -1005,7 +1005,7 @@
       "Silver dollar hoards"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-dollar-roll-hoards-hidden-gems/hero.jpg",
     "imageAlt": "Wrapped Morgan silver dollar hoard sample"
   },
@@ -1020,7 +1020,7 @@
       "Commemorative coins"
     ],
     "brand": "silver",
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/fort-vancouver-centennial-half-dollar/hero.jpg",
     "imageAlt": "Fort Vancouver commemorative half dollar reverse"
   },
@@ -1033,7 +1033,7 @@
       "Coin history",
       "Silver dollars"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/peace-dollar-history-and-symbolism/hero.jpg",
     "imageAlt": "Historic silver dollar and explanatory timeline",
     "brand": "silver"
@@ -1047,7 +1047,7 @@
       "Coin history",
       "Silver dollars"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/pittman-act-silver-dollar-melting/hero.jpg",
     "imageAlt": "Historic silver dollar and explanatory timeline",
     "brand": "silver"
@@ -1062,7 +1062,7 @@
       "Morgan dollars",
       "New Orleans"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/morgan-dollar-o-mint-mark-new-orleans/hero.jpg",
     "imageAlt": "Morgan dollar shows New Orleans history",
     "brand": "silver"
@@ -1076,7 +1076,7 @@
       "AI Workflows",
       "Review Process"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/creating-an-approval-log-for-ai-assisted-work/hero.jpg",
     "imageAlt": "AI approval workflow decision record graphic"
   },
@@ -1089,7 +1089,7 @@
       "Coin Production",
       "Collecting"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-happens-during-coin-quality-control/hero.jpg",
     "imageAlt": "Coin inspected under a magnifying glass",
     "brand": "silver"
@@ -1103,7 +1103,7 @@
       "Silver Supply",
       "Mining"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-silver-mine-supply-includes-byproduct-production/hero.jpg",
     "imageAlt": "Silver concentrate recovered alongside base metals",
     "brand": "silver"
@@ -1117,7 +1117,7 @@
       "Website Content",
       "Content Management"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/retiring-outdated-website-content-with-a-clear-plan/hero.jpg",
     "imageAlt": "Outdated content branches into three choices"
   },
@@ -1130,7 +1130,7 @@
       "AI Workflows",
       "Customer Support"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/comparing-an-ai-draft-with-the-original-customer-reques/hero.jpg",
     "imageAlt": "Customer request and AI reply reviewed"
   },
@@ -1143,7 +1143,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/from-artist-sketch-to-finished-coin-design/hero.jpg",
     "imageAlt": "Artist sketch progresses toward finished coin",
     "brand": "silver"
@@ -1157,7 +1157,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-recycling-from-industrial-scrap-explained/hero.jpg",
     "imageAlt": "Scrap collection separates from recovered silver",
     "brand": "silver"
@@ -1171,7 +1171,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/building-a-glossary-customers-can-actually-use/hero.jpg",
     "imageAlt": "Customer question connects with glossary definition"
   },
@@ -1184,7 +1184,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/deciding-when-an-ai-workflow-needs-human-review/hero.jpg",
     "imageAlt": "AI workflow branches toward human review"
   },
@@ -1197,7 +1197,7 @@
       "Coin Design",
       "Learning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-relief-changes-the-appearance-of-a-coin/hero.jpg",
     "imageAlt": "Coin relief rises above field surface",
     "brand": "silver"
@@ -1211,7 +1211,7 @@
       "Learning",
       "History"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-halides-and-the-history-of-photography/hero.jpg",
     "imageAlt": "Different photo processes and material layers",
     "brand": "silver"
@@ -1225,7 +1225,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/choosing-evidence-for-a-service-case-study/hero.jpg",
     "imageAlt": "Case study balances claims against evidence"
   },
@@ -1238,7 +1238,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-to-record-when-an-ai-answer-is-wrong/hero.jpg",
     "imageAlt": "Wrong answer flows toward verified correction"
   },
@@ -1251,7 +1251,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-coin-edges-have-different-designs/hero.jpg",
     "imageAlt": "Coin edge profiles compare different designs",
     "brand": "silver"
@@ -1265,7 +1265,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-silver-catalysts-do-in-manufacturing/hero.jpg",
     "imageAlt": "Silver catalyst connects inputs with products",
     "brand": "silver"
@@ -1279,7 +1279,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/recording-accessibility-feedback-from-real-customers/hero.jpg",
     "imageAlt": "Customer feedback flows toward verified repair"
   },
@@ -1292,7 +1292,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/creating-a-small-business-exception-handling-log/hero.jpg",
     "imageAlt": "Exception route branches toward assigned owner"
   },
@@ -1305,7 +1305,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/comparing-silver-statistics-with-different-units/hero.jpg",
     "imageAlt": "Statistical worksheet separates original converted quantities",
     "brand": "silver"
@@ -1319,7 +1319,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/reading-a-coin-design-from-center-to-rim/hero.jpg",
     "imageAlt": "Coin diagram labels center field rim",
     "brand": "silver"
@@ -1333,7 +1333,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/planning-an-accessible-content-publishing-checklist/hero.jpg",
     "imageAlt": "Publishing checklist connects content and review"
   },
@@ -1346,7 +1346,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/measuring-rework-instead-of-counting-automated-tasks/hero.jpg",
     "imageAlt": "Review loop returns draft for correction"
   },
@@ -1359,7 +1359,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-silver-supply-estimates-get-revised/hero.jpg",
     "imageAlt": "Two statistical editions connect through revision",
     "brand": "silver"
@@ -1373,7 +1373,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/comparing-lettering-styles-on-collectible-coins/hero.jpg",
     "imageAlt": "Magnifier compares lettering across two coins",
     "brand": "silver"
@@ -1387,7 +1387,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/including-accessibility-in-a-website-supplier-brief/hero.jpg",
     "imageAlt": "Website supplier brief connects accessibility responsibilities"
   },
@@ -1400,7 +1400,7 @@
       "Operations",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/mapping-a-manual-business-process-before-automating-it/hero.jpg",
     "imageAlt": "Process route branches toward human review"
   },
@@ -1413,7 +1413,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-mine-production-versus-refined-production/hero.jpg",
     "imageAlt": "Mine and scrap routes reach refinery",
     "brand": "silver"
@@ -1427,7 +1427,7 @@
       "Learning",
       "Collections"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/building-a-silver-collection-around-design-themes/hero.jpg",
     "imageAlt": "Coin designs connect around collection theme",
     "brand": "silver"
@@ -1441,7 +1441,7 @@
       "Operations",
       "Content"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/assigning-accessibility-ownership-in-a-small-team/hero.jpg",
     "imageAlt": "Team members share accessibility review responsibilities"
   },
@@ -1454,7 +1454,7 @@
       "Operations",
       "Content"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/when-two-service-pages-answer-the-same-question/hero.jpg",
     "imageAlt": "Two service pages join one destination"
   },
@@ -1467,7 +1467,7 @@
       "Materials",
       "Learning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-read-a-usgs-silver-commodity-summary/hero.jpg",
     "imageAlt": "Magnifier examines labels on commodity table",
     "brand": "silver"
@@ -1481,7 +1481,7 @@
       "Materials",
       "Learning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-a-coin-collar-does-during-striking/hero.jpg",
     "imageAlt": "Collar surrounds planchet between coin dies",
     "brand": "silver"
@@ -1495,7 +1495,7 @@
       "Operations",
       "Content"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/turning-service-conversations-into-useful-faq-topics/hero.jpg",
     "imageAlt": "Conversation bubbles become useful FAQ answers"
   },
@@ -1508,7 +1508,7 @@
       "Operations",
       "Content"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/building-a-test-set-for-ai-customer-support-drafts/hero.jpg",
     "imageAlt": "Test cases compare drafts against expectations"
   },
@@ -1521,7 +1521,7 @@
       "Materials",
       "Learning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-coin-dies-transfer-a-design-to-metal/hero.jpg",
     "imageAlt": "Coin die presses design into planchet",
     "brand": "silver"
@@ -1535,7 +1535,7 @@
       "Materials",
       "Learning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-in-mirrors-and-reflective-coatings/hero.jpg",
     "imageAlt": "Light rays reflect from silver coating",
     "brand": "silver"
@@ -1549,7 +1549,7 @@
       "Website Planning",
       "Content"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/planning-a-website-around-customer-questions/hero.jpg",
     "imageAlt": "Customer questions connect to website answers"
   },
@@ -1562,7 +1562,7 @@
       "AI Workflows",
       "Operations"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/choosing-a-low-risk-first-ai-task-for-a-small-business/hero.jpg",
     "imageAlt": "Draft document waits for human review"
   },
@@ -1575,7 +1575,7 @@
       "Minting",
       "Collecting"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/coin-blanks-and-planchets-explained/hero.jpg",
     "imageAlt": "Metal discs progress toward finished coins",
     "brand": "silver"
@@ -1589,7 +1589,7 @@
       "Materials",
       "Industrial Uses"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-silver-is-used-in-electrical-contacts/hero.jpg",
     "imageAlt": "Silver contact surfaces meet between conductors",
     "brand": "silver"
@@ -1603,7 +1603,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-test-skip-links-on-a-business-website/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1616,7 +1616,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-test-a-business-website-at-larger-text-sizes/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1629,7 +1629,7 @@
       "Coin Care",
       "Records"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-store-original-silver-coin-packaging/hero.jpg",
     "imageAlt": "Silver collection record and review checklist",
     "brand": "silver"
@@ -1643,7 +1643,7 @@
       "Coin Care",
       "Records"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-separate-damaged-coin-holders-from-your-collecti/hero.jpg",
     "imageAlt": "Silver collection record and review checklist",
     "brand": "silver"
@@ -1657,7 +1657,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-review-image-alt-text-on-service-pages/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1670,7 +1670,7 @@
       "Coin Care",
       "Records"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-reconcile-a-silver-inventory-after-a-sale/hero.jpg",
     "imageAlt": "Silver collection record and review checklist",
     "brand": "silver"
@@ -1684,7 +1684,7 @@
       "Coin Care",
       "Records"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-photograph-silver-coins-for-an-inventory/hero.jpg",
     "imageAlt": "Silver collection record and review checklist",
     "brand": "silver"
@@ -1698,7 +1698,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-check-keyboard-focus-on-a-business-website/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1711,7 +1711,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-check-contrast-on-website-contact-buttons/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1724,7 +1724,7 @@
       "Website",
       "Accessibility"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-check-contact-form-labels-on-your-website/hero.jpg",
     "imageAlt": "Business website practical review checklist diagram"
   },
@@ -1737,7 +1737,7 @@
       "Coin Care",
       "Inventory"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-record-silver-coin-condition-without-grading-it/hero.jpg",
     "imageAlt": "Silver coin condition observation record checklist",
     "brand": "silver"
@@ -1751,7 +1751,7 @@
       "Coin Care",
       "Inventory"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-label-silver-coin-holders-without-touching-coins/hero.jpg",
     "imageAlt": "Silver coin holder inventory labeling checklist",
     "brand": "silver"
@@ -1765,7 +1765,7 @@
       "Website",
       "Maintenance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-test-website-links-after-changing-page-names/hero.jpg",
     "imageAlt": "Website page rename link testing checklist"
   },
@@ -1778,7 +1778,7 @@
       "Website",
       "Maintenance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-request-indexing-after-updating-a-service-page/hero.jpg",
     "imageAlt": "Updated service page indexing request checklist"
   },
@@ -1791,7 +1791,7 @@
       "Coin Care",
       "Storage"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-handle-proof-silver-coins-without-fingerprints/hero.jpg",
     "imageAlt": "Proof silver coin handling preparation checklist",
     "brand": "silver"
@@ -1805,7 +1805,7 @@
       "Coin Care",
       "Storage"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-choose-pvc-free-flips-for-silver-coins/hero.jpg",
     "imageAlt": "Coin flip selection and documentation checklist",
     "brand": "silver"
@@ -1819,7 +1819,7 @@
       "Websites",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-map-old-website-urls-before-a-redesign/hero.jpg",
     "imageAlt": "A map of old website URLs"
   },
@@ -1832,7 +1832,7 @@
       "Silver",
       "Shipping"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-document-a-damaged-silver-bullion-shipment/hero.jpg",
     "imageAlt": "Checklist for damaged silver bullion shipment",
     "brand": "silver"
@@ -1847,7 +1847,7 @@
       "Maintenance",
       "SEO"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-check-redirect-chains-on-a-business-website/hero.jpg",
     "imageAlt": "Website redirect chain audit checklist guide"
   },
@@ -1860,7 +1860,7 @@
       "Websites",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-check-broken-booking-links-on-your-website/hero.jpg",
     "imageAlt": "Website booking link checks and records"
   },
@@ -1873,7 +1873,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-document-website-access-for-your-business/hero.jpg",
     "imageAlt": "Website access checklist for Business Profile"
   },
@@ -1886,7 +1886,7 @@
       "Silver",
       "Precious Metals"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-bar-serial-numbers-and-inventory-records/hero.jpg",
     "imageAlt": "Silver bar inventory identifier and records",
     "brand": "silver"
@@ -1900,7 +1900,7 @@
       "Silver",
       "Buying Silver"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-compare-silver-shipping-and-insurance-costs/hero.jpg",
     "imageAlt": "Silver order delivery comparison and records",
     "brand": "silver"
@@ -1914,7 +1914,7 @@
       "Websites",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-review-website-changes-before-they-go-live/hero.jpg",
     "imageAlt": "Website review preview test approve verify"
   },
@@ -1927,7 +1927,7 @@
       "Silver",
       "Selling Silver"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-compare-silver-buyback-quotes-fairly/hero.jpg",
     "imageAlt": "Silver buyback quote comparison and records",
     "brand": "silver"
@@ -1941,7 +1941,7 @@
       "Silver",
       "Buying Silver"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-order-delivery-checklist-for-first-time-buyers/hero.jpg",
     "imageAlt": "Silver order delivery checks and records",
     "brand": "silver"
@@ -1955,7 +1955,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-prepare-website-content-before-hiring-a-designer/hero.jpg",
     "imageAlt": "How To Prepare Website Content Before"
   },
@@ -1968,7 +1968,7 @@
       "Small Business",
       "Website Management"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-test-your-website-contact-form-each-month/hero.jpg",
     "imageAlt": "Contact form submission delivery reply checklist"
   },
@@ -1981,7 +1981,7 @@
       "Small Business",
       "Website Management"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-handover-checklist-for-small-business-owners/hero.jpg",
     "imageAlt": "Website handover access backup operations checklist"
   },
@@ -1994,7 +1994,7 @@
       "Small Business",
       "Website Management"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-organize-customer-photos-for-your-website/hero.jpg",
     "imageAlt": "Customer photos permission selection publishing workflow"
   },
@@ -2007,7 +2007,7 @@
       "Small Business",
       "Website Management"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-write-a-useful-service-area-page/hero.jpg",
     "imageAlt": "Service area coverage details inquiry checklist"
   },
@@ -2021,7 +2021,7 @@
       "Social Media",
       "Content Planning"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/social-media-posting-schedule-for-small-business/hero.jpg",
     "imageAlt": "Weekly workflow: plan, publish, respond, review."
   },
@@ -2035,7 +2035,7 @@
       "Local SEO",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-your-google-business-profile-isnt-showing-up/hero.jpg",
     "imageAlt": "Google profile visibility diagnosis decision guide"
   },
@@ -2049,7 +2049,7 @@
       "Local SEO",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-categories-which-to-choose/hero.jpg",
     "imageAlt": "Google category selection and review worksheet"
   },
@@ -2063,7 +2063,7 @@
       "Precious Metals",
       "Personal Finance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-premium-calculator-how-to-build-one/hero.jpg",
     "imageAlt": "Silver premium calculator workflow with formulas",
     "brand": "silver"
@@ -2077,7 +2077,7 @@
       "Silver",
       "Markets"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-silver-mine-production-affects-spot-price/hero.jpg",
     "imageAlt": "Silver mine production supply flow diagram",
     "brand": "silver"
@@ -2092,7 +2092,7 @@
       "Estate Planning",
       "Personal Finance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-to-do-when-you-inherit-silver-coins-and-bars/hero.jpg",
     "imageAlt": "Inherited silver inventory and valuation checklist",
     "brand": "silver"
@@ -2106,7 +2106,7 @@
       "Silver",
       "Markets"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-silver-futures-work-explained-for-stackers/hero.jpg",
     "imageAlt": "Silver futures contract mechanics explained clearly",
     "brand": "silver"
@@ -2120,7 +2120,7 @@
       "Silver",
       "Collecting"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/morgan-silver-dollar-complete-buying-guide/hero.jpg",
     "imageAlt": "Morgan silver dollar buying checklist diagram",
     "brand": "silver"
@@ -2135,7 +2135,7 @@
       "Estate Planning",
       "Personal Finance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/inherited-junk-silver-what-to-do-with-it/hero.jpg",
     "imageAlt": "Inherited Junk Silver Coin Sorting Guide",
     "brand": "silver"
@@ -2149,7 +2149,7 @@
       "Silver",
       "Buying Guides"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/jm-bullion-vs-sd-bullion-which-dealer-is-better/hero.jpg",
     "imageAlt": "Dealer comparison checklist for silver buyers",
     "brand": "silver"
@@ -2164,7 +2164,7 @@
       "Investing",
       "Portfolio Tracking"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/coinstats-vs-delta-for-precious-metals-tracking/hero.jpg",
     "imageAlt": "CoinStats Delta Precious Metals Tracking Comparison",
     "brand": "silver"
@@ -2179,7 +2179,7 @@
       "Estate Planning",
       "Personal Finance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/selling-inherited-silver-coins-taxes-and-process/hero.jpg",
     "imageAlt": "Inherited silver sale authority records checklist",
     "brand": "silver"
@@ -2193,7 +2193,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/apmex-vs-jm-bullion-premium-comparison-2026/hero.jpg",
     "imageAlt": "Silver premium comparison cost calculation guide",
     "brand": "silver"
@@ -2207,7 +2207,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-apps-to-track-your-silver-portfolio-value/hero.jpg",
     "imageAlt": "Silver portfolio tracking inventory records comparison",
     "brand": "silver"
@@ -2221,7 +2221,7 @@
       "Repeat Customers",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-get-repeat-customers/hero.jpg",
     "imageAlt": "Repeat customer follow-up system for businesses"
   },
@@ -2234,7 +2234,7 @@
       "Silver",
       "Purity"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-purity-marks-what-999-9999-means/hero.jpg",
     "imageAlt": "Silver Purity Marks And Weight Guide",
     "brand": "silver"
@@ -2248,7 +2248,7 @@
       "AI",
       "Google Reviews"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/using-ai-to-respond-to-google-reviews-automatically/hero.jpg",
     "imageAlt": "AI Google Review Reply Workflow Guide"
   },
@@ -2261,7 +2261,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-chatbot-for-small-business-website-setup-guide/hero.jpg",
     "imageAlt": "Small business website chatbot setup checklist"
   },
@@ -2274,7 +2274,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-tools-for-restaurant-ordering-and-menu-management/hero.jpg",
     "imageAlt": "Restaurant menu and ordering verification checklist"
   },
@@ -2287,7 +2287,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-train-your-team-on-ai-tools-step-by-step/hero.jpg",
     "imageAlt": "Team training exercise and review checklist"
   },
@@ -2300,7 +2300,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/claude-vs-chatgpt-for-small-business-which-is-better/hero.jpg",
     "imageAlt": "Claude and ChatGPT business comparison checklist"
   },
@@ -2313,7 +2313,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/canadian-silver-maple-leaf-investment-guide/hero.jpg",
     "imageAlt": "Canadian Silver Maple Leaf Investment Guide",
     "brand": "silver"
@@ -2327,7 +2327,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/customer-testimonial-video-how-to-film-and-use/hero.jpg",
     "imageAlt": "Customer testimonial video interview planning guide"
   },
@@ -2340,7 +2340,7 @@
       "Silver",
       "Bullion"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/austrian-silver-philharmonic-guide/hero.jpg",
     "imageAlt": "Austrian Silver Philharmonic Coin Buying Guide",
     "brand": "silver"
@@ -2354,7 +2354,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/yelp-for-business-is-it-worth-it-in-2026/hero.jpg",
     "imageAlt": "Yelp Business Page And Advertising Review"
   },
@@ -2367,7 +2367,7 @@
       "Silver",
       "Bullion"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/britannias-vs-eagles-which-silver-coin-is-best/hero.jpg",
     "imageAlt": "Britannias Versus Eagles Silver Coin Comparison",
     "brand": "silver"
@@ -2381,7 +2381,7 @@
       "Silver",
       "Storage"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-storage-vault-vs-home-storage/hero.jpg",
     "imageAlt": "Silver Vault And Home Storage Comparison",
     "brand": "silver"
@@ -2395,7 +2395,7 @@
       "Silver",
       "History"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-and-the-bretton-woods-collapse-explained/hero.jpg",
     "imageAlt": "Silver And Bretton Woods History Guide",
     "brand": "silver"
@@ -2409,7 +2409,7 @@
       "Silver",
       "Coin Collecting"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/graded-silver-coins-worth-paying-premium-or-not/hero.jpg",
     "imageAlt": "Graded Silver Coin Premium Decision Guide",
     "brand": "silver"
@@ -2423,7 +2423,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/contact-page-best-practices-for-local-business/hero.jpg",
     "imageAlt": "Contact Page Tips For Local Business"
   },
@@ -2436,7 +2436,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/email-newsletter-ideas-for-small-business/hero.jpg",
     "imageAlt": "Small business email newsletter ideas for local leads."
   },
@@ -2449,7 +2449,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/facebook-ads-for-local-business-beginner-guide/hero.jpg",
     "imageAlt": "Beginner guide to Facebook ads for local business."
   },
@@ -2462,7 +2462,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/instagram-stories-for-local-business-how-to-use/hero.jpg",
     "imageAlt": "Local business Instagram stories guide."
   },
@@ -2475,7 +2475,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/social-media-content-ideas-for-small-business/hero.jpg",
     "imageAlt": "Small business social media content ideas."
   },
@@ -2488,7 +2488,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/instagram-for-local-business-complete-guide/hero.jpg",
     "imageAlt": "Local business growing customers online Instagram guide."
   },
@@ -2501,7 +2501,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/facebook-page-vs-facebook-group-for-business/hero.jpg",
     "imageAlt": "Facebook page versus group for local calls."
   },
@@ -2514,7 +2514,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-read-silver-spot-price-charts/hero.jpg",
     "imageAlt": "Reading silver chart support and resistance",
     "brand": "silver"
@@ -2528,7 +2528,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-online-silver-dealers-in-2026/hero.jpg",
     "imageAlt": "Silver dealer comparison cost and terms",
     "brand": "silver"
@@ -2556,7 +2556,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-respond-to-negative-google-reviews/hero.jpg",
     "imageAlt": "How To Respond To Negative Google Reviews"
   },
@@ -2569,7 +2569,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-ask-customers-for-google-reviews/hero.jpg",
     "imageAlt": "How To Ask Customers For Google Reviews"
   },
@@ -2582,7 +2582,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-get-more-google-reviews-for-your-business/hero.jpg",
     "imageAlt": "How To Get More Google Reviews For Your Business"
   },
@@ -2595,7 +2595,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/service-area-business-seo-guide/hero.jpg",
     "imageAlt": "Service Area Business Seo Guide"
   },
@@ -2608,7 +2608,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-seo-audit-how-to-do-one-yourself/hero.jpg",
     "imageAlt": "Local SEO Audit How To Do One Yourself"
   },
@@ -2621,7 +2621,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/neighborhood-seo-targeting-specific-areas/hero.jpg",
     "imageAlt": "Neighborhood SEO Targeting Specific Areas"
   },
@@ -2634,7 +2634,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-keyword-research-for-small-businesses/hero.jpg",
     "imageAlt": "Local Keyword Research For Small Businesses"
   },
@@ -2647,7 +2647,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/near-me-searches-how-to-rank-for-them/hero.jpg",
     "imageAlt": "Local search, ranking, boost your online visibility."
   },
@@ -2660,7 +2660,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-add-photos-to-google-business-profile-correctly/hero.jpg",
     "imageAlt": "How To Add Photos To Google Business Profile Correctly"
   },
@@ -2673,7 +2673,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-rank-higher-on-google-maps/hero.jpg",
     "imageAlt": "How To Rank Higher On Google Maps"
   },
@@ -2700,7 +2700,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-speed-and-local-business-ranking/hero.jpg",
     "imageAlt": "Website speed workflow: measure, repair, verify."
   },
@@ -2713,7 +2713,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-booking-system-for-small-business/hero.jpg",
     "imageAlt": "Online Booking System For Small Business"
   },
@@ -2726,7 +2726,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-setup-guide/hero.jpg",
     "imageAlt": "Google Business Profile Setup Guide"
   },
@@ -2739,7 +2739,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/word-of-mouth-marketing-strategy/hero.jpg",
     "imageAlt": "Word Of Mouth Marketing Strategy"
   },
@@ -2752,7 +2752,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/instagram-marketing-for-local-business/hero.jpg",
     "imageAlt": "Instagram Marketing For Local Business"
   },
@@ -2765,7 +2765,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-speed-for-local-business-why-it-matters/hero.jpg",
     "imageAlt": "Website Speed For Local Business Why It Matters"
   },
@@ -2778,7 +2778,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-for-bookkeeping-small-business-tools-compared/hero.jpg",
     "imageAlt": "Ai For Bookkeeping Small Business Tools Compared"
   },
@@ -2791,7 +2791,7 @@
       "Silver",
       "Tax"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-capital-gains-tax-how-it-works-in-the-us/hero.jpg",
     "imageAlt": "Physical Silver Capital Gains Tax Guide",
     "brand": "silver"
@@ -2805,7 +2805,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-automate-repetitive-business-tasks-with-ai/hero.jpg",
     "imageAlt": "How To Automate Repetitive Business Tasks With Ai"
   },
@@ -2818,7 +2818,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-writing-tools-comparison-for-small-business/hero.jpg",
     "imageAlt": "AI writing tools comparison for small business"
   },
@@ -2831,7 +2831,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-build-ai-prompts-that-actually-work/hero.jpg",
     "imageAlt": "How To Build Ai Prompts That Actually Work"
   },
@@ -2844,7 +2844,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-ai-can-and-cannot-do-for-your-small-business/hero.jpg",
     "imageAlt": "What AI Can And Cannot Do For Your Small Business"
   },
@@ -2857,7 +2857,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-scheduling-tools-for-small-business/hero.jpg",
     "imageAlt": "AI Scheduling Tools For Small Business"
   },
@@ -2870,7 +2870,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-for-customer-service-small-business-how-to-set-it-up/hero.jpg",
     "imageAlt": "Small business customer service AI setup plan"
   },
@@ -2883,7 +2883,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-use-ai-to-create-social-media-content-faster/hero.jpg",
     "imageAlt": "How To Use AI To Create Social Media Content Faster"
   },
@@ -2896,7 +2896,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-silver-price-dropped-this-month-explained/hero.jpg",
     "imageAlt": "Why Silver Price Dropped This Month Explained",
     "brand": "silver"
@@ -2910,7 +2910,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-use-ai-to-write-better-business-emails/hero.jpg",
     "imageAlt": "How To Use AI To Write Better Business Emails"
   },
@@ -2923,7 +2923,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-free-ai-tools-for-small-business-2026/hero.jpg",
     "imageAlt": "Best Free AI Tools For Small Business 2026"
   },
@@ -2936,7 +2936,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-start-using-ai-in-your-small-business/hero.jpg",
     "imageAlt": "How to Start Using AI in Your Small Business"
   },
@@ -2949,7 +2949,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/chatgpt-for-small-business-owners-beginners-guide/hero.jpg",
     "imageAlt": "ChatGPT For Small Business Owners: A Beginner’s Guide"
   },
@@ -2962,7 +2962,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/ai-tools-for-small-business-marketing-in-2026/hero.jpg",
     "imageAlt": "Ai Tools For Small Business Marketing In 2026"
   },
@@ -2975,7 +2975,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/bing-places-for-business-setup-guide/hero.jpg",
     "imageAlt": "Bing Places For Business Setup Guide"
   },
@@ -2988,7 +2988,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/apple-maps-business-listing-how-to-claim-it/hero.jpg",
     "imageAlt": "Apple Maps Business Listing How To Claim It"
   },
@@ -3001,7 +3001,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/pay-per-click-vs-organic-seo-for-small-business/hero.jpg",
     "imageAlt": "Pay Per Click Vs Organic SEO For Small Business"
   },
@@ -3014,7 +3014,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-directories-for-small-business-which-ones-matter/hero.jpg",
     "imageAlt": "Online Directories For Small Business Which Ones Matter"
   },
@@ -3027,7 +3027,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/retargeting-ads-for-small-business-how-they-work/hero.jpg",
     "imageAlt": "Small business retargeting ads explained simply"
   },
@@ -3040,7 +3040,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-local-service-ads-explained/hero.jpg",
     "imageAlt": "Google Local Service Ads explained simply"
   },
@@ -3053,7 +3053,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/facebook-ads-budget-for-local-business-how-much-to-spen/hero.jpg",
     "imageAlt": "Facebook Ads Budget For Local Business How Much To Spend"
   },
@@ -3066,7 +3066,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-ads-for-small-business-is-it-worth-it/hero.jpg",
     "imageAlt": "Google Ads For Small Business Is It Worth It"
   },
@@ -3079,7 +3079,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/youtube-for-local-business-worth-it-or-not/hero.jpg",
     "imageAlt": "YouTube For Local Business Worth It Or Not"
   },
@@ -3092,7 +3092,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/behind-the-scenes-content-ideas-for-small-business/hero.jpg",
     "imageAlt": "Behind The Scenes Content Ideas For"
   },
@@ -3105,7 +3105,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-make-reels-for-your-local-business/hero.jpg",
     "imageAlt": "How To Make Reels For Your"
   },
@@ -3118,7 +3118,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/short-form-video-for-local-business-complete-guide/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Boost local business with short vi"
   },
@@ -3131,7 +3131,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/evergreen-content-ideas-for-small-business-website/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Fresh content boosts small busines"
   },
@@ -3144,7 +3144,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-often-should-a-small-business-blog/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Blog frequency: boost your small b"
   },
@@ -3157,7 +3157,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/content-marketing-ideas-for-local-business/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Local businesses thrive with smart cont"
   },
@@ -3170,7 +3170,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/blogging-for-small-business-does-it-work/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Small business blogging: success"
   },
@@ -3183,7 +3183,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/tracking-phone-calls-from-your-website-how-to/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Monitor website calls, understan"
   },
@@ -3196,7 +3196,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-search-console-for-small-business-explained/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Simple Google Search Console for"
   },
@@ -3209,7 +3209,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-know-if-your-website-is-working/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Website success: Analyze traffic,"
   },
@@ -3222,7 +3222,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-analytics-for-small-business-what-to-track/hero.jpg",
     "imageAlt": "Small business owner reviewing website lead analytics"
   },
@@ -3235,7 +3235,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-analytics-for-local-business-beginner-guide/hero.jpg",
     "imageAlt": "Local business owner checking website performance metrics"
   },
@@ -3248,7 +3248,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-booking-vs-phone-calls-for-appointments/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Screens vs. Voices: Booking choices."
   },
@@ -3261,7 +3261,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/calendar-booking-link-how-to-add-to-google-business-pro/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Booking links streamline custome"
   },
@@ -3274,7 +3274,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-standard-vs-gold-standard-explained/hero.jpg",
     "imageAlt": "Silver and gold coins illustrating historic monetary standards",
     "brand": "silver"
@@ -3288,7 +3288,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-appointment-booking-tools-for-small-business-2026/hero.jpg",
     "imageAlt": "Small-business owner comparing appointment booking tools"
   },
@@ -3301,7 +3301,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-online-booking-reduces-no-shows/hero.jpg",
     "imageAlt": "Appointment calendar showing automated reminders and rescheduling"
   },
@@ -3314,7 +3314,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-silver-was-used-as-currency-for-5000-years/hero.jpg",
     "imageAlt": "Historic silver coins representing thousands of years of trade",
     "brand": "silver"
@@ -3328,7 +3328,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-booking-system-for-small-business-guide/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Simple booking, thriving small business"
   },
@@ -3341,7 +3341,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/thank-you-card-marketing-for-local-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Handwritten cards, local business"
   },
@@ -3354,7 +3354,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/word-of-mouth-marketing-strategy-small-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Small business thrives on customer"
   },
@@ -3367,7 +3367,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/customer-referral-program-how-to-start-one/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Grow your business, share success"
   },
@@ -3380,7 +3380,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-collect-customer-contact-info-at-point-of-sale/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. POS collection: Building customer"
   },
@@ -3393,7 +3393,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/sms-marketing-vs-email-marketing-small-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Comparing SMS & email marketing st"
   },
@@ -3406,7 +3406,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/text-message-marketing-for-small-business/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Connecting with customers, simply and e"
   },
@@ -3419,7 +3419,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-follow-up-with-customers-after-a-sale/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Nurturing relationships, boosting custo"
   },
@@ -3432,7 +3432,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-places-to-sell-silver-coins-in-2026/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Silver sales thrive, future inve",
     "brand": "silver"
@@ -3446,7 +3446,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-sell-silver-for-the-best-price/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Maximize silver value, sell confidently",
     "brand": "silver"
@@ -3460,7 +3460,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-get-repeat-customers-for-your-small-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Loyal customers drive small busine"
   },
@@ -3473,7 +3473,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/customer-loyalty-program-ideas-for-small-business/hero.jpg",
     "imageAlt": "Here are 6-word alt texts for the hero image:1. Boost loyalty, grow your small business."
   },
@@ -3486,7 +3486,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/email-marketing-vs-social-media-which-is-better/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Comparing marketing channels for local"
   },
@@ -3499,7 +3499,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/welcome-email-sequence-for-new-customers/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. New customer onboarding, welcome and de"
   },
@@ -3512,7 +3512,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/automated-email-sequences-for-local-business/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Local business growth through au"
   },
@@ -3525,7 +3525,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/email-open-rate-what-is-good-for-small-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Small business email success, open"
   },
@@ -3538,7 +3538,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-email-marketing-tools-for-small-business-2026/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Small business email marketing s"
   },
@@ -3551,7 +3551,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-build-an-email-list-for-your-local-business/hero.jpg",
     "imageAlt": "Here are six-word options for the hero image:1. Grow your business, connect with"
   },
@@ -3564,7 +3564,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/email-marketing-for-small-business-getting-started/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Small business email marketing bas"
   },
@@ -3577,7 +3577,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/social-media-analytics-what-metrics-actually-matter/hero.jpg",
     "imageAlt": "Here are six-word alt texts for the hero image:1. Data insights reveal social media succe"
   },
@@ -3590,7 +3590,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/best-time-to-post-on-instagram-for-local-business/hero.jpg",
     "imageAlt": "Here are 6-word options for the hero image:1. Boost engagement, reach local cust"
   },
@@ -3603,7 +3603,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-target-local-customers-with-facebook-ads/hero.jpg",
     "imageAlt": "Facebook ads targeting local customers explained."
   },
@@ -3616,7 +3616,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-often-to-post-on-social-media-for-small-business/hero.jpg",
     "imageAlt": "Small business social media posting frequency guide."
   },
@@ -3629,7 +3629,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-pages-every-small-business-website-needs/hero.jpg",
     "imageAlt": "Essential pages for a successful small business website."
   },
@@ -3642,7 +3642,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/tiktok-for-local-business-does-it-work/hero.jpg",
     "imageAlt": "Local business using TikTok for marketing."
   },
@@ -3655,7 +3655,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-much-does-a-small-business-website-cost/hero.jpg",
     "imageAlt": "Small business website cost breakdown explained clearly."
   },
@@ -3668,7 +3668,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/landing-page-vs-website-which-do-you-need/hero.jpg",
     "imageAlt": "Comparing landing pages and websites for your needs."
   },
@@ -3681,7 +3681,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-spot-price-explained-what-it-means/hero.jpg",
     "imageAlt": "Silver spot price retail premium comparison",
     "brand": "silver"
@@ -3695,7 +3695,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/call-to-action-best-practices-for-small-business-websit/hero.jpg",
     "imageAlt": "Tips for better small business website calls to action."
   },
@@ -3708,7 +3708,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-conversion-rate-what-it-means-and-how-to-improv/hero.jpg",
     "imageAlt": "Website conversion rate improvement guide"
   },
@@ -3721,7 +3721,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/mobile-website-speed-why-it-matters-for-local-business/hero.jpg",
     "imageAlt": "Optimizing mobile speed boosts local business success."
   },
@@ -3734,7 +3734,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/small-business-website-mistakes-to-avoid/hero.jpg",
     "imageAlt": "Small business website mistakes to avoid."
   },
@@ -3747,7 +3747,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-a-small-business-website-needs-to-succeed/hero.jpg",
     "imageAlt": "Small business website success tips and advice."
   },
@@ -3760,7 +3760,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-turn-bad-reviews-into-better-outcomes/hero.jpg",
     "imageAlt": "Turning negative feedback into positive results."
   },
@@ -3773,7 +3773,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/yelp-vs-google-reviews-which-matters-more/hero.jpg",
     "imageAlt": "Comparing Yelp and Google reviews for business."
   },
@@ -3786,7 +3786,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/review-generation-tools-for-small-business/hero.jpg",
     "imageAlt": "Review Generation Tools for Small Business"
   },
@@ -3799,7 +3799,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/fake-google-reviews-how-to-handle-them/hero.jpg",
     "imageAlt": "Fake Google Reviews: How to Handle Them"
   },
@@ -3812,7 +3812,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-many-google-reviews-do-you-need-to-rank/hero.jpg",
     "imageAlt": "People need Google reviews to rank."
   },
@@ -3825,7 +3825,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/does-responding-to-reviews-improve-local-seo/hero.jpg",
     "imageAlt": "Responding to reviews boosts local SEO."
   },
@@ -3838,7 +3838,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-review-strategy-that-actually-works/hero.jpg",
     "imageAlt": "Google review strategy for real results."
   },
@@ -3865,7 +3865,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-backlinks-how-to-get-them-for-free/hero.jpg",
     "imageAlt": "**Free local backlinks for your website.**"
   },
@@ -3878,7 +3878,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/1-oz-silver-coins-vs-10-oz-silver-bars-which-to-buy/hero.jpg",
     "imageAlt": "Silver coins and bar comparison checklist.",
     "brand": "silver"
@@ -3893,7 +3893,7 @@
       "Rankings",
       "Google"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-seo-ranking-factors-2026/hero.jpg",
     "imageAlt": "Local SEO ranking factors 2026 data visualization showing GBP, reviews, on-page, citations, and behavioral signals"
   },
@@ -3907,7 +3907,7 @@
       "Citations",
       "Small Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-citations-for-small-business-how-to-build-them/hero.jpg",
     "imageAlt": "Local citations guide showing directory listings, NAP consistency, and Google Business Profile for small businesses"
   },
@@ -3934,7 +3934,7 @@
       "Local SEO",
       "Google"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-seo-for-small-business-beginner-guide/hero.jpg",
     "imageAlt": "Local SEO for small business beginner guide showing 46 percent local intent searches, 76 percent visit within 24 hours, and three-step priority order"
   },
@@ -3947,7 +3947,7 @@
       "Local SEO",
       "Citations"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-is-nap-consistency-and-why-it-matters/hero.jpg",
     "imageAlt": "NAP consistency guide showing Name Address Phone matching across Google Business Profile, Yelp, Facebook, and local directories for local SEO"
   },
@@ -3960,7 +3960,7 @@
       "Google",
       "Local SEO"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-insights-explained/hero.jpg",
     "imageAlt": "GBP Insights dashboard showing Discovery vs Direct searches, direction requests, and key metrics for local businesses"
   },
@@ -3973,7 +3973,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-posts-what-to-write/hero.jpg",
     "imageAlt": "Google Business Profile posts guide showing what to write, post types, and a 4-week content calendar for local businesses"
   },
@@ -3986,7 +3986,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/fractional-silver-coins/hero.jpg",
     "imageAlt": "Fractional silver coins guide showing premium comparison by size and use cases for 1/10 oz, 1/4 oz, and 1/2 oz silver coins",
     "brand": "silver"
@@ -4000,7 +4000,7 @@
       "Google",
       "Advertising"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-local-service-ads/hero.jpg",
     "imageAlt": "Google Local Service Ads guide showing pay-per-lead model, Google Guaranteed badge, and average cost per lead by service category"
   },
@@ -4013,7 +4013,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-optimization-guide-2026/hero.jpg",
     "imageAlt": "Google Business Profile optimization guide 2026 showing weekly posting, Q&A management, and photo strategy for local ranking"
   },
@@ -4026,7 +4026,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-set-up-google-business-profile-step-by-step/hero.jpg",
     "imageAlt": "Google Business Profile setup guide showing 7x more clicks for complete profiles and step-by-step verification process"
   },
@@ -4039,7 +4039,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/where-to-buy-silver-online-safely/hero.jpg",
     "imageAlt": "Where to buy silver online safely showing dealer verification checklist and relative fraud risk by purchase channel",
     "brand": "silver"
@@ -4054,7 +4054,7 @@
       "Buying Guide",
       "Beginners"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-buy-silver-for-the-first-time/hero.jpg",
     "imageAlt": "How to buy silver for the first time guide showing 1 oz starting size, .999 purity standard, and premium ranges by product type",
     "brand": "silver"
@@ -4068,7 +4068,7 @@
       "Social Media",
       "Video Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/short-form-video-local-business/hero.jpg",
     "imageAlt": "Short-form video for local business showing 22% more reach on Instagram Reels and 170 million TikTok USA users"
   },
@@ -4081,7 +4081,7 @@
       "Silver",
       "Storage"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-tarnish-prevention/hero.jpg",
     "imageAlt": "Silver tarnish prevention guide showing anti-tarnish strips, VCI capsules, and 50% relative humidity rule",
     "brand": "silver"
@@ -4095,7 +4095,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-etf-vs-physical/hero.jpg",
     "imageAlt": "Silver ETF vs physical silver comparison: SLV 0.50% annual fee, 28% collectibles tax rate on both, PSLV 0.35% fee",
     "brand": "silver"
@@ -4109,7 +4109,7 @@
       "Local Business",
       "Websites"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-booking-local-business/hero.jpg",
     "imageAlt": "Online booking for local business: 40% of appointments booked after hours, automated reminders cut no-shows by 29%"
   },
@@ -4123,7 +4123,7 @@
       "History",
       "Market"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/hunt-brothers-silver-squeeze/hero.jpg",
     "imageAlt": "Silver price chart showing the Hunt Brothers squeeze peak of $49.45 per ounce in January 1980 and the Silver Thursday collapse to $10.80",
     "brand": "silver"
@@ -4137,7 +4137,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/where-to-buy-silver/hero.jpg",
     "imageAlt": "Where to buy silver comparison showing online dealers at 3-8% premium, coin shops at 8-18%, and private sales at 1-5% over spot",
     "brand": "silver"
@@ -4151,7 +4151,7 @@
       "Websites",
       "Analytics"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-business-website-analytics/hero.jpg",
     "imageAlt": "Google Analytics 4 dashboard for local business showing traffic sources, contact page views, and phone click conversion tracking"
   },
@@ -4165,7 +4165,7 @@
       "Market",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-supply-deficit/hero.jpg",
     "imageAlt": "Silver supply deficit showing 211 million ounce gap between 1.2 billion ounce demand and 998 million ounce supply in 2023",
     "brand": "silver"
@@ -4180,7 +4180,7 @@
       "Local Business",
       "SMS"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/text-message-marketing-local-business/hero.jpg",
     "imageAlt": "Text message marketing for local businesses showing 98% SMS open rate vs 22% email open rate comparison"
   },
@@ -4194,7 +4194,7 @@
       "Storage",
       "Insurance"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-insurance-storage/hero.jpg",
     "imageAlt": "Silver insurance coverage guide showing $1,500 standard HO-3 theft sublimit and how a scheduled floater provides full replacement value",
     "brand": "silver"
@@ -4208,7 +4208,7 @@
       "Social Media",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/instagram-stories-local-business/hero.jpg",
     "imageAlt": "Instagram Stories for local business showing 500M daily viewers stat and four story features that drive bookings"
   },
@@ -4221,7 +4221,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-portfolio-allocation/hero.jpg",
     "imageAlt": "Silver portfolio allocation guide showing 5-15% precious metals range and gold-silver ratio reference chart",
     "brand": "silver"
@@ -4235,7 +4235,7 @@
       "Local Business",
       "Reputation"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/online-review-management-local-business/hero.jpg",
     "imageAlt": "Negative review response guide showing 45% more likely to visit stat and 89% read responses stat"
   },
@@ -4248,7 +4248,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/google-business-profile-insights/hero.jpg",
     "imageAlt": "GBP Insights dashboard showing 7x more clicks for complete profiles, 76% visit within 24 hours, and 64% use GBP for contact info"
   },
@@ -4261,7 +4261,7 @@
       "Silver",
       "History"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-industrial-history/hero.jpg",
     "imageAlt": "Silver industrial demand chart: 654 million ounces total in 2023, electronics 38%, solar energy 25%",
     "brand": "silver"
@@ -4275,7 +4275,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/how-to-spot-fake-silver/hero.jpg",
     "imageAlt": "Thermal conductivity chart showing silver at 429 W/mK compared to tungsten at 173 W/mK, with six fake-detection test icons",
     "brand": "silver"
@@ -4289,7 +4289,7 @@
       "Websites",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/website-speed-local-business/hero.jpg",
     "imageAlt": "Three stat cards: 43% of mobile websites pass all Core Web Vitals, 10% more users lost per extra second, 13% more conversions per second faster"
   },
@@ -4302,7 +4302,7 @@
       "Marketing",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/word-of-mouth-referrals/hero.jpg",
     "imageAlt": "Three stat cards showing 92% trust referrals from people they know, 37% higher retention for referred customers, and referred customers are 4x more likely to refer others"
   },
@@ -4315,7 +4315,7 @@
       "Silver",
       "Market"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/what-moves-silver-price/hero.jpg",
     "imageAlt": "Three stat cards showing silver's 2x volatility vs gold, gold-silver ratio peaked at 124 to 1 in 2020, and 58% industrial demand floor",
     "brand": "silver"
@@ -4329,7 +4329,7 @@
       "Social Media",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/social-media-local-business/hero.jpg",
     "imageAlt": "Three stat cards showing Facebook organic reach 1.65 percent per post, 8.17 dollar return per dollar on Facebook ads, and 70 percent more location visits with a complete Google Business Profile"
   },
@@ -4342,7 +4342,7 @@
       "Local Business",
       "Marketing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-business-repeat-customers/hero.jpg",
     "imageAlt": "Three stat cards showing returning customers spend 67% more, cost 5x less to acquire, and 65% of revenue comes from existing customers"
   },
@@ -4355,7 +4355,7 @@
       "Silver",
       "Storage"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-storage-options/hero.jpg",
     "imageAlt": "Three storage option cards showing home safe, bank safe deposit box at $75 per year, and third-party vault at $20 per month with security and access comparison",
     "brand": "silver"
@@ -4369,7 +4369,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-seo-near-me/hero.jpg",
     "imageAlt": "Three stat cards showing 46% local search intent, 75% Map Pack click share, and 42% more direction requests for businesses with photos"
   },
@@ -4382,7 +4382,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-inflation-hedge/hero.jpg",
     "imageAlt": "Three stat cards showing silver's 270% gain in the 1970s, 173% gain from 2008 to 2011, and 107% rise from 2020 to 2022",
     "brand": "silver"
@@ -4396,7 +4396,7 @@
       "Websites",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/local-business-website-pages/hero.jpg",
     "imageAlt": "Four stat cards showing 76% check website before calling, 3x more inquiries with Contact page, 74% visit Services page, and 58% of traffic is mobile"
   },
@@ -4409,7 +4409,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-coins-rounds-bars/hero.jpg",
     "imageAlt": "Four data cards comparing silver product types: coins at 22% premium, rounds at 5% premium, bars at 2% premium, and all types at .999 fine silver purity",
     "brand": "silver"
@@ -4423,7 +4423,7 @@
       "Social Media",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/instagram-local-business/hero.jpg",
     "imageAlt": "Instagram for local business stat cards showing 2B+ monthly active users, 90% follow a business, 4x reach with daily posts, and 38% higher reach with Reels"
   },
@@ -4436,7 +4436,7 @@
       "Silver",
       "Market"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-market-outlook-2026/hero.jpg",
     "imageAlt": "Silver market data cards showing 1.24 billion ounce demand record, 58% industrial share, 200 million ounce supply deficit, and solar sector consuming 140 million ounces annually",
     "brand": "silver"
@@ -4450,7 +4450,7 @@
       "Marketing",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/email-marketing-local-business/hero.jpg",
     "imageAlt": "Email marketing ROI dashboard showing $42 return per dollar spent, 25% average open rate, and 40x advantage over social media for customer acquisition"
   },
@@ -4463,7 +4463,7 @@
       "Silver",
       "History"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-history-as-money/hero.jpg",
     "imageAlt": "Four data cards showing key facts in silver's monetary history: first coins around 600 BC in Lydia, Roman denarius debasement from 95 to 5 percent silver, US silver standard from 1878 to 1964, and pre-1965 US coins containing 90 percent silver",
     "brand": "silver"
@@ -4477,7 +4477,7 @@
       "Silver",
       "Buying Guide"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/silver-storage-guide/hero.jpg",
     "imageAlt": "Four risk stat cards showing silver storage threats: theft at 10 to 12 minutes, fire at 1763 degrees Fahrenheit, discovery at 65 percent known persons, and moisture tarnish warning",
     "brand": "silver"
@@ -4492,7 +4492,7 @@
       "Marketing",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/facebook-growth-and-automation/hero.jpg",
     "imageAlt": "Follower growth chart with data cards showing Facebook's 3 billion monthly users, 6x reach lift from daily posting, 12% Lead Ad conversion rate, and 365-day retargeting window"
   },
@@ -4505,7 +4505,7 @@
       "Marketing",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "image": "/blog/why-free-offers-work/hero.jpg",
     "imageAlt": "Data visualization showing the zero price effect — 69% chose the free item versus 27% at one cent, with research cards from Ariely 2007, Amazon Prime, in-store sampling, and loss leader math"
   },
@@ -4519,7 +4519,7 @@
       "Local Business",
       "Reputation"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 6,
     "image": "/blog/getting-google-reviews/hero.jpg",
     "imageAlt": "Google Reviews dashboard showing a 4.9 star rating with 94 verified reviews and four customer review cards"
@@ -4533,7 +4533,7 @@
       "Silver",
       "Investing"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 5,
     "image": "/blog/silver-to-gold-ratio/hero.jpg",
     "imageAlt": "Visual showing 88 ounces of silver equal to 1 ounce of gold",
@@ -4549,7 +4549,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 7,
     "image": "/blog/google-business-profile-setup/hero.jpg",
     "imageAlt": "Person reviewing business analytics on a laptop"
@@ -4564,7 +4564,7 @@
       "Technology",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 6,
     "image": "/blog/what-a-website-is-worth/hero.jpg",
     "imageAlt": "Business owner reviewing website analytics on a laptop"
@@ -4579,7 +4579,7 @@
       "Google",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 8,
     "image": "/blog/what-a-website-does-for-your-business/hero.jpg",
     "imageAlt": "Person working at a laptop in a tidy office environment"
@@ -4593,7 +4593,7 @@
       "Websites",
       "Local Business"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 5,
     "image": "/blog/why-your-website-isnt-getting-customers/hero.jpg",
     "imageAlt": "Customer browsing products in a local retail shop"
@@ -4607,7 +4607,7 @@
       "News",
       "Updates"
     ],
-    "author": "Nick",
+    "author": "Nick Hughes",
     "readTime": 2,
     "image": "/blog/welcome-to-fused/hero.jpg",
     "imageAlt": "Fused Distribution brand mark with Silver Reserve and Technology Solutions content pillars"
