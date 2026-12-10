@@ -963,7 +963,7 @@
             <a href="/blog/">Blog</a>
           </div>
           <div class="nav-actions">
-            <a class="nav-cta" href="/#contact">Get Started</a>
+            <a class="nav-cta" href="/website-preview/?source=pricing">Request a website preview</a>
           </div>
         </nav>
       </header>
@@ -1016,7 +1016,7 @@
               <li>Privacy policy page included</li>
               <li>Uptime monitoring and technical maintenance</li>
             </ul>
-            <a class="plan-cta secondary" href="/#contact">Get Started</a>
+            <a class="plan-cta secondary" href="/website-preview/?source=pricing&amp;plan=foundation">Request a website preview</a>
             <p class="plan-risk">No charge until you approve the build.</p>
             <p class="plan-annual-cost">First-year plan fees: <strong>$1,188</strong> with monthly billing or <strong>$990</strong> prepaid annually</p>
           </div>
@@ -1067,7 +1067,7 @@
                 <li>Quarterly site review with improvement ideas</li>
               </ul>
             </details>
-            <a class="plan-cta primary" href="/#contact">Get Started</a>
+            <a class="plan-cta primary" href="/website-preview/?source=pricing&amp;plan=standard">Request a website preview</a>
             <p class="plan-risk">No charge until you approve the build.</p>
             <p class="plan-annual-cost">First-year plan fees: <strong>$5,988</strong> with monthly billing or <strong>$4,990</strong> prepaid annually</p>
             <p class="plan-note">Optional self-hosting setup costs $499 once on monthly Standard and is included on annual Standard. Volume and pricing can grow with your needs.</p>
@@ -1104,7 +1104,7 @@
               <li>Unlimited content updates and new pages, priority turnaround</li>
               <li>Setup included at no extra charge, hosted or self hosted, subject to scope</li>
             </ul>
-            <a class="plan-cta secondary" href="/#contact">Book a Scoping Call</a>
+            <a class="plan-cta secondary" href="/website-preview/?source=pricing&amp;plan=expansion&amp;intent=consultation">Request a scoping call</a>
             <p class="plan-risk">Written quote before anything starts.</p>
             <p class="plan-annual-cost">Starting first-year plan fees: <strong>$11,988</strong> with monthly billing or <strong>$9,990</strong> prepaid annually</p>
             <p class="plan-note">Final price depends on scope. Setup is included at no extra charge, subject to scope.</p>
@@ -1209,7 +1209,7 @@
               <div class="calc-plan-name" id="calc-plan-name">Fused Standard</div>
               <div class="calc-plan" id="calc-plan">$499<small style="font-size:1rem;color:var(--muted)">/mo</small></div>
               <p class="calc-save" id="calc-save">Everything on the left plus fact checking, your cloned voice, posting, a monthly report, and a 1 hour session with me. About $368 to $1,831 less every month.</p>
-              <a class="plan-cta primary" href="/#contact" id="calc-cta">Get Started</a>
+              <a class="plan-cta primary" href="/website-preview/?source=pricing&amp;plan=standard" id="calc-cta">Request a website preview</a>
               <p class="calc-foot">Vendor ranges come from published 2026 prices for website subscriptions, blog packages, and short video services. Your quotes may differ.</p>
             </div>
           </div>
@@ -1285,7 +1285,7 @@
             </div>
           </div>
           <div class="tiles-cta">
-            <a class="btn btn-primary" href="/#contact">Book a Scoping Call</a>
+            <a class="btn btn-primary" href="/website-preview/?source=pricing&amp;plan=expansion&amp;intent=consultation">Request a scoping call</a>
             <span>Setup is included at no extra charge, subject to scope.</span>
           </div>
         </section>
@@ -1508,7 +1508,7 @@
             <p>Tell us about your business and we will point you in the right direction. No commitment required.</p>
           </div>
           <div class="cta-strip-actions">
-            <a class="btn btn-primary" href="/#contact">Talk To Fused</a>
+            <a class="btn btn-primary" href="/website-preview/?source=pricing&amp;intent=consultation">Request a consultation</a>
             <a class="btn btn-secondary" href="/process/">See How It Works</a>
           </div>
         </div>
@@ -1640,7 +1640,12 @@
             ? "Everything on the left plus fact checking, your cloned voice, posting, a monthly report, and a 1 hour session with me. About " + fmt(saveLo) + " to " + fmt(saveHi) + " less every month."
             : "At this volume you move to Expansion. Custom scope, higher volume, and setup included. Final price comes from a written quote. Separate vendors would run about " + fmt(lo) + " to " + fmt(hi) + " a month.";
           var cta = document.getElementById("calc-cta");
-          if (cta) cta.textContent = standard ? "Get Started" : "Book a Scoping Call";
+          if (cta) {
+            cta.textContent = standard ? "Request a website preview" : "Request a scoping call";
+            cta.href = standard
+              ? "/website-preview/?source=pricing&plan=standard"
+              : "/website-preview/?source=pricing&plan=expansion&intent=consultation";
+          }
         }
         if (posts && reels) { posts.addEventListener("input", calc); reels.addEventListener("input", calc); calc(); }
 

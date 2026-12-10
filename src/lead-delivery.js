@@ -9,20 +9,57 @@ export const SUPPORT_TOPICS = Object.freeze({
   other: "Other support",
 });
 
-export function validateSupportFields(payload, RequestError) {
+const PREVIEW_INTENTS = {
+  preview: "Website preview",
+  consultation: "Consultation",
+};
+
+const PREVIEW_PLANS = {
+  undecided: "Still deciding",
+  foundation: "Foundation",
+  standard: "Standard",
+  expansion: "Expansion",
+};
+
+const PREVIEW_ENTRY_PAGES = {
+  "website-preview": "Direct preview form",
+  "web-design": "Web Design",
+  "local-seo": "Local SEO",
+  pricing: "Pricing",
+  projects: "Projects",
+};
+
+function requestReference(payload, RequestError) {
+  if (typeof payload.requestId !== "string" || !REQUEST_ID.test(payload.requestId)) {
+    throw new RequestError("We could not verify this request. Refresh the page and try again.");
+  }
+  const requestId = payload.requestId.toLowerCase();
+  return {
+    requestId,
+    reference: "FD-" + requestId.replaceAll("-", "").slice(0, 12).toUpperCase(),
+  };
+}
+
+function validChoice(choices, value) {
+  return typeof value === "string" && Object.hasOwn(choices, value);
+}
+
+export function validateLeadRouting(payload, RequestError) {
+  if (Object.hasOwn(payload, "previewIntent")) {
+    const { previewIntent, plan, entryPage } = payload;
+    if (Object.hasOwn(payload, "supportCategory") ||
+        !validChoice(PREVIEW_INTENTS, previewIntent) ||
+        !validChoice(PREVIEW_PLANS, plan) ||
+        !validChoice(PREVIEW_ENTRY_PAGES, entryPage)) {
+      throw new RequestError("The request options are invalid. Refresh the page and try again.");
+    }
+    return { previewIntent, plan, entryPage, ...requestReference(payload, RequestError) };
+  }
   if (!Object.hasOwn(payload, "supportCategory")) return {};
   if (typeof payload.supportCategory !== "string" || !Object.hasOwn(SUPPORT_TOPICS, payload.supportCategory)) {
     throw new RequestError("Choose a valid support category.");
   }
-  if (typeof payload.requestId !== "string" || !REQUEST_ID.test(payload.requestId)) {
-    throw new RequestError("We could not verify this request. Refresh the support page and try again.");
-  }
-  const requestId = payload.requestId.toLowerCase();
-  return {
-    supportCategory: payload.supportCategory,
-    requestId,
-    reference: "FD-" + requestId.replaceAll("-", "").slice(0, 12).toUpperCase(),
-  };
+  return { supportCategory: payload.supportCategory, ...requestReference(payload, RequestError) };
 }
 
 export function cleanLeadMessage(value, RequestError) {
@@ -37,7 +74,10 @@ export function cleanLeadMessage(value, RequestError) {
 
 export async function sendLeadToWebhook(payload, env) {
   const headers = { "Content-Type": "application/json" };
-  if (payload.requestId) headers["Idempotency-Key"] = "support/" + payload.requestId;
+  if (payload.requestId) {
+    const channel = payload.previewIntent ? "preview" : "support";
+    headers["Idempotency-Key"] = channel + "/" + payload.requestId;
+  }
   const response = await fetch(env.LEAD_WEBHOOK_URL, {
     method: "POST",
     headers,
@@ -64,12 +104,32 @@ async function sendEmail(mail, env, key) {
 
 export async function sendLeadWithResend(payload, env, ctx) {
   const category = SUPPORT_TOPICS[payload.supportCategory];
+  const intent = PREVIEW_INTENTS[payload.previewIntent];
   const reference = payload.reference;
-  const subject = category
-    ? `Fused Support ${reference}: ${category}`
-    : `New Fused Distribution lead from ${payload.name}`;
+  let subject = `New Fused Distribution lead from ${payload.name}`;
+  let confirmationSubject = "We received your request";
+  let channel = "";
+  const routing = [];
+  if (category) {
+    subject = `Fused Support ${reference}: ${category}`;
+    confirmationSubject = `Fused Support received your request ${reference}`;
+    channel = "support";
+    routing.push(`Reference: ${reference}`, `Support category: ${category}`, "");
+  }
+  if (intent) {
+    subject = `${intent} request ${reference}`;
+    confirmationSubject = `Fused received your ${intent.toLowerCase()} request ${reference}`;
+    channel = "preview";
+    routing.push(
+      `Reference: ${reference}`,
+      `Request type: ${intent}`,
+      `Plan interest: ${PREVIEW_PLANS[payload.plan]}`,
+      `Entry page: ${PREVIEW_ENTRY_PAGES[payload.entryPage]}`,
+      "",
+    );
+  }
   const lines = [
-    ...(reference ? [`Reference: ${reference}`, `Support category: ${category}`, ""] : []),
+    ...routing,
     `Name: ${payload.name}`,
     `Company: ${payload.company || "Not provided"}`,
     `Email: ${payload.email}`,
@@ -83,24 +143,24 @@ export async function sendLeadWithResend(payload, env, ctx) {
     reply_to: payload.email,
     subject,
     text: lines.join("\n"),
-  }, env, payload.requestId && "support/internal/" + payload.requestId);
+  }, env, channel && channel + "/internal/" + payload.requestId);
 
   // A missing courtesy email must not turn a received request into a failed submission.
   const confirmation = sendEmail({
     to: [payload.email],
-    subject: reference ? `Fused Support received your request ${reference}` : "We received your request",
+    subject: confirmationSubject,
     text: [
       `Hi ${payload.name},`,
       "",
       "We received your message and will follow up.",
-      ...(reference ? [`Your support reference is ${reference}.`] : []),
+      ...(reference ? [`Your ${category ? "support " : ""}reference is ${reference}.`] : []),
       "",
       "If you have anything to add, just reply to this email.",
       "",
       "Fused Distribution",
       "help@fuseddistribution.com",
     ].join("\n"),
-  }, env, payload.requestId && "support/confirmation/" + payload.requestId)
+  }, env, channel && channel + "/confirmation/" + payload.requestId)
     .catch(error => console.warn(JSON.stringify({ event: "lead_confirmation_failed", error: error.name })));
   if (ctx) ctx.waitUntil(confirmation);
   else await confirmation;

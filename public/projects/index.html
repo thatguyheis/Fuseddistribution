@@ -1195,8 +1195,8 @@
               turns new tools into daily habits your business actually uses.
             </p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#services">View Services</a>
-              <a class="btn btn-secondary" href="/#contact">Talk To Fused</a>
+              <a class="btn btn-primary" href="/website-preview/?source=projects&amp;intent=consultation">Request a consultation</a>
+              <a class="btn btn-secondary" href="#services">View Services</a>
             </div>
             <div class="hero-points">
               <div class="point">
@@ -1256,7 +1256,7 @@
                 </div>
                 <div class="project-actions">
                   <a class="btn btn-primary" href="/plainsman/" target="_blank" rel="noreferrer">Open Live Page</a>
-                  <a class="btn btn-secondary" href="/#contact">Request Similar Build</a>
+                  <a class="btn btn-secondary" href="/website-preview/?source=projects">Request a website preview</a>
                 </div>
               </div>
 
@@ -1322,7 +1322,7 @@
                 </div>
                 <div class="project-actions">
                   <a class="btn btn-primary" href="/cascade/" target="_blank" rel="noreferrer">Open Live Page</a>
-                  <a class="btn btn-secondary" href="/#contact">Talk About A Build</a>
+                  <a class="btn btn-secondary" href="/website-preview/?source=projects">Request a website preview</a>
                 </div>
               </div>
 
@@ -1388,7 +1388,7 @@
                 </div>
                 <div class="project-actions">
                   <a class="btn btn-primary" href="/anoush-deli/" target="_blank" rel="noreferrer">Open Live Page</a>
-                  <a class="btn btn-secondary" href="/#contact">Request Similar Build</a>
+                  <a class="btn btn-secondary" href="/website-preview/?source=projects">Request a website preview</a>
                 </div>
               </div>
 
@@ -1454,7 +1454,7 @@
                 </div>
                 <div class="project-actions">
                   <a class="btn btn-primary" href="/boba-tree/" target="_blank" rel="noreferrer">Open Live Page</a>
-                  <a class="btn btn-secondary" href="/#contact">Request Similar Build</a>
+                  <a class="btn btn-secondary" href="/website-preview/?source=projects">Request a website preview</a>
                 </div>
               </div>
 
@@ -1748,7 +1748,7 @@
       <section class="nl-cta" aria-label="Newsletter signup">
         <div class="nl-cta-inner">
           <h2 class="nl-cta-heading">Stay in the loop</h2>
-          <p class="nl-cta-body">The Tech Brief covers AI tools and new tech in plain language. Sign up and claim a free 15-minute call.</p>
+          <p class="nl-cta-body">Get practical guides to AI tools and new technology in The Tech Brief newsletter.</p>
           <a class="nl-cta-btn" href="/newsletter/tech/">Join The Tech Brief</a>
         </div>
       </section>
@@ -1791,7 +1791,7 @@
                 + '</div>'
                 + '<div class="project-actions">'
                   + '<a class="btn btn-primary" href="/' + esc(p.slug) + '/" target="_blank" rel="noreferrer">' + esc(p.cta1) + '</a>'
-                  + '<a class="btn btn-secondary" href="/#contact">' + esc(p.cta2) + '</a>'
+                  + '<a class="btn btn-secondary" href="/website-preview/?source=projects">Request a website preview</a>'
                 + '</div>'
               + '</div>'
               + '<div class="project-body">'
@@ -2014,209 +2014,5 @@
         });
       })();
     </script>
-  <!-- MAILING LIST POPUP — FUSED TECH SOLUTIONS -->
-  <style>
-    #ts-popup-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.72);
-      z-index: 9000;
-      align-items: center;
-      justify-content: center;
-    }
-    #ts-popup-overlay.ts-open { display: flex; }
-    #ts-popup {
-      background: linear-gradient(160deg, #0d1f29 0%, #07131a 100%);
-      border: 1px solid rgba(88,214,255,0.22);
-      border-radius: 14px;
-      padding: 36px 32px 28px;
-      width: min(420px, calc(100vw - 32px));
-      box-shadow: 0 24px 64px rgba(0,0,0,0.6);
-      position: relative;
-    }
-    #ts-popup-close {
-      position: absolute;
-      top: 14px;
-      right: 18px;
-      background: none;
-      border: none;
-      color: #afc6cf;
-      font-size: 1.3rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 4px;
-    }
-    #ts-popup-close:hover { color: #ecf8fb; }
-    #ts-popup h2 {
-      margin: 0 0 8px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #58d6ff;
-      letter-spacing: 0.01em;
-    }
-    #ts-popup p {
-      margin: 0 0 20px;
-      font-size: 0.9rem;
-      color: #afc6cf;
-      line-height: 1.55;
-    }
-    #ts-popup-form { display: flex; flex-direction: column; gap: 10px; }
-    #ts-popup-name,
-    #ts-popup-email {
-      padding: 11px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(88,214,255,0.25);
-      background: rgba(255,255,255,0.05);
-      color: #ecf8fb;
-      font-size: 0.92rem;
-      outline: none;
-    }
-    #ts-popup-name:focus,
-    #ts-popup-email:focus { border-color: rgba(88,214,255,0.6); }
-    #ts-popup-btn {
-      padding: 12px;
-      border-radius: 8px;
-      border: none;
-      background: #58d6ff;
-      color: #07131a;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s;
-    }
-    #ts-popup-btn:hover { opacity: 0.88; }
-    #ts-popup-dismiss {
-      display: block;
-      text-align: center;
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: #5a7a87;
-      cursor: pointer;
-      background: none;
-      border: none;
-      width: 100%;
-    }
-    #ts-popup-dismiss:hover { color: #afc6cf; }
-    #ts-popup-success { display: none; text-align: center; }
-    #ts-popup-success p {
-      color: #58d6ff;
-      font-size: 0.95rem;
-      margin: 0;
-    }
-  </style>
-
-  <div id="ts-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="ts-popup-heading">
-    <div id="ts-popup">
-      <button id="ts-popup-close" aria-label="Close">&#x2715;</button>
-      <div id="ts-popup-form-wrap">
-        <h2 id="ts-popup-heading">Get a free 15-minute call</h2>
-        <p>Join The Tech Brief. Practical guides on AI tools and new tech, straight to your inbox.</p>
-        <form id="ts-popup-form" novalidate>
-          <input id="ts-popup-name" type="text" placeholder="Your name" autocomplete="given-name" required />
-          <input id="ts-popup-email" type="email" placeholder="Your email address" autocomplete="email" required />
-          <button id="ts-popup-btn" type="submit">Claim free session</button>
-        </form>
-        <button id="ts-popup-dismiss" type="button">No thanks</button>
-      </div>
-      <div id="ts-popup-success">
-        <p>Check your email to confirm. We will reach out to schedule your call.</p>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      var STORAGE_KEY = 'ts_popup_dismissed';
-      var SUBSCRIBED_KEY = 'ts_popup_subscribed';
-      var DELAY_MS = 30000;
-
-      function isDismissed() {
-        try {
-          if (localStorage.getItem(SUBSCRIBED_KEY) === '1') return true;
-          var ts = localStorage.getItem(STORAGE_KEY);
-          if (!ts) return false;
-          return Date.now() - parseInt(ts, 10) < 60 * 60 * 1000;
-        } catch (e) { return false; }
-      }
-
-      function dismiss() {
-        try { localStorage.setItem(STORAGE_KEY, String(Date.now())); } catch (e) {}
-      }
-
-      function subscribeForever() {
-        try { localStorage.setItem(SUBSCRIBED_KEY, '1'); } catch (e) {}
-      }
-
-      function open() {
-        document.getElementById('ts-popup-overlay').classList.add('ts-open');
-      }
-
-      function close() {
-        document.getElementById('ts-popup-overlay').classList.remove('ts-open');
-        document.getElementById('ts-popup-form-wrap').style.display = '';
-        document.getElementById('ts-popup-success').style.display = '';
-        dismiss();
-      }
-
-      function showSuccess() {
-        document.getElementById('ts-popup-name').value = '';
-        document.getElementById('ts-popup-email').value = '';
-        document.getElementById('ts-popup-form-wrap').style.display = 'none';
-        document.getElementById('ts-popup-success').style.display = 'block';
-        setTimeout(function () { close(); }, 3000);
-      }
-
-      if (isDismissed()) return;
-
-      var timer = setTimeout(open, DELAY_MS);
-      window.addEventListener('beforeunload', function () { clearTimeout(timer); });
-
-      document.getElementById('ts-popup-close').addEventListener('click', close);
-      document.getElementById('ts-popup-dismiss').addEventListener('click', close);
-
-      document.getElementById('ts-popup-overlay').addEventListener('click', function (e) {
-        if (e.target === this) close();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') close();
-      });
-
-      document.getElementById('ts-popup-form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var name = document.getElementById('ts-popup-name').value.trim();
-        var email = document.getElementById('ts-popup-email').value.trim();
-        if (!name) {
-          document.getElementById('ts-popup-name').focus();
-          return;
-        }
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-          document.getElementById('ts-popup-email').focus();
-          return;
-        }
-        fetch('/api/newsletter', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            newsletter: 'tech',
-            name: name,
-            email: email,
-            source: 'projects-popup',
-            website: ''
-          })
-        })
-          .then(function (res) { if (!res.ok) throw new Error('bad response'); })
-          .then(function () {
-            subscribeForever();
-            showSuccess();
-          })
-          .catch(function (err) { console.error('Newsletter subscribe error:', err); });
-      });
-    })();
-  </script>
   </body>
 </html>

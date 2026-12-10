@@ -4,7 +4,7 @@ import { addBlogArchive } from "./blog-archive.js";
 import { adminGate } from "./admin-gate.js";
 import { addCookiePreferences, analyticsAllowed, saveCookiePreferences } from "./cookie-preferences.js";
 import { PERMANENT_REDIRECTS } from "./redirects.js";
-import { cleanLeadMessage, validateSupportFields, sendLeadToWebhook, sendLeadWithResend } from "./lead-delivery.js";
+import { cleanLeadMessage, validateLeadRouting, sendLeadToWebhook, sendLeadWithResend } from "./lead-delivery.js";
 
 const SECURITY_HEADERS_BASE = {
   "X-Frame-Options": "SAMEORIGIN",
@@ -276,7 +276,7 @@ function validateLead(payload) {
     throw new RequestError("Name, a valid email, and message are required.");
   }
 
-  return { name, company, email, phone, message, ...validateSupportFields(payload, RequestError) };
+  return { name, company, email, phone, message, ...validateLeadRouting(payload, RequestError) };
 }
 
 async function clientRateLimitKey(request) {

@@ -591,6 +591,12 @@
         line-height: 1.7;
       }
 
+      .section-card .service-link {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+      }
+
       .process {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1407,9 +1413,10 @@
               <span>Primary Revenue</span>
               <h3>Fused Technology Solutions</h3>
               <p>
-                Custom websites for small businesses. Your site is fully built before
-                you pay a dollar. Hosting, local SEO, and ongoing management are all
-                included in one subscription. From $99/month.
+                <a class="service-link" href="/web-design/">Custom web design for small businesses</a>
+                starts at $99/month with hosting and ongoing management. Review your site
+                before you pay. <a class="service-link" href="/local-seo/">Local SEO services</a>
+                are available with Standard and Expansion.
               </p>
               <p style="margin-top:14px;">
                 <a href="/pricing/" style="color:var(--accent);font-weight:800;letter-spacing:0.06em;text-transform:uppercase;font-size:0.82rem;">See pricing →</a>
