@@ -28,6 +28,7 @@ const PREVIEW_ENTRY_PAGES = {
   pricing: "Pricing",
   projects: "Projects",
   "case-study": "Coins and Auctions case study",
+  "reel-production": "Reel Production",
 };
 
 function requestReference(payload, RequestError) {

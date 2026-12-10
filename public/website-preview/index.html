@@ -122,7 +122,7 @@
       const send = document.getElementById("preview-send");
       const feedback = document.getElementById("preview-status");
       const params = new URLSearchParams(location.search);
-      const sources = new Set(["pricing", "web-design", "local-seo", "projects", "case-study"]);
+      const sources = new Set(["pricing", "web-design", "local-seo", "projects", "case-study", "reel-production"]);
       const source = params.get("source");
       const entryPage = sources.has(source) ? source : "website-preview";
       const previewIntent = params.get("intent") === "consultation" ? "consultation" : "preview";
