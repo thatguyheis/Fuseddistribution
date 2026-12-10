@@ -11,118 +11,250 @@
   <meta property="og:description" content="A 30-day short video case study with Ken Vilkin and Coins and Auctions Since 1994.">
   <meta property="og:url" content="https://fuseddistribution.com/case-studies/coins-and-auctions-since-1994/">
   <meta property="og:image" content="https://fuseddistribution.com/coin-history-talk/img/fort-vancouver-obverse.webp">
-  <meta name="theme-color" content="#071821">
+  <meta name="theme-color" content="#0a1420">
   <style>
-    :root { color-scheme: dark; --bg: #071821; --panel: #102c38; --ink: #f5efdf; --muted: #c1cdd2; --gold: #efd078; --line: #41535a; font-family: system-ui, sans-serif; }
+    :root {
+      color-scheme: dark;
+      --background: #0a1420;
+      --panel: #111f2d;
+      --ink: #fbf4e5;
+      --muted: #c1ced8;
+      --gold: #f1d185;
+      --blue: #a3c8e1;
+      --line: #334956;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--bg); line-height: 1.55; }
+    body { margin: 0; color: var(--ink); background: var(--background); line-height: 1.6; }
     a { color: var(--gold); text-underline-offset: .2em; }
-    :focus-visible { outline: .16rem solid var(--gold); outline-offset: .2rem; }
-    h1, h2, h3 { line-height: 1.15; }
-    h1, h2 { font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.4rem, 5.5vw, 4.8rem); letter-spacing: -.045em; margin: 0; }
-    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 1rem; }
-    h3 { margin: 0 0 .55rem; font-size: 1.16rem; }
+    :focus-visible { outline: 3px solid #ffe0a0; outline-offset: 3px; }
+    h1, h2, h3 { line-height: 1.12; }
+    h1, h2 { font-family: Georgia, serif; font-weight: 700; }
+    h1 { font-size: clamp(2.55rem, 6.6vw, 5.85rem); letter-spacing: -.065em; margin: 0; }
+    h2 { font-size: clamp(2.05rem, 4.2vw, 3.55rem); letter-spacing: -.04em; margin: 0 0 .85rem; }
+    h3 { font-size: 1.15rem; margin: 0 0 .55rem; }
     p { margin: .45rem 0 .85rem; }
-    .wrap { width: min(69rem, 100% - 2rem); margin-inline: auto; }
-    .skip { position: absolute; top: .5rem; left: 1rem; z-index: 7; padding: .5rem; background: var(--bg); }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(74rem, 100% - 2rem); margin-inline: auto; }
+    .skip { position: absolute; top: .5rem; left: 1rem; z-index: 5; padding: .55rem; background: var(--background); }
     .skip:not(:focus) { transform: translateY(-160%); }
-    .page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
-    .brand { color: var(--ink); font-size: 1.2rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
-    .nav-pages { display: flex; flex-wrap: wrap; gap: .9rem; }
-    .hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(13rem, 1fr); align-items: center; gap: clamp(1rem, 5vw, 4rem); padding-block: clamp(2rem, 7vw, 5rem); }
-    .client { font-weight: 700; color: var(--gold); margin: 0 0 .8rem; }
-    .intro { font-size: clamp(1.05rem, 2vw, 1.23rem); color: var(--muted); max-width: 57ch; margin-top: 1rem; }
-    .specimen { margin: 0; text-align: center; }
-    .specimen img { display: block; width: min(100%, 17rem); height: auto; margin: 0 auto .6rem; border-radius: 50%; }
-    .specimen figcaption, .source, .footer { color: var(--muted); font-size: .9rem; }
-    .band { border-top: 1px solid var(--line); padding-block: clamp(1.6rem, 4vw, 3rem); }
-    .period { color: var(--muted); }
-    .metrics, .workflow { display: grid; gap: 1rem; margin: 1.1rem 0; }
-    .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .metric, .track { min-width: 0; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); padding: clamp(.8rem, 2.4vw, 1.45rem); }
-    .metric { display: flex; flex-direction: column-reverse; justify-content: start; gap: .25rem; }
-    .metric dt { font-size: clamp(.83rem, 2vw, 1rem); color: var(--muted); }
-    .metric dd { margin: 0; color: var(--gold); font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.15; font-weight: 770; font-variant-numeric: tabular-nums; }
-    blockquote { margin: 0 0 .65rem; border-left: 3px solid var(--gold); padding-left: 1rem; font: 1.35rem/1.4 Georgia, serif; }
-    .quote { margin: .75rem 0 1.5rem; }
-    .quote figcaption { color: var(--muted); }
-    .button { display: inline-flex; min-height: 44px; align-items: center; padding: .6rem .95rem; border-radius: .45rem; background: var(--gold); color: #14232a; font-weight: 750; text-decoration: none; }
-    .footer { border-top: 1px solid var(--line); padding: 1rem 0 2rem; }
-    @media (max-width: 660px) {
-      .hero, .workflow { grid-template-columns: minmax(0, 1fr); }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .specimen img { width: min(100%, 11rem); }
+    .page-header { border-bottom: 1px solid var(--line); }
+    .page-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: .7rem; min-height: 65px; }
+    .brand { color: var(--ink); font-size: 1.1rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-pages, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem 1rem; }
+    .nav-pages { justify-content: flex-end; }
+    .nav-pages a, .footer a { color: var(--muted); font-size: .93rem; padding-block: .45rem; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 84% 42%, #203b4d 0, transparent 56%), linear-gradient(145deg, #111e2b, #0a1420 72%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); align-items: center; gap: clamp(1.25rem, 4vw, 3.5rem); padding-block: clamp(2.25rem, 6vw, 5.4rem); }
+    .client, .period { color: var(--blue); }
+    .client { margin: 0 0 .9rem; font-size: .85rem; font-weight: 720; letter-spacing: .075em; text-transform: uppercase; }
+    .hero h1 span { display: block; color: var(--gold); margin-top: .09em; }
+    .intro { max-width: 52ch; color: var(--muted); margin: 1.3rem 0; font-size: clamp(1rem, 1.55vw, 1.17rem); }
+    .actions { margin-top: 1.35rem; gap: .65rem 1.2rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem 1rem; border-radius: .43rem; background: var(--gold); color: #14202a; font-weight: 750; text-decoration: none; }
+    .button:hover { background: #ffe3a0; }
+    .specimen { margin: 0; min-width: 0; text-align: center; }
+    .coin-display {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 30rem);
+      aspect-ratio: 1.14;
+      margin: 0 auto;
+      border: 1px solid #62717480;
+      border-radius: 1rem;
+      background:
+        radial-gradient(circle at 53% 44%, #d7b06321, transparent 49%),
+        repeating-radial-gradient(circle at 53% 44%, transparent 0 12%, #d7b06323 12.2% 12.45%, transparent 12.7% 14%),
+        linear-gradient(140deg, #1e3342, #08121b);
+    }
+    .coin-display img { position: absolute; aspect-ratio: 1; height: auto; border-radius: 50%; box-shadow: 0 14px 42px #02060b9e; }
+    .coin-display .obverse { width: 57%; inset: 15% auto auto 10%; z-index: 1; }
+    .coin-display .reverse { width: 43%; inset: auto 8% 11% auto; }
+    .specimen figcaption, .source, .report-note, .quote figcaption { color: var(--muted); font-size: .9rem; }
+    .specimen figcaption { margin-top: .7rem; }
+    .band { padding-block: clamp(2.2rem, 6vw, 4.65rem); }
+    .band + .band { border-top: 1px solid var(--line); }
+    .period { margin-bottom: 1.25rem; }
+    .results-layout { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; gap: clamp(1.35rem, 4.6vw, 4rem); }
+    .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem 1rem; margin: .8rem 0 1.7rem; }
+    .metric { display: flex; flex-direction: column-reverse; justify-content: start; gap: .25rem; padding: .6rem 0; border-top: 1px solid var(--line); min-width: 0; }
+    .metric dt { color: var(--muted); font-size: .94rem; }
+    .metric dd { margin: 0; color: var(--gold); font-size: clamp(1.65rem, 4.5vw, 2.85rem); line-height: 1.12; font-weight: 770; font-variant-numeric: tabular-nums; }
+    .comparison { border: 1px solid var(--line); border-radius: .85rem; padding: clamp(.9rem, 2.4vw, 1.35rem); background: var(--panel); }
+    .comparison h3 { color: var(--ink); margin-bottom: .95rem; }
+    .comparison-row { margin: 0 0 .85rem; }
+    .comparison-label { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .23rem; font-size: .88rem; color: var(--muted); }
+    .comparison-label strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .bar-track { display: block; height: .5rem; border-radius: 1rem; background: #253745; overflow: hidden; }
+    .bar { display: block; height: 100%; width: var(--share); background: var(--blue); border-radius: inherit; }
+    .bar.emphasis { background: var(--gold); }
+    .peak { color: var(--muted); margin: 0; font-size: .88rem; }
+    .source { margin-bottom: 0; margin-top: 1rem; max-width: 77ch; }
+    .report { margin: 0; min-width: 0; }
+    .report-link { display: block; }
+    .report-image {
+      display: block;
+      border-radius: .85rem;
+      border: 1px solid #8c794c;
+      overflow: hidden;
+      background: #173346;
+      box-shadow: 0 17px 45px #02060973;
+    }
+    .report-image img { width: 100%; height: auto; }
+    .report-link > span:last-child { display: inline-block; margin-top: .8rem; }
+    .report-note { margin: .35rem 0 0; }
+    .auction {
+      border: 1px solid #796744;
+      border-radius: 1rem;
+      background: radial-gradient(ellipse at 90% 10%, #68512555, transparent 62%), linear-gradient(135deg, #1a2b37, #121d28);
+      padding: clamp(1.1rem, 4.4vw, 3rem);
+    }
+    .auction-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.75rem; margin: 1.45rem 0 0; }
+    .auction-stat { border-top: 1px solid #a8905e80; padding-top: .7rem; }
+    .auction-stat h3 { margin: .45rem 0 0; font-size: 1.06rem; }
+    .auction-stat p { margin: .5rem 0 0; color: var(--muted); font-size: .93rem; }
+    .auction-stat .auction-value { margin: 0; color: var(--gold); letter-spacing: -.05em; font: 700 clamp(2.5rem, 6vw, 4.5rem)/1 Georgia, serif; }
+    .workflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .track { background: linear-gradient(150deg, #182b3b, #111f2d); border: 1px solid var(--line); border-top: 2px solid #85abc5; border-radius: .65rem; padding: clamp(1rem, 3vw, 1.6rem); }
+    .track:last-child { border-top-color: var(--gold); }
+    .track p { margin-bottom: 0; color: var(--muted); }
+    .quote { margin: 1rem 0 1.4rem; }
+    blockquote { margin: 0 0 .65rem; border-left: 3px solid var(--gold); padding-left: 1rem; font: 1.45rem/1.4 Georgia, serif; }
+    .footer { border-top: 1px solid var(--line); padding: 1rem 0 1.6rem; }
+    @media (max-width: 760px) {
+      .hero .wrap, .results-layout { grid-template-columns: minmax(0, 1fr); }
+      .coin-display { width: min(100%, 24rem); }
+      .report { width: min(100%, 34rem); margin-inline: auto; }
+    }
+    @media (max-width: 540px) {
+      .auction-figures, .workflow { grid-template-columns: minmax(0, 1fr); }
+      .intro { margin: 1rem 0; }
+      .actions { font-size: .92rem; }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to case study</a>
   <header class="page-header">
-    <a class="brand" href="/">Fused Distribution</a>
-    <nav class="nav" aria-label="Primary">
-      <div class="nav-pages"><a href="/projects/">Projects</a><a href="/pricing/">Pricing</a></div>
-    </nav>
+    <div class="wrap">
+      <a class="brand" href="/">Fused Distribution</a>
+      <nav class="nav-pages" aria-label="Primary">
+        <a href="/projects/">Projects</a><a href="/pricing/">Pricing</a>
+      </nav>
+    </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main">
     <header class="hero">
-      <div>
-        <p class="client">Coins and Auctions Since 1994 · Vancouver, WA</p>
-        <h1>From auction inventory to 49,869 organic views</h1>
-        <p class="intro">Fused worked with Ken Vilkin and his team to give collectors two reasons to watch. Short videos showed coins in upcoming auctions, and Coin History Talk explored the history behind real specimens.</p>
+      <div class="wrap">
+        <div>
+          <p class="client">Coins and Auctions Since 1994 · Vancouver, WA</p>
+          <h1>From auction inventory to <span>49,869 organic views</span></h1>
+          <p class="intro">Fused worked with Ken Vilkin and his team to turn auction inventory into short previews and tell the stories behind real coins on Coin History Talk.</p>
+          <div class="actions">
+            <a class="button" href="#results">See campaign results</a>
+            <a href="#december-auction">December 9 auction results</a>
+          </div>
+        </div>
+        <figure class="specimen">
+          <div class="coin-display">
+            <img class="obverse" src="/coin-history-talk/img/fort-vancouver-obverse.webp" width="840" height="840" alt="Obverse of a Fort Vancouver Centennial half dollar" fetchpriority="high">
+            <img class="reverse" src="/coin-history-talk/img/fort-vancouver-reverse.webp" width="840" height="840" alt="Reverse of the Fort Vancouver Centennial half dollar">
+          </div>
+          <figcaption>The Fort Vancouver half dollar featured on Coin History Talk</figcaption>
+        </figure>
       </div>
-      <figure class="specimen">
-        <img src="/coin-history-talk/img/fort-vancouver-obverse.webp" width="840" height="840" alt="Obverse of a Fort Vancouver Centennial half dollar">
-        <figcaption>The Fort Vancouver half dollar featured on Coin History Talk</figcaption>
-      </figure>
     </header>
 
-    <section class="band" aria-labelledby="results">
-      <h2 id="results">30 days of short video</h2>
-      <p class="period">October 31 to November 29, 2026 · Facebook and Instagram · Organic distribution</p>
-      <dl class="metrics">
-        <div class="metric"><dt>Combined account views</dt><dd>49,869</dd></div>
-        <div class="metric"><dt>Reel publishes</dt><dd>101</dd></div>
-        <div class="metric"><dt>New follows recorded</dt><dd>208</dd></div>
-        <div class="metric"><dt>Facebook video watch hours</dt><dd>41.1</dd></div>
-        <div class="metric"><dt>Interactions</dt><dd>608</dd></div>
-        <div class="metric"><dt>Profile and page visits</dt><dd>597</dd></div>
-      </dl>
-      <p>Views rose <strong>86% in the second half</strong>, from 17,424 in the first 15 days to 32,445 in the next 15. The busiest day reached 6,544 views on November 16.</p>
-      <p class="source">Sources include the December 4 progress workup, Facebook and Instagram insights, and the platform’s published-format report. Instagram follow records cover 12 days. The Facebook watch total covers videos published during the campaign.</p>
-    </section>
+    <div class="wrap">
+      <section class="band" aria-labelledby="results">
+        <div class="results-layout">
+          <div>
+            <h2 id="results">30 days of short video</h2>
+            <p class="period">October 31 to November 29, 2026 · Facebook and Instagram · Organic distribution</p>
+            <dl class="metrics">
+              <div class="metric"><dt>Combined account views</dt><dd>49,869</dd></div>
+              <div class="metric"><dt>Reel publishes</dt><dd>101</dd></div>
+              <div class="metric"><dt>New follows recorded</dt><dd>208</dd></div>
+              <div class="metric"><dt>Facebook video watch hours</dt><dd>41.1</dd></div>
+              <div class="metric"><dt>Interactions</dt><dd>608</dd></div>
+              <div class="metric"><dt>Profile and page visits</dt><dd>597</dd></div>
+            </dl>
+            <div class="comparison">
+              <h3>86% more views in the second half</h3>
+              <div class="comparison-row">
+                <div class="comparison-label"><span>Oct. 31 to Nov. 14</span><strong>17,424</strong></div>
+                <span class="bar-track" aria-hidden="true"><span class="bar" style="--share:53.7%"></span></span>
+              </div>
+              <div class="comparison-row">
+                <div class="comparison-label"><span>Nov. 15 to Nov. 29</span><strong>32,445</strong></div>
+                <span class="bar-track" aria-hidden="true"><span class="bar emphasis" style="--share:100%"></span></span>
+              </div>
+              <p class="peak">Peak day was November 16 with 6,544 views.</p>
+            </div>
+            <p class="source">Sources include the December 4 progress workup, Facebook and Instagram insights, and the platform’s published-format report.</p>
+          </div>
+          <figure class="report">
+            <a class="report-link" href="/case-studies/coins-and-auctions-since-1994/campaign-progress.png" aria-label="Open the full-size campaign progress graphic">
+              <span class="report-image">
+                <img src="/case-studies/coins-and-auctions-since-1994/campaign-progress.png" width="1275" height="1650" loading="lazy" decoding="async" alt="Thirty-day campaign graphic with total views, reels published, new follows, and a daily views chart.">
+              </span>
+              <span>View the full-size progress graphic</span>
+            </a>
+            <figcaption>
+              <p class="report-note">The graphic rounds Facebook watch time for videos published during the campaign to 41 hours. Instagram follow records cover 12 days.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-    <section class="band" aria-labelledby="december-auction">
-      <h2 id="december-auction">December 9 live auction</h2>
-      <p>The auction drew 147 unique bidder accounts. Of those, 35 (<strong>23.8%</strong>) had placed no bids in the previous four auctions.</p>
-      <p>Bidders placed 14,038 bids across 662 lots, a <strong>16.5% increase</strong> from the 12,051 bids recorded on November 18.</p>
-      <p class="source">Source is the December 9, 2026 auction audit. Bidder accounts were counted once per sale.</p>
-    </section>
+      <section class="band" aria-labelledby="december-auction">
+        <div class="auction">
+          <h2 id="december-auction">December 9 live auction</h2>
+          <div class="auction-figures">
+            <div class="auction-stat">
+              <p class="auction-value">23.8%</p>
+              <h3>Bidder accounts absent from the prior four sales</h3>
+              <p>35 of 147 unique bidder accounts had placed no bids in the previous four auctions.</p>
+            </div>
+            <div class="auction-stat">
+              <p class="auction-value">16.5%</p>
+              <h3>Increase in bids since November 18</h3>
+              <p>Bidders placed 14,038 bids across 662 lots, compared with 12,051 bids on November 18.</p>
+            </div>
+          </div>
+          <p class="source">Source is the December 9, 2026 auction audit. Bidder accounts were counted once per sale.</p>
+        </div>
+      </section>
 
-    <section class="band" aria-labelledby="workflow">
-      <h2 id="workflow">Two ways to put real coins on screen</h2>
-      <div class="workflow">
-        <article class="track">
-          <h3>Auction previews</h3>
-          <p>Start with photos from the actual auction lot and confirm the coin and listing details. Draft an opening around something a collector can see. Review the narration, captions, and listing details before the video goes out.</p>
-        </article>
-        <article class="track">
-          <h3>Coin History Talk</h3>
-          <p>Start with a real specimen and a question about its design, mint, or era. Check the story against primary sources, then pair close-up coin images with narration and captions.</p>
-          <p><a href="/coin-history-talk/">Explore Coin History Talk</a> or <a href="/blog/fort-vancouver-centennial-half-dollar/">watch the Fort Vancouver half dollar story</a>.</p>
-        </article>
-      </div>
-    </section>
+      <section class="band" aria-labelledby="workflow">
+        <h2 id="workflow">Two ways to put real coins on screen</h2>
+        <div class="workflow">
+          <article class="track">
+            <h3>Auction previews</h3>
+            <p>Start with photos from the actual auction lot and confirm the coin and listing details. Draft an opening around something a collector can see. Review the narration, captions, and listing details before the video goes out.</p>
+          </article>
+          <article class="track">
+            <h3>Coin History Talk</h3>
+            <p>Start with a real specimen and a question about its design, mint, or era. Check the story against primary sources, then pair close-up coin images with narration and captions.</p>
+            <p><a href="/coin-history-talk/">Explore Coin History Talk</a> or <a href="/blog/fort-vancouver-centennial-half-dollar/">watch the Fort Vancouver half dollar story</a>.</p>
+          </article>
+        </div>
+      </section>
 
-    <section class="band" aria-labelledby="testimonial">
-      <h2 id="testimonial">Ken on Coin History Talk</h2>
-      <figure class="quote">
-        <blockquote>The website he made for Coin History Talk is fantastic and promising.</blockquote>
-        <figcaption>Ken Vilkin, Coins and Auctions Since 1994</figcaption>
-      </figure>
-      <a class="button" href="/website-preview/?source=case-study&amp;intent=consultation">Talk to Fused about your content</a>
-    </section>
+      <section class="band" aria-labelledby="testimonial">
+        <h2 id="testimonial">Ken on Coin History Talk</h2>
+        <figure class="quote">
+          <blockquote>The website he made for Coin History Talk is fantastic and promising.</blockquote>
+          <figcaption>Ken Vilkin, Coins and Auctions Since 1994</figcaption>
+        </figure>
+        <a class="button" href="/website-preview/?source=case-study&amp;intent=consultation">Talk to Fused about your content</a>
+      </section>
+    </div>
   </main>
   <footer class="footer"><div class="wrap"><a href="/projects/">Fused client work and project previews</a></div></footer>
 </body>
