@@ -222,6 +222,97 @@ header.topbar .nav-dropdown-divider { height: 1px; margin: 4px 6px; background: 
   header.topbar.fx-open .nav-cta { width: 100%; min-height: 48px; }
 }
 
+/* Canonical Technology Solutions header look (matches /projects/, /pricing/, /faq/).
+   Opt in with class="fx-std" on header.topbar so a page's own inline header CSS
+   (font, width, link colours, underlines) cannot drift from the original pages. */
+header.topbar.fx-std {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  padding: 20px 30px;
+  background: rgba(7, 16, 22, 0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: normal;
+  position: relative;
+  z-index: 50;
+}
+header.topbar.fx-std .brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  font-size: 16px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #ecf8fb;
+  min-height: 0;
+}
+header.topbar.fx-std .brand-mark {
+  display: block;
+  color: #58d6ff;
+  font-size: 1.95rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 16px rgba(88, 214, 255, 0.3);
+}
+header.topbar.fx-std .brand-sub {
+  display: block;
+  margin-top: 4px;
+  color: rgba(236, 248, 251, 0.72);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+header.topbar.fx-std .nav a,
+header.topbar.fx-std .nav-toggle { text-decoration: none; }
+header.topbar.fx-std .nav-pages {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(88, 214, 255, 0.18);
+  background: rgba(7, 15, 23, 0.56);
+}
+header.topbar.fx-std .nav-pages > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 0;
+  padding: 9px 12px;
+  border-radius: 999px;
+  color: #ecf8fb;
+}
+header.topbar.fx-std .nav-toggle { color: rgba(239, 252, 255, 0.9); }
+header.topbar.fx-std .nav-pages > a:hover,
+header.topbar.fx-std .nav-pages > a:focus-visible,
+header.topbar.fx-std .nav-pages > a.active,
+header.topbar.fx-std .nav-toggle:hover,
+header.topbar.fx-std .nav-toggle:focus-visible,
+header.topbar.fx-std .nav-toggle.active,
+header.topbar.fx-std .nav-item:hover > .nav-toggle,
+header.topbar.fx-std .nav-item:focus-within > .nav-toggle { color: #58d6ff; }
+header.topbar.fx-std .nav-dropdown a:hover,
+header.topbar.fx-std .nav-dropdown a:focus-visible,
+header.topbar.fx-std .nav-dropdown a.active { color: #58d6ff; }
+header.topbar.fx-std .nav-cta {
+  color: #ecf8fb;
+  min-width: 130px;
+  border-color: rgba(97, 255, 215, 0.38);
+  background: rgba(97, 255, 215, 0.08);
+}
+header.topbar.fx-std .nav-cta:hover,
+header.topbar.fx-std .nav-cta:focus-visible { color: #58d6ff; }
+@media (max-width: 1180px) {
+  header.topbar.fx-std { padding: 16px; }
+  header.topbar.fx-std .brand-mark { font-size: clamp(1.3rem, 6.5vw, 1.95rem); }
+}
+
 /* Server-rendered archive on /blog/ (src/blog-archive.js). */
 .fx-archive { margin: 40px 0 0; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(97, 255, 215, 0.16); background: rgba(7, 15, 23, 0.56); }
 .fx-archive summary { cursor: pointer; font-weight: 700; color: var(--accent, #61ffd7); min-height: 44px; display: flex; align-items: center; }
