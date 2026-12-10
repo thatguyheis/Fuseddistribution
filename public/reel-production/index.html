@@ -36,9 +36,10 @@
     .wrap { width: min(73rem, 100% - 2rem); margin-inline: auto; }
     .skip { position: absolute; top: .5rem; left: 1rem; z-index: 5; padding: .5rem; background: var(--background); }
     .skip:not(:focus) { transform: translateY(-160%); }
-    .header { border-bottom: 1px solid var(--line); }
-    .header .wrap { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 65px; }
+    .header { max-width: 73rem; margin-inline: auto; padding-inline: 1rem; border-bottom: 1px solid var(--line); }
     .brand { color: var(--text); font-size: 1.08rem; font-weight: 820; text-decoration: none; }
+    .brand-mark { display: block; font-size: 1.35rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+    .brand-sub { display: block; margin-top: 3px; color: var(--muted); font-size: .63rem; letter-spacing: .16em; text-transform: uppercase; }
     .nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.05rem; }
     .nav { justify-content: end; }
     .nav a, .footer a { color: var(--muted); font-size: .94rem; }
@@ -97,13 +98,12 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="wrap">
-      <a class="brand" href="/">Fused Distribution</a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/projects/">Technology Solutions</a><a href="/pricing/">Pricing</a>
-      </nav>
-    </div>
+  <header class="header topbar">
+    <a class="brand" href="/" aria-label="Fused Distribution home"><span class="brand-mark">Fused</span><span class="brand-sub">Distribution</span></a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-pages"><a href="/">Home</a></div>
+      <div class="nav-actions"><a class="nav-cta" href="/website-preview/?source=reel-production&amp;intent=consultation">Get Started</a></div>
+    </nav>
   </header>
   <main id="main">
     <header class="hero">
