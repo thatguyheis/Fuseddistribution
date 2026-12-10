@@ -66,11 +66,11 @@ export function startDashboard({base,dept,name,roleLabel,sections,titles,renderS
     renderNav();
     $('identity').textContent=state.actor.role==='owner'?'Owner':state.actor.name+' · '+(state.actor.role==='admin'?'Admin':typeof roleLabel==='object'?roleLabel[state.actor.role]||'':roleLabel);
     view.replaceChildren();view.setAttribute('aria-busy','false');
-    view.append(el('div',{class:'page-head'},el('div',{},el('h1',{},titles[section]),
+    view.append(el('div',{class:'page-head'},el('div',{},el('h2',{class:'section-title'},titles[section]),
       dated.includes(section)?el('p',{class:'muted compact'},new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date())):null)));
     const content=el('div',{class:'stack'});view.append(content);
     renderSection(content,state,api,section);
-    document.title=titles[section]+' | '+name;
+    document.title=name+' | '+titles[section];
   }
-  load().catch(error=>{view.setAttribute('aria-busy','false');view.replaceChildren(el('h1',{},name),el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));});
+  load().catch(error=>{view.setAttribute('aria-busy','false');view.replaceChildren(el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));});
 }

@@ -2,7 +2,7 @@
 const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
 const money = cents => usd.format(cents/100);
 const ship = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'});
-const saleStatus = {offered:'Awaiting payment',paid:'Paid · on packing list',declined:'Declined',expired:'Parcel shipped first'};
+const saleStatus = {offered:'Awaiting payment',paid:'Paid · on packing list',declined:'Declined',expired:'Offer expired'};
 let spotOverride = {silver:null,gold:null};
 let spotFeed = null; // {silver,gold,prev}
 

@@ -126,10 +126,12 @@ export function handleService(sql,action,data,actor) {
       if (ticket.caseId) return {id,caseId:ticket.caseId};
       if (ticket.status==='closed') fail('Reopen the service record before sending it to shipping.',409);
       if (!ticket.orderId) fail('Link a shipping order before opening its exception.',409);
-      const summary=('Case '+ticket.caseNumber+': '+clean(data.summary,'summary for shipping',580,{required:true,multiline:true}).replace(/\s+/g,' ')).slice(0,600);
+      const prefix='Case '+ticket.caseNumber+': ';
+      const summary=typeof data.summary==='string' ? data.summary.replace(/\s+/g,' ') : data.summary;
+      const detail=prefix+clean(summary,'summary for shipping',600-prefix.length,{required:true});
       const nextAction=clean(data.nextAction,'next action',320,{multiline:true}).replace(/\s+/g,' ') || 'Review the customer service request and record the outcome.';
       const result=createShippingCase(sql,{
-        orderId:ticket.orderId,kind:data.kind ?? 'other',detail:summary,owner:data.owner || 'Shipping lead',
+        orderId:ticket.orderId,kind:data.kind ?? 'other',detail,owner:data.owner || 'Shipping lead',
         nextAction,due:data.due || at,blocking:data.blocking ?? false
       },actor);
       // The desk transaction commits the shipping case and private ticket link together.

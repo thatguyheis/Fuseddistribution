@@ -74,6 +74,8 @@ export function initOrders(sql) {
     `CREATE TABLE IF NOT EXISTS cases(id TEXT PRIMARY KEY, orderId TEXT NOT NULL, kind TEXT NOT NULL, owner TEXT NOT NULL, detail TEXT NOT NULL, nextAction TEXT NOT NULL, due TEXT NOT NULL, blocking INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'open', resolution TEXT NOT NULL DEFAULT '', createdBy TEXT NOT NULL, createdAt TEXT NOT NULL, resolvedBy TEXT NOT NULL DEFAULT '', resolvedAt TEXT NOT NULL DEFAULT '', caseKey TEXT)`,
     "CREATE UNIQUE INDEX IF NOT EXISTS open_source_case ON cases(orderId,caseKey) WHERE status='open' AND caseKey IS NOT NULL",
     'CREATE INDEX IF NOT EXISTS cases_by_order ON cases(orderId,status)',
+    `CREATE TABLE IF NOT EXISTS buyer_reviews(caseId TEXT PRIMARY KEY REFERENCES cases(id), previousBuyer TEXT NOT NULL,
+      previousShow TEXT NOT NULL, previousDue TEXT NOT NULL, splitOrderId TEXT REFERENCES orders(id))`,
     `CREATE TABLE IF NOT EXISTS trackingEvents(id TEXT PRIMARY KEY, orderId TEXT NOT NULL, event TEXT NOT NULL, detail TEXT NOT NULL, carrier TEXT NOT NULL, tracking TEXT NOT NULL, createdAt TEXT NOT NULL, createdBy TEXT NOT NULL)`
   ];
   for (const schema of schemas) sql.exec(schema);
@@ -93,7 +95,8 @@ export function ordersState(sql) {
   return {
     shows: sql.exec('SELECT * FROM shows ORDER BY name,id').toArray(),
     orders, lines,
-    cases: sql.exec('SELECT * FROM cases ORDER BY status,due,createdAt').toArray(),
+    cases: sql.exec(`SELECT c.*,b.previousBuyer,b.splitOrderId FROM cases c LEFT JOIN buyer_reviews b ON b.caseId=c.id
+      ORDER BY c.status,c.due,c.createdAt`).toArray(),
     trackingEvents: sql.exec('SELECT * FROM trackingEvents ORDER BY createdAt DESC,rowid DESC').toArray()
   };
 }
@@ -183,6 +186,16 @@ function applySale(sql,row,actor) {
     }
     return id;
   }
+  if (order && order.buyerRef!==row.buyerRef && first(sql,"SELECT id FROM lines WHERE orderId=? AND source IN ('addon','giveaway') LIMIT 1",id)) {
+    const reviewId=caseRecord(sql,id,{
+      kind:'packing',owner:'Data entry',blocking:true,due:new Date().toISOString(),
+      detail:'The settlement changed the buyer on a parcel with a paid add-on or claimed prize.',
+      nextAction:'Verify the original recipient and separate their items before releasing the corrected order.'
+    },actor,'buyer-correction');
+    // A second settlement correction must preserve the original recipient of the held items.
+    sql.exec('INSERT INTO buyer_reviews(caseId,previousBuyer,previousShow,previousDue) VALUES(?,?,?,?) ON CONFLICT(caseId) DO NOTHING',
+      reviewId,order.buyerRef,order.showId,order.due);
+  }
   if (orderChanged) {
     sql.exec('UPDATE orders SET showId=?,buyerRef=?,due=?,settlement=? WHERE id=?',row.showId,row.buyerRef,row.due,row.settlement,id);
   }
@@ -221,10 +234,32 @@ export function appendFulfillmentLine(sql, data, actor) {
   }
   eligible(order);
   if (handedOff(order)) fail('The parcel has already been dispatched.',409);
+  if (first(sql,"SELECT id FROM cases WHERE orderId=? AND caseKey='buyer-correction' AND status='open'",order.id)) {
+    fail('Resolve the buyer correction before adding more items to this parcel.',409);
+  }
   const id = crypto.randomUUID();
   sql.exec('INSERT INTO lines(id,orderId,source,lineRef,description,qty,sku,bin) VALUES(?,?,?,?,?,?,?,?)',id,order.id,source,key,description,qty,sku,bin);
   sql.exec("UPDATE orders SET status='ready',carrier='',tracking='' WHERE id=?",order.id);
   return id;
+}
+
+function resolveBuyerReview(sql,item,review,data,actor) {
+  permitted(actor,administration);
+  if (data.confirmBuyerReview!==true) fail('Confirm the item and recipient check to release this hold.',409);
+  const buyer=text(data.verifiedBuyer,'verified original buyer reference',96,true);
+  if (review.previousBuyer && buyer!==review.previousBuyer) fail('The original buyer reference does not match.',409);
+  const order=getOrder(sql,item.orderId);
+  if (handedOff(order)) fail('This parcel has already been dispatched.',409);
+  sql.exec('UPDATE lines SET picked=0 WHERE orderId=?',order.id);
+  if (order.buyerRef===buyer) return;
+  const extras=sql.exec("SELECT source FROM lines WHERE orderId=? AND source IN ('addon','giveaway')",order.id).toArray();
+  if (!extras.length) fail('No supplemental items are available to separate.',409);
+  const ref='Repack-'+order.ref.slice(0,46)+'-'+crypto.randomUUID();
+  const splitOrderId=createOrder(sql,{ref,channel:order.channel,buyerRef:buyer,showId:review.previousShow,due:review.previousDue,
+    settlement:extras.some(line=>line.source==='addon')?'paid':'prize'});
+  // Move existing issued lines. The owning ledgers follow those lines, preserving every original receipt and stock movement.
+  sql.exec("UPDATE lines SET orderId=?,picked=0 WHERE orderId=? AND source IN ('addon','giveaway')",splitOrderId,order.id);
+  sql.exec('UPDATE buyer_reviews SET splitOrderId=? WHERE caseId=?',splitOrderId,item.id);
 }
 
 function saveShow(sql, data) {
@@ -338,6 +373,11 @@ export function handleOrders(sql, action, data, actor) {
         const resolution=text(data.resolution,'resolution',600,true);
         if (item.status!=='open' && item.resolution===resolution) return {id:item.id};
         if (item.status!=='open') fail('The case is already resolved.',409);
+        if (item.caseKey==='buyer-correction') {
+          const review=first(sql,'SELECT * FROM buyer_reviews WHERE caseId=?',item.id);
+          if (!review) fail('The original buyer record is unavailable. Keep the parcel on hold.',409);
+          resolveBuyerReview(sql,item,review,data,actor);
+        }
         sql.exec("UPDATE cases SET status='resolved',resolution=?,resolvedBy=?,resolvedAt=? WHERE id=?",resolution,actor.name,new Date().toISOString(),item.id);
       } else {
         if (item.status!=='open') fail('The case is already resolved.',409);

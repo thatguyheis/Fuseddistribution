@@ -1,12 +1,12 @@
 # Fused Dashboard
 
-The Fused Dashboard has four parts: the **Fused Shipping Dashboard** at `/shipping/`, the **Fused Customer Service Dashboard** at `/customer-service/`, the **Fused Trader Dashboard** at `/traders/` and the **Fused Streamer Dashboard** at `/streamers/`. Each has its own sign-in page, cookie and API namespace over one shared store. The owner link works on all four (`/traders/login#<owner key>`); anyone signed into shipping with access can open the others without a second link.
+The department switcher opens Shipping (`/shipping/`), Customer Service (`/customer-service/`), Trader (`/traders/`), Streamer (`/streamers/`), Social Media (`/social/`) and Video Review (`/coin-review/`) according to the signed-in role. Data entry staff use the Data Entry Dashboard at `/shipping/`. The video desk also accepts direct production and reviewer invitations.
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
 ## Admin access for leadership
 
-The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across Shipping, Customer Service, Trader and Streamer, including the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions on all dashboards.
+The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across all dashboard departments, including video review, the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions on all dashboards.
 
 ## First shift
 

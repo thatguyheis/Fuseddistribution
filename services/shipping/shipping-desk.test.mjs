@@ -165,6 +165,17 @@ test('the streamer dashboard tracks giveaways; owner and streamers only; winners
   stream=await (await call('/streamers/api/state','GET',joStream)).json();
   assert.equal(stream.awards[0].status,'issued');
   assert.equal(stream.orders.length,1);assert.equal(stream.orders[0].buyerRef,undefined);
+  const prizeOrderId=stream.orders[0].id;
+  const prizeLine=state.lines.find(line=>line.orderId===prizeOrderId);
+  assert.equal((await change('/shipping/api/action',ownerShip,'line.pick',{id:prizeLine.id,picked:true})).status,200);
+  assert.equal((await change('/shipping/api/action',ownerShip,'order.advance',{id:prizeOrderId,status:'packed'})).status,200);
+  assert.equal((await change('/shipping/api/action',ownerShip,'case.open',{
+    orderId:prizeOrderId,kind:'packing',owner:'Shipping',detail:'Fixture private case',
+    nextAction:'Verify the package',due:'2026-12-12T18:00:00Z',blocking:true
+  })).status,200);
+  const held=await (await call('/streamers/api/state','GET',joStream)).json();
+  assert.equal(held.orders[0].status,'hold');
+  assert.equal(held.cases,undefined);
   // Stream reports post sales and take freebies out of shipping stock, all or nothing.
   state=await (await call('/shipping/api/state','GET',ownerShip)).json();
   const before=state.inventory.find(i=>i.sku==='GA-DIME').onHand;
@@ -518,6 +529,16 @@ test('Social Media Dashboard: staff send photos, reviewers download them, one li
   assert.deepEqual(new Uint8Array(await download.arrayBuffer()),jpeg);
   assert.equal((await call('/social/api/requests/'+lost+'/photos/'+lostPhoto,ownerSocial)).status,200);
   assert.equal((await call('/social/api/requests/'+id+'/photos/'+photos[1],hostCookie)).status,403);
+  const archive='/social/api/requests/'+id+'/photos.zip';
+  assert.equal((await call(archive)).status,401);
+  assert.equal((await call(archive,hostCookie)).status,403);
+  const archiveResponse=await call(archive,social+'='+media[social]);
+  assert.equal(archiveResponse.status,200);
+  assert.match(archiveResponse.headers.get('Content-Disposition'),/^attachment; filename="request-.*-photos\.zip"$/);
+  const zip=Buffer.from(await archiveResponse.arrayBuffer());
+  assert.equal(zip.readUInt32LE(0),0x04034b50);
+  assert.equal(zip.readUInt16LE(zip.length-12),2);
+  assert.equal(zip.length,Number(archiveResponse.headers.get('Content-Length')));
 
   // Department switcher: owner opens Social and the coin desk from Shipping with one session.
   const ownerShip=owner('__Secure-shipping_session');

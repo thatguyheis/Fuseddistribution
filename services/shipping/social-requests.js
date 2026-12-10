@@ -51,7 +51,7 @@ export async function listSocialRequests(highlights, before) {
 }
 // Reviewer view for Owner and Admin: every highlight request in the shared inbox
 // (all roles), with photo details so the dashboard can preview and download them.
-const photoTypes=['image/jpeg','image/png','image/webp','image/heif','image/avif'];
+const photoTypes=['image/heic','image/jpeg','image/png','image/webp','image/heif','image/avif'];
 const photoId=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const text=(value,max)=>typeof value==='string'?value.slice(0,max):'';
 function photoList(item){
@@ -103,6 +103,23 @@ export async function highlightPhoto(highlights, id, photo, download) {
     }
   } catch {}
   return Response.json({error:'Could not load the photo. Try again shortly.'},{status:503});
+}
+
+// The request object validates every original and streams one ZIP.
+export async function highlightArchive(highlights,id) {
+  if (!photoId.test(id)) return Response.json({error:'Request not found.'},{status:404});
+  if (!highlights) return Response.json({error:'The request inbox is unavailable.'},{status:503});
+  try {
+    const result=await highlights.get(highlights.idFromName(id)).fetch('https://requests.internal/'+id+'?archive=1');
+    if ([404,409,413].includes(result.status)) return new Response(await result.text(),{status:result.status,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    if (result.ok && result.headers.get('Content-Type')==='application/zip') {
+      const headers=new Headers({'Content-Type':'application/zip','Content-Disposition':'attachment; filename="request-'+id+'-photos.zip"','Cache-Control':'private, no-store'});
+      const length=result.headers.get('Content-Length');
+      if (length) headers.set('Content-Length',length);
+      return new Response(result.body,{headers});
+    }
+  } catch {}
+  return Response.json({error:'Could not download the archive. Try again.'},{status:503});
 }
 
 // Photos uploaded for a request that were left out of the sent form. Kept for recovery.

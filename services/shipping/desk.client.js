@@ -51,7 +51,7 @@ function table(head,rows){
 }
 function badge(text,tone=''){return el('span',{class:'badge '+tone},text);}
 function empty(title,detail){return el('div',{class:'empty'},el('h3',{},title),detail?el('p',{},detail):null);}
-function head(title,actions){return el('div',{class:'page-head'},el('div',{},el('h1',{},title),el('p',{class:'muted compact'},tab==='today'?new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date()):null)),actions);}
+function head(title,actions){return el('div',{class:'page-head'},el('div',{},el('h2',{class:'section-title'},title),el('p',{class:'muted compact'},tab==='today'?new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}).format(new Date()):null)),actions);}
 function panel(title,...kids){return el('section',{class:'panel'},el('div',{class:'panel-head'},el('h2',{},title)),...kids);}
 function input(type='text',attrs={}){return el('input',{type,...attrs});}
 function select(opts,current='',attrs={}){
@@ -123,7 +123,7 @@ function currentOrders(){return state.orders||[];}
 function openCases(){return state.cases.filter(c=>c.status==='open');}
 function openHolds(id){return openCases().filter(c=>c.orderId===id&&c.blocking);}
 function isReleased(o){return ['paid','prize'].includes(o.settlement);}
-function orderLabel(o){if(o.status==='ready'&&(!isReleased(o)||openHolds(o.id).length))return 'On hold';return statuses[o.status]||human(o.status);}
+function orderLabel(o){if(['ready','packed'].includes(o.status)&&(!isReleased(o)||openHolds(o.id).length))return 'On hold';return statuses[o.status]||human(o.status);}
 function orderTone(o){return orderLabel(o)==='On hold'?'warn':o.status==='delivered'?'ok':'';}
 function pendingAddons(id){return (state.traderSales||[]).filter(s=>s.orderId===id&&saleDisplayStatus(s,state)==='offered');}
 function orderRow(o){
@@ -140,7 +140,7 @@ function showToday(){
   view.append(head('Today’s shipping',el('div',{class:'actions'},['owner','admin','office','host'].includes(state.actor.role)?el('a',{class:'button',href:'/shipping/api/open/social'},leadership(state.actor)?'Social requests':'Request a coin'):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
   const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
-  const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed').length]];
+  const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed'&&orderLabel(o)!=='On hold').length]];
   view.append(el('div',{class:'stats'},counts.map(([label,count])=>el('div',{class:'stat'},el('span',{},label),el('strong',{},count)))));
   const work=orders.filter(o=>['ready','packed'].includes(o.status));
   const q=panel('Outbound queue',work.length?table(['Order','Source / show','Ship by','Packing status','Tracking'],work.slice(0,12).map(orderRow)):empty('No parcels waiting to ship',canOffice()?'Import a settled sale or enter a packing line to start the queue.':'Orders appear here when data entry imports a settlement.'));
@@ -159,7 +159,7 @@ function orderPage(){
     const key=f.text.trim().toLowerCase(),list=state.orders.filter(o=>{
       if(f.channel&&o.channel!==f.channel)return false;
       if(f.status==='hold'&&orderLabel(o)!=='On hold')return false;
-      if(f.status&&f.status!=='hold'&&(o.status!==f.status||(f.status==='ready'&&orderLabel(o)==='On hold')))return false;
+      if(f.status&&f.status!=='hold'&&(o.status!==f.status||(orderLabel(o)==='On hold')))return false;
       if(!key)return true;
       const show=state.shows.find(s=>s.id===o.showId);
       return [o.ref,...(state.actor.role==='trader'?[]:[o.tracking,o.buyerRef]),show?.name,show?.host,...state.lines.filter(l=>l.orderId===o.id).map(l=>[l.lot,l.sku,l.bin,l.description].join(' '))].join(' ').toLowerCase().includes(key);
@@ -236,7 +236,11 @@ function openOrder(id){
     const hand=button('Hand to carrier',()=>trackingForm(o,true));hand.disabled=holds||!isReleased(o);tools.prepend(hand);
   }
   const events=(state.trackingEvents||[]).filter(t=>t.orderId===id),tracker=el('section',{class:'stack unit'},el('h3',{},'Carrier tracking'),dtList([['Carrier',o.carrier],['Tracking number',o.tracking]]));
-  if(canShip())tracker.append(button(locked?'Record carrier event':'Record shipping label',()=>trackingForm(o,false),'secondary'));
+  if(canShip()){
+    const record=button(locked?'Record carrier event':'Record shipping label',()=>trackingForm(o,false),'secondary');
+    record.disabled=!locked&&(holds||!isReleased(o));
+    tracker.append(record);
+  }
   if(state.integrations?.fedex && canShip() && /fed\s*ex/i.test(o.carrier||'') && o.tracking){
     const carrierResult=el('p',{class:'muted','aria-live':'polite'});
     const lookup=button('Check FedEx tracking',async()=>{
@@ -286,7 +290,28 @@ function caseDetail(id){
     el('div',{},el('h3',{},'Reported problem'),el('p',{},c.detail)),el('div',{},el('h3',{},'Next action'),el('p',{},c.nextAction)));
   if(state.actor.role!=='trader')content.append(casePhotos(c,state,{...api,act:async(action,data)=>{const result=await act(action,data);caseDetail(id);return result;}}));
   if(c.resolution)content.append(el('div',{},el('h3',{},'Resolution'),el('p',{},c.resolution),el('small',{},[c.resolvedBy,when(c.resolvedAt)].join(' · '))));
-  content.append(el('div',{class:'actions'},edit?button('Resolve exception',()=>formDialog('Resolve exception',[field('Resolution',el('textarea',{rows:3,required:true,maxLength:600}),'resolution',true)],'Save resolution',async d=>{await act('case.resolve',{id,...d});return 'Exception resolved.';},()=>caseDetail(id))):null,
+  const buyerReview=c.caseKey==='buyer-correction';
+  const canResolve=edit&&(!buyerReview||canOffice());
+  if(buyerReview){
+    if(c.status==='open'){
+      const extras=state.lines.filter(line=>line.orderId===o?.id&&line.source!=='sale');
+      content.append(el('section',{class:'stack unit'},el('h3',{},'Verify the original buyer’s items'),
+        dtList([['Original buyer',c.previousBuyer||'Verify against the original receipt'],['Corrected buyer',o?.buyerRef||'Unassigned']]),
+        el('ul',{},extras.map(line=>el('li',{},line.qty+' × '+line.description))),
+        el('p',{},canOffice()?'Confirm the recipient from the receipt or giveaway record. Set their items aside for a separate parcel if the buyer changed.':'Data entry, Admin or Owner must verify these items before release.')));
+    }else if(c.splitOrderId){
+      const parcel=state.orders.find(row=>row.id===c.splitOrderId);
+      if(parcel)content.append(button('Open separate parcel '+parcel.ref,()=>openOrder(parcel.id),'secondary'));
+    }
+  }
+  content.append(el('div',{class:'actions'},canResolve&&buyerReview?button('Reconcile items',()=>formDialog('Reconcile the buyer correction',[
+    field('Original buyer reference from receipt or award',input('text',{required:true,maxLength:96}),'verifiedBuyer',true),
+    field('Item check and resolution',el('textarea',{rows:3,required:true,maxLength:600}),'resolution',true),
+    el('label',{class:'field wide'},input('checkbox',{required:true,name:'confirmBuyerReview'}),'I checked these items and separated any belonging to a different buyer.')
+  ],'Confirm reconciliation',async d=>{
+    await act('case.resolve',{id,verifiedBuyer:d.verifiedBuyer,resolution:d.resolution,confirmBuyerReview:d.confirmBuyerReview==='on'});
+    return 'Buyer correction resolved.';
+  },()=>caseDetail(id))):canResolve?button('Resolve exception',()=>formDialog('Resolve exception',[field('Resolution',el('textarea',{rows:3,required:true,maxLength:600}),'resolution',true)],'Save resolution',async d=>{await act('case.resolve',{id,...d});return 'Exception resolved.';},()=>caseDetail(id))):null,
     edit?button('Edit follow-up',()=>formDialog('Edit exception follow-up',[field('Assigned to',input('text',{value:c.owner,required:true}),'owner'),dueField('Follow up by',c.due,true),field('Next action',input('text',{value:c.nextAction,required:true,maxLength:320}),'nextAction',true)],'Save follow-up',async d=>{await act('case.update',{id,...d,due:iso(d.due)});return 'Follow-up updated.';},()=>caseDetail(id)),'secondary'):null,
     o?button('View order',()=>openOrder(o.id),'secondary'):null));
   openDialog(kinds[c.kind]||'Order exception',content);
@@ -329,7 +354,7 @@ function render(){
     view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
     ({inventory:(c,st,a)=>{renderInventory(c,st,a);streamReportsPanel(c);},addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);
   }
-  document.title=tabs[tab]+' | Fused Shipping Dashboard';
+  document.title=$('workspace-title').textContent+' | '+tabs[tab];
 }
 // Owner and data entry: stream reports from the Streamer Dashboard, with the freebies they took from stock.
 function streamReportsPanel(container){
@@ -340,5 +365,5 @@ function streamReportsPanel(container){
     table(['Stream','Streamer','Sales','Freebies used','Note'],reportRows(reports.slice(0,30),api,showName,true))));
 }
 load().catch(error=>{
-  view.setAttribute('aria-busy','false');view.replaceChildren(el('h1',{},'Fused Shipping Dashboard'),el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));
+  view.setAttribute('aria-busy','false');view.replaceChildren(el('p',{role:'alert'},error.message),button('Try again',()=>load().catch(fail)));
 });

@@ -1,4 +1,5 @@
-import { photoFormat, validPhotoId, readPhoto, storePhoto, servePhoto } from './photos.js';
+import { photoFormat, validPhotoId, readPhoto, storePhoto, servePhoto, storedPhoto, boundedUpload } from './photos.js';
+import {photoArchive} from './photo-archive.js';
 // Each request keeps its photo in its own object. A separate indexed object lists
 // all completed requests independently of shift dates, daily slots and photo sizes.
 const maxPhoto = 12 * 1024 * 1024;
@@ -49,19 +50,22 @@ export class HighlightRequests {
     const photoId = url.searchParams.get('photo');
     if (request.method === 'GET') {
       // Photos uploaded for this request that the sent form did not include.
-      if (url.searchParams.get('staged') === '1') return Response.json({photos:this.unattached()});
-      if (!photoId) return this.photo();
+      if (url.searchParams.get('staged') === '1') return Response.json({photos:this.details()?this.unattached():[]});
+      if (url.searchParams.get('archive')==='1') return this.archive();
+      const download=url.searchParams.get('download')==='1';
+      if (!this.details()) return fail('Request has not been submitted.',404);
+      if (!photoId) return this.photo(download);
       const info=this.details()?.photos?.find(p=>p.id===photoId) || this.unattached().find(p=>p.id===photoId);
-      return servePhoto(this.sql,'request',info);
+      return servePhoto(this.sql,'request',info,download);
     }
     if (request.method === 'PUT' && validPhotoId(photoId)) return this.stagePhoto(request,photoId);
     const id = url.pathname.slice(1);
     let data = this.details();
     if (!data) {
-      const length = Number(request.headers.get('Content-Length'));
-      if (!length || length > maxPhoto + 65536) return fail('Choose a photo under 12 MB.',413);
+      const encoded=await boundedUpload(request,maxPhoto+65536);
+      if (encoded instanceof Response) return encoded;
       let form;
-      try { form = await request.formData(); } catch { return fail('Invalid request form.'); }
+      try { form = await new Response(encoded,{headers:{'Content-Type':request.headers.get('Content-Type')||''}}).formData(); } catch { return fail('Invalid request form.'); }
       const photo = form.get('photo');
       if (photo && (typeof photo === 'string' || !photo.size || photo.size > maxPhoto)) return fail('Choose a photo under 12 MB.',413);
       let ids;
@@ -95,7 +99,7 @@ export class HighlightRequests {
   unattached() {
     this.prepareStaging();
     const kept=new Set((this.details()?.photos || []).map(p=>p.id));
-    return this.sql.exec('SELECT meta FROM staged_photos').toArray().map(r=>JSON.parse(r.meta)).filter(p=>!kept.has(p.id));
+    return this.sql.exec('SELECT meta FROM staged_photos ORDER BY rowid').toArray().map(r=>JSON.parse(r.meta)).filter(p=>!kept.has(p.id));
   }
   prepareStaging() {
     this.sql.exec('CREATE TABLE IF NOT EXISTS staged_photos(id TEXT PRIMARY KEY,meta TEXT NOT NULL)');
@@ -134,16 +138,22 @@ export class HighlightRequests {
     const row = this.sql.exec('SELECT data FROM submission WHERE id=1').toArray()[0];
     return row ? JSON.parse(row.data) : null;
   }
-  photo() {
-    const data = this.details();
-    if (!data?.photo) return servePhoto(this.sql,'request',data?.photos?.[0]);
-    const sql = this.sql;
-    let offset = 0;
-    const body = new ReadableStream({pull(controller){
-      const part = sql.exec('SELECT bytes FROM photo WHERE part=?',offset++).one();
-      controller.enqueue(new Uint8Array(part.bytes));
-      if (offset*524288 >= data.photo.size) controller.close();
-    }});
-    return new Response(body,{headers:{'Content-Type':data.photo.type,'Content-Length':String(data.photo.size),'Content-Disposition':'inline; filename="highlight-'+data.id+'.'+data.photo.extension+'"'}});
+  legacyInfo(data) {
+    if (!data?.photo) return null;
+    return {...data.photo,name:'highlight-'+data.id+'.'+data.photo.extension};
+  }
+  photo(download) {
+    const data=this.details(), legacy=this.legacyInfo(data);
+    return servePhoto(this.sql,'request',legacy || data?.photos?.[0],download,Boolean(legacy));
+  }
+  archive() {
+    const data=this.details();
+    if (!data) return fail('Request not found.',404);
+    const photos=[];
+    const legacy=this.legacyInfo(data);
+    if (legacy) photos.push(storedPhoto(this.sql,'request',legacy,true));
+    for(const info of [...(data.photos||[]),...this.unattached()]) photos.push(storedPhoto(this.sql,'request',info));
+    if (photos.some(p=>!p)) return fail('An original photo is missing. Download the available photos individually.',409);
+    return photoArchive(data.id,photos);
   }
 }

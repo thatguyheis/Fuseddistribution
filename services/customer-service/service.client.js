@@ -178,7 +178,7 @@ export function renderService(container,state,api) {
     const canHold=['ready','packed'].includes(order.status);
     const fields=[
       el('p',{class:'wide muted compact'},'Shipping will receive the summary and instructions below for '+orderLabel(order)+'. Private contact notes stay in customer service.'),
-      field('Summary for shipping',area('summary',{required:true,rows:3,maxLength:600}),true),
+      field('Summary for shipping',area('summary',{required:true,rows:3,maxLength:600-('Case '+ticket.caseNumber+': ').length}),true),
       field('Exception type',select('kind',{clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'},'other')),
       field('Assign to',input('owner','Shipping lead',{required:true,maxLength:72})),
       field('Next action',input('nextAction','',{required:true,maxLength:320}),true),

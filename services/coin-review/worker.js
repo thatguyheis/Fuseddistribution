@@ -77,10 +77,15 @@ async function highlightRoute(request, env, url, deskRole) {
       const contentHeaders = new Headers();
       for (const k of ['Content-Type','Content-Length','X-Photo-Name']) if (request.headers.has(k)) contentHeaders.set(k,request.headers.get(k));
       internal = new Request('https://requests.internal/'+id+(uploadPhoto?'?photo='+photoId:''),{method:request.method,headers:contentHeaders,body:request.body});
+    } else if (segments.length === 3 && segments[2] === 'photos.zip' && request.method === 'GET' && deskRole) {
+      target = id; internal = new Request('https://requests.internal/'+id+'?archive=1');
     } else if (segments.length === 3 && segments[2] === 'unattached' && request.method === 'GET' && deskRole) {
       target = id; internal = new Request('https://requests.internal/'+id+'?staged=1');
     } else if (((segments.length === 3 && segments[2] === 'photo') || uploadPhoto) && request.method === 'GET' && deskRole) {
-      target = id; internal = new Request('https://requests.internal/'+id+(uploadPhoto?'?photo='+photoId:''));
+      const params = new URLSearchParams();
+      if (uploadPhoto) params.set('photo',photoId);
+      if (url.searchParams.get('download')==='1') params.set('download','1');
+      target = id; internal = new Request('https://requests.internal/'+id+'?'+params);
     }
   }
   if (!internal) return respond('Unavailable with this link.',403);
@@ -106,12 +111,15 @@ export default {
       if (!await roleFor(token, env)) return respond('This invitation is invalid or has expired.', 403);
       return respond(null, 204, 'text/plain', { 'Set-Cookie': cookieName + '=' + token + '; Secure; HttpOnly; SameSite=Strict; Path=' + root + '; Max-Age=43200' });
     }
-    const role = await roleFor(cookieValue(request,cookieName),env)
-      || (await checkPass(env.DESK_HANDOFF_KEY, cookieValue(request,passCookie)) ? 'reviewer' : null);
+    const leadership = await checkPass(env.DESK_HANDOFF_KEY,cookieValue(request,passCookie));
+    const role = await roleFor(cookieValue(request,cookieName),env) || (leadership ? 'reviewer' : null);
+    const workspaceTitle = role==='worker' ? 'Fused Video Production Dashboard' : 'Fused Video Review Dashboard';
     if (path.startsWith(intake)) return highlightRoute(request,env,url,role);
     if (method === 'GET' && path === root) {
       const invitation = /^[A-Za-z0-9_-]{43}$/.test(env.HIGHLIGHT_INVITE || '') ? intake+'#'+env.HIGHLIGHT_INVITE : intake;
-      const deskPage = role && page.replace('<!-- workflow panel -->',role === 'worker' ? workflowPanel : '').replace('<!-- staff invitation -->',invitation);
+      const deskPage = role && page.replaceAll('<!-- workspace title -->',workspaceTitle)
+        .replace('<!-- leadership return -->',leadership?'<a class="fused-home" href="/shipping/">Shipping dashboard</a>':'')
+        .replace('<!-- workflow panel -->',role === 'worker' ? workflowPanel : '').replace('<!-- staff invitation -->',invitation);
       return respond(deskPage || shell,200,'text/html; charset=utf-8');
     }
     if (!role) return respond('Open your full invitation link to continue.', 403);
@@ -132,7 +140,7 @@ export default {
         return output;
       } catch { return respond('Could not reach the workflow service. Check again shortly.', 503); }
     }
-    if (path === root + 'project-guide' && method === 'GET') return respond(guide, 200, 'text/html; charset=utf-8');
+    if (path === root + 'project-guide' && method === 'GET') return respond(guide.replaceAll('<!-- workspace title -->',workspaceTitle), 200, 'text/html; charset=utf-8');
     if (path === root + 'publisher' && method === 'GET' && role === 'reviewer') {
       try { await checkPublisher(env); return respond('Buffer publisher connected', 200); }
       catch { return respond('Buffer publisher unavailable', 503); }

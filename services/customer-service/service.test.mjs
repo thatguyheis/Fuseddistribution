@@ -113,3 +113,13 @@ test('case numbers count up from 1001 and tickets made before numbering get numb
   const next=handleService(legacy,'service.create',{subject:'New',channel:'phone',direction:'inbound',occurredAt:now},service);
   assert.equal(next.caseNumber,1003);
 });
+
+test('shipping summaries use the available length after case numbering and whitespace normalization',()=>{
+  const d=store(),orderId=d.newOrder('INV-SUMMARY');
+  const id=d.newCall({orderId}),ticket=serviceState(d.sql,service).serviceTickets[0];
+  const prefix='Case '+ticket.caseNumber+': ', limit=600-prefix.length;
+  assert.throws(()=>d.act('service.escalate',{id,summary:'s'.repeat(limit+1)}),hasStatus(400));
+  d.act('service.escalate',{id,summary:'s'.repeat(limit-2)+'\n\nX'});
+  const detail=ordersState(d.sql).cases[0].detail;
+  assert.equal(detail,prefix+'s'.repeat(limit-2)+' X');assert.equal(detail.length,600);
+});

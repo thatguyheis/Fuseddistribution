@@ -30,7 +30,6 @@ if (invite) {
 
   function draw() {
     $('role').textContent = role === 'reviewer' ? 'Reviewer' : 'Production';
-    $('fusedHome').hidden = role !== 'reviewer';
     $('groups').replaceChildren();
     for (const [start,end,name] of [[1,5,'Primary auction videos'],[6,8,'Specialized projects']]) {
       const group = make('div', '', 'group');

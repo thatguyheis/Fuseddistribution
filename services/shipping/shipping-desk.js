@@ -3,7 +3,7 @@ import {initOrders, ordersState, handleOrders} from './orders.js';
 import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
-import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto,stageHighlightPhoto,sendHighlightRequest} from './social-requests.js';
+import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto,highlightArchive,stageHighlightPhoto,sendHighlightRequest} from './social-requests.js';
 import {passCookie,makePass} from '../shared-pass.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
@@ -113,7 +113,10 @@ export class ShippingDesk {
       // Giveaway tracker: shows, prize stock, winners and where each prize parcel is. No buyer contact details.
       const {shows}=ordersState(this.sql), {inventory,reserves,awards}=inventoryState(this.sql,actor);
       const ids=new Set(awards.map(a=>a.orderId).filter(Boolean));
-      const orders=this.sql.exec('SELECT id,ref,status,carrier,tracking FROM orders').toArray().filter(o=>ids.has(o.id));
+      const orders=this.sql.exec(`SELECT id,ref,carrier,tracking,
+        CASE WHEN status IN ('ready','packed') AND (settlement NOT IN ('paid','prize')
+          OR EXISTS (SELECT 1 FROM cases WHERE orderId=orders.id AND status='open' AND blocking=1))
+          THEN 'hold' ELSE status END AS status FROM orders`).toArray().filter(o=>ids.has(o.id));
       return Response.json({revision:this.revision(),actor,shows,reserves,awards,orders,bullion,...streamState(this.sql,actor),
         inventory:inventory.map(({sku,name,unitCents,available})=>({sku,name,unitCents,available}))});
     }
@@ -213,6 +216,11 @@ export class ShippingDesk {
       const before=url.searchParams.get('before');
       if (before!==null && (!/^[1-9][0-9]*$/.test(before) || !Number.isSafeInteger(Number(before)))) throw problem(400,'Invalid page.');
       return await listHighlightRequests(this.env.HIGHLIGHTS,before);
+    }
+    const archive=path.match(/^\/social\/api\/requests\/([a-f0-9-]{36})\/photos\.zip$/);
+    if (archive && method==='GET') {
+      if (!canReviewSocial(actor)) throw problem(403,'Owner, Admin or Social media access is required.');
+      return await highlightArchive(this.env.HIGHLIGHTS,archive[1]);
     }
     const photo=path.match(/^\/social\/api\/requests\/([a-f0-9-]{36})\/photos\/(legacy|[a-f0-9-]{36})$/);
     if (photo && method==='GET') {

@@ -62,6 +62,11 @@ function secure(response) {
 function page(body,type='text/html',status=200) {
   return new Response(body,{status,headers:{'Content-Type':type.startsWith('image/')?type:type+'; charset=utf-8'}});
 }
+function shippingPageFor(role) {
+  if (role!=='office') return desk;
+  return desk.replaceAll('Fused Shipping Dashboard','Fused Data Entry Dashboard')
+    .replaceAll('>Shipping</div>','>Data entry</div>').replace('>Shipping</span>','>Data entry</span>');
+}
 async function route(request,env) {
   const url=new URL(request.url), path=url.pathname,method=request.method;
   const service=path==='/customer-service' || path.startsWith('/customer-service/');
@@ -82,7 +87,7 @@ async function route(request,env) {
     const role=session.ok ? (await session.json()).actor.role : '';
     if (!service && role==='service') return Response.redirect(new URL('/customer-service/',url),302);
     if (!service && !socials && role==='social') return Response.redirect(new URL('/social/',url),302);
-    const html=service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : socials ? (session.ok ? socialPage : socialLogin) : (session.ok ? desk : login);
+    const html=service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : socials ? (session.ok ? socialPage : socialLogin) : (session.ok ? shippingPageFor(role) : login);
     return page(method==='HEAD'?null:html);
   }
   if(name.startsWith('api/')) {

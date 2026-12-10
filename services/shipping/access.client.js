@@ -1,4 +1,13 @@
 const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', social:'Social media', admin:'Admin (leadership)'};
+const invitationDesks = {
+  office:['Fused Data Entry Dashboard','/shipping/login'],
+  shipping:['Fused Shipping Dashboard','/shipping/login'],
+  host:['Fused Streamer Dashboard','/streamers/login'],
+  service:['Fused Customer Service Dashboard','/customer-service/login'],
+  trader:['Fused Trader Dashboard','/traders/login'],
+  social:['Fused Social Media Dashboard','/social/login'],
+  admin:['Fused Shipping Dashboard','/shipping/login']
+};
 function makeKey() {
   return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))))
     .replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
@@ -8,7 +17,7 @@ async function sha256(text) {
   return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
 }
 function linkFor(role,key) {
-  const url = new URL(role==='service' ? '/customer-service/login' : role==='trader' ? '/traders/login' : role==='host' ? '/streamers/login' : role==='social' ? '/social/login' : '/shipping/login', location.origin);
+  const url = new URL(invitationDesks[role][1],location.origin);
   url.hash = key;
   return url.href;
 }
@@ -26,9 +35,9 @@ export function renderAccess(container, state, api) {
     });
     openDialog(isNew ? 'Personal link for '+name : 'New link for '+name,
       el('div',{class:'stack'},
-        el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+(role==='service'?'Fused Customer Service Dashboard':role==='trader'?'Fused Trader Dashboard':role==='host'?'Fused Streamer Dashboard':'Fused Shipping Dashboard')+' as '+roleLabels[role]+'.'),
+        el('p',{},'Send this link to '+name+' privately, for example by text message. It opens the '+invitationDesks[role][0]+' as '+roleLabels[role]+'.'),
         el('div',{class:'link-box'},input,copy),
-        role==='admin'?el('p',{class:'callout'},'This private link gives access to all four dashboards and their operational records, including the social inbox. Do not post it in a group or shared document.'):null,
+        role==='admin'?el('p',{class:'callout'},'This leadership link opens every dashboard, including customer service records, the social inbox and video review.'):null,
         el('p',{class:'callout'},'Ask them to save it in Notes or a password manager. It keeps working until you revoke it or issue a new link. After 30 days without a visit they will need to open it again.'),
         isNew ? null : el('p',{class:'muted compact'},'Their old link and any signed-in devices stopped working just now.'),
         el('div',{class:'actions'},button('Done',closeDialog,'secondary'))));
@@ -99,8 +108,8 @@ export function renderAccess(container, state, api) {
   container.append(
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
-      el('p',{class:'muted compact'},'Each person gets their own private link. They open it once on each device and save it. Data entry handles settlements and payments, Shipping packs and hands off parcels, Streamers open the Fused Streamer Dashboard (giveaway tracker and spot estimator), Traders open the Fused Trader Dashboard (spot quotes, call list, trader inventory) and can look up lots on shipping, and Customer service opens the service dashboard.'),
-      el('p',{class:'muted compact'},owner?'Admins have full access to all four dashboards and can manage regular staff links. Only you can create, replace or revoke Admin links.':'You can manage regular staff links. The owner manages Admin links.'),
+      el('p',{class:'muted compact'},'Choose the role for this person’s work. Data entry handles settlements and payments. Shipping packs and dispatches parcels. Customer service logs calls and shipping issues. Traders manage quotes and stock, streamers record giveaways and sales, and social media staff review content requests.'),
+      el('p',{class:'muted compact'},owner?'Admins can open every dashboard and manage staff invitations. The owner manages Admin invitations.':'You can manage regular staff links. The owner manages Admin links.'),
       form),
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Team links')),

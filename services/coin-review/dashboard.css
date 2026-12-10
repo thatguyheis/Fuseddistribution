@@ -8,3 +8,6 @@ dialog{width:min(96vw,580px);max-height:90dvh;color:var(--ink)}dialog::backdrop{
 @media(max-width:520px){.field-pair{grid-template-columns:1fr;gap:0}.intake fieldset{padding:8px 12px}}
 .file-list{list-style:none;padding:0;margin:8px 0}.file-list li{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:4px 0}.file-list span{overflow-wrap:anywhere}.file-list button{padding:4px 10px}
 .bar-end{display:flex;align-items:center;gap:16px}.fused-home{color:white;font-size:.88rem;font-weight:650;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:7px;padding:6px 12px}.fused-home:hover{border-color:white}
+
+.headline>div{min-width:0}.headline h1,.guide h1{overflow-wrap:anywhere}.guide h1+h2{margin-top:8px}
+@media(max-width:650px){.headline{align-items:flex-start;flex-wrap:wrap}.headline h1,.guide h1{font-size:clamp(1.75rem,8vw,2.35rem);line-height:1.1}}

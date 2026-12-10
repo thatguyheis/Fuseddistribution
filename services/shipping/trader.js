@@ -52,6 +52,15 @@ export function initTrader(sql) {
     unitCents INTEGER NOT NULL, spotCents INTEGER NOT NULL, premiumBp INTEGER NOT NULL,
     note TEXT NOT NULL DEFAULT '', status TEXT NOT NULL, paymentRef TEXT UNIQUE,
     actor TEXT NOT NULL, at TEXT NOT NULL, updatedBy TEXT, updatedAt TEXT)`);
+  sql.exec(`CREATE TRIGGER IF NOT EXISTS trader_move_fulfillment AFTER UPDATE OF orderId ON lines
+    WHEN OLD.source='addon' AND NEW.orderId<>OLD.orderId BEGIN
+      UPDATE trader_sales SET orderId=NEW.orderId WHERE OLD.orderId=orderId AND 'trader:' || id=OLD.lineRef;
+    END`);
+  sql.exec(`CREATE TRIGGER IF NOT EXISTS trader_buyer_change AFTER UPDATE OF buyerRef ON orders
+    WHEN NEW.buyerRef<>OLD.buyerRef BEGIN
+      UPDATE trader_sales SET status='expired',updatedAt=strftime('%Y-%m-%dT%H:%M:%fZ','now'),updatedBy='Buyer correction'
+        WHERE orderId=NEW.id AND status='offered';
+    END`);
   sql.exec('CREATE INDEX IF NOT EXISTS trader_sales_by_order ON trader_sales(orderId,status)');
 }
 

@@ -18,24 +18,23 @@ function photoTiles(ui,request,photos,note){
     el('div',{class:'request-photos'},photos.map((p,i)=>{
       const src=api+'requests/'+request.id+'/photos/'+p.id;
       const label=p.name||('Photo '+(i+1));
-      const preview=p.type==='image/heif'?el('span',{class:'photo-fallback'},'HEIF photo'):el('img',{src,alt:label,loading:'lazy',width:'140',height:'140'});
+      const preview=el('img',{alt:label,loading:'lazy',width:'140',height:'140'});
+      preview.addEventListener('error',()=>{
+        const message=['image/heif','image/heic'].includes(p.type)
+          ? 'Preview unavailable. Download the original or ask for a JPEG copy.'
+          : 'Preview unavailable. Open or download the original to check the file.';
+        preview.replaceWith(el('span',{class:'photo-fallback'},message));
+      },{once:true});
+      preview.src=src;
       return el('figure',{class:'request-photo'},
         el('a',{href:src,target:'_blank',rel:'noopener','aria-label':'Open '+label},preview),
         el('figcaption',{},el('span',{class:'photo-name',title:label},label+' · '+size(p.size)),
           el('span',{class:'photo-links'},el('a',{href:src,target:'_blank',rel:'noopener'},'Open'),
-            el('a',{href:src+'?download=1',download:label},'Download'))));
+            el('a',{href:src+'?download=1'},'Download'))));
     })));
 }
-function downloadAll(request,photos){
-  // One click saves every photo on the request, staggered so the browser accepts each.
-  photos.forEach((p,i)=>setTimeout(()=>{
-    const a=document.createElement('a');
-    a.href=api+'requests/'+request.id+'/photos/'+p.id+'?download=1';a.download=p.name||'photo';
-    document.body.append(a);a.click();a.remove();
-  },i*400));
-}
 function card(ui,r){
-  const {el,badge,button}=ui;
+  const {el,badge}=ui;
   const due=r.deadline?[r.deadline,r.deadlineTime].filter(Boolean).join(' '):'';
   const show=[r.showName,[r.showDate,r.showTime].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
   const every=[...r.photos,...(r.unattached||[])];
@@ -47,8 +46,8 @@ function card(ui,r){
     el('dl',{class:'detail-grid'},facts.map(([k,v])=>el('div',{},el('dt',{},k),el('dd',{},v)))),
     photoTiles(ui,r,r.photos,null),
     photoTiles(ui,r,r.unattached||[],'Uploaded for this request but left off when it was sent. Recovered here.'),
-    every.length?el('div',{class:'actions'},button('Download all '+every.length+' photo'+(every.length===1?'':'s'),()=>downloadAll(r,every),'secondary'))
-      :el('p',{class:'muted compact'},'No photos were uploaded with this request.'));
+    every.length?el('div',{class:'actions'},el('a',{class:'button secondary',href:api+'requests/'+r.id+'/photos.zip'},'Download all photos (ZIP)'))
+      :el('p',{class:'muted compact'},'No stored photos were found for this request.'));
 }
 function requestList(content,ui){
   const {el,button,select,field,empty,panel}=ui;
@@ -85,13 +84,13 @@ function requestList(content,ui){
 }
 function sendForm(content,ui){
   const {el,input,field,panel}=ui;
-  let picked=[],id=crypto.randomUUID(),sending=false;
+  let picked=[],id=crypto.randomUUID(),sending=false,finalAttempt=false;
   const status=el('p',{role:'status','aria-live':'polite',class:'muted compact'});
   const coin=el('textarea',{maxLength:2400,rows:4,placeholder:'Example: 1881-S Morgan dollar, lot 825. Show both sides.'});
   const camera=el('input',{type:'file',accept:'image/*',capture:'environment',hidden:true});
   const library=el('input',{type:'file',accept:'image/*',multiple:true,hidden:true});
   const files=el('ul',{class:'scroll-list compact'});
-  const edited=()=>{id=crypto.randomUUID();picked.forEach(p=>delete p.uploaded);};
+  const edited=()=>{if(finalAttempt&&!sending){id=crypto.randomUUID();finalAttempt=false;}};
   function drawFiles(){
     files.replaceChildren(...picked.map(p=>el('li',{},p.file.name+' · '+size(p.file.size)+' ',
       el('button',{type:'button',class:'plain',onclick:()=>{picked=picked.filter(x=>x!==p);drawFiles();edited();}},'Remove'))));
@@ -122,26 +121,32 @@ function sendForm(content,ui){
     const data=Object.fromEntries(new FormData(form));
     delete data[''];
     if(!String(data.highlight||'').trim()&&!picked.length){status.textContent='Describe the coin or attach a photo.';coin.focus();return;}
+    if(picked.length>20){status.textContent='Choose up to 20 photos per request.';return;}
     if(picked.some(p=>p.file.size>12*1024*1024)){status.textContent='Each photo must be 12 MB or smaller.';return;}
-    sending=true;save.disabled=true;
+    const requestId=id, photos=[...picked];
+    const controls=Array.from(form.elements);
+    sending=true;
+    controls.forEach(control=>control.disabled=true);
     try{
-      for(const [i,p] of picked.entries()){
-        if(p.uploaded===id)continue;
-        status.textContent='Uploading photo '+(i+1)+' of '+picked.length+'…';
-        const r=await fetch(api+'requests/'+id+'/photos/'+p.id,{method:'PUT',headers:{'Content-Type':'application/octet-stream','X-Photo-Name':encodeURIComponent(p.file.name.slice(0,180))},body:p.file});
+      for(const [i,p] of photos.entries()){
+        if(p.uploaded===requestId)continue;
+        status.textContent='Uploading photo '+(i+1)+' of '+photos.length+'…';
+        const r=await fetch(api+'requests/'+requestId+'/photos/'+p.id,{method:'PUT',headers:{'Content-Type':'application/octet-stream','X-Photo-Name':encodeURIComponent(p.file.name.slice(0,180))},body:p.file});
         if(r.status===401){location.replace('/social/login');return;}
         if(!r.ok){let m='';try{m=(await r.json()).error;}catch{}throw Error(p.file.name+': '+(m||'upload failed. Try again.'));}
-        p.uploaded=id;
+        p.uploaded=requestId;
       }
       status.textContent='Sending request…';
       const fields={};for(const k of ['highlight','platform','deadline','deadlineTime','showName','showDate','showTime'])fields[k]=String(data[k]||'');
-      const r=await fetch(api+'requests/'+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,photoIds:picked.map(p=>p.id)})});
+      finalAttempt=true;
+      const r=await fetch(api+'requests/'+requestId,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,photoIds:photos.map(p=>p.id)})});
       const reply=await r.json().catch(()=>({}));
-      if(!r.ok||reply.id!==id)throw Error(reply.error||'Could not confirm the request. Send again to retry.');
-      status.textContent='Sent. Reference '+id.slice(0,8).toUpperCase()+(picked.length?' with '+picked.length+' photo'+(picked.length===1?'':'s'):'')+'.';
-      form.reset();picked=[];drawFiles();id=crypto.randomUUID();
+      if(r.status===409)for(const p of photos)delete p.uploaded;
+      if(!r.ok||reply.id!==requestId)throw Error(reply.error||'Could not confirm the request. Send again to retry.');
+      status.textContent='Sent. Reference '+requestId.slice(0,8).toUpperCase()+(photos.length?' with '+photos.length+' photo'+(photos.length===1?'':'s'):'')+'.';
+      form.reset();picked=[];drawFiles();id=crypto.randomUUID();finalAttempt=false;
     }catch(err){status.textContent=err.message||'Could not send. Try again.';}
-    finally{sending=false;save.disabled=false;}
+    finally{controls.forEach(control=>control.disabled=false);sending=false;}
   });
   content.append(panel('New coin request',el('p',{class:'muted compact'},'Describe the coin and add photos. The social team sees it right away with every photo ready to download.'),form));
 }

@@ -69,6 +69,11 @@ export function initInventory(sql) {
       updatedBy='Order update' WHERE orderId=NEW.id AND status='offered' AND
       (NEW.status<>'ready' OR NEW.settlement<>'paid' OR NEW.buyerRef<>OLD.buyerRef OR
       (NEW.due<>'' AND julianday(NEW.due)<julianday(cutoff))); END`);
+  sql.exec(`CREATE TRIGGER IF NOT EXISTS inventory_move_fulfillment AFTER UPDATE OF orderId ON lines
+    WHEN NEW.orderId<>OLD.orderId BEGIN
+      UPDATE inventory_awards SET orderId=NEW.orderId WHERE OLD.source='giveaway' AND OLD.orderId=orderId AND 'giveaway:' || id=OLD.lineRef;
+      UPDATE inventory_offers SET orderId=NEW.orderId WHERE OLD.source='addon' AND OLD.orderId=orderId AND 'addon:' || id=OLD.lineRef;
+    END`);
   sql.exec('CREATE INDEX IF NOT EXISTS stock_offers ON inventory_offers(sku,status,cutoff)');
 }
 

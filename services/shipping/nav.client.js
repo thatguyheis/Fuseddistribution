@@ -10,20 +10,21 @@ const departments=[
   {key:'service',desk:'service',href:'/customer-service/',label:'Customer Service',roles:['owner','admin','office','service']},
   {key:'traders',desk:'trader',href:'/traders/',label:'Traders',roles:['owner','admin','trader']},
   {key:'streamers',desk:'streamer',href:'/streamers/',label:'Streamers',roles:['owner','admin','host']},
-  {key:'coindesk',desk:'coindesk',href:'/coin-review/',label:'Coin production desk',roles:['owner','admin']}
+  {key:'coindesk',desk:'coindesk',href:'/coin-review/',label:'Video review',roles:['owner','admin']}
 ];
 export const departmentsFor=role=>departments.filter(d=>d.roles.includes(role));
 
 // Build the switcher. With one department it is a plain label.
 export function deptSwitcher(current,role){
+  const labelFor=department=>department.key==='shipping'&&role==='office'?'Data entry':department.label;
   const list=departmentsFor(role);
   const here=departments.find(d=>d.key===current);
-  if(list.length<2)return el('div',{class:'dept-switch single'},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},here.label));
+  if(list.length<2)return el('div',{class:'dept-switch single'},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},labelFor(here)));
   const details=el('details',{class:'dept-switch'},
-    el('summary',{'aria-label':'Switch department, current: '+here.label},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},here.label)),
+    el('summary',{'aria-label':'Switch department, current: '+labelFor(here)},el('span',{class:'dept-label'},'Department'),el('span',{class:'dept-current'},labelFor(here))),
     // Other departments open through this dashboard's session, so one link reaches them all.
     el('ul',{class:'dept-list'},list.map(d=>el('li',{},el('a',{href:d.key===current?d.href:here.href+'api/open/'+d.desk,'aria-current':d.key===current?'page':null},
-      el('span',{},d.label))))));
+      el('span',{},labelFor(d)))))));
   document.addEventListener('click',e=>{if(details.open&&!details.contains(e.target))details.open=false;});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&details.open){details.open=false;details.querySelector('summary').focus();}});
   return details;

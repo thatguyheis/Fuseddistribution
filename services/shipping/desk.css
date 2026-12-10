@@ -360,3 +360,6 @@ dialog::backdrop { background: rgba(6, 7, 8, .66); }
   .request-head .muted { margin-left: 0; width: 100%; }
   .request-card .detail-grid { grid-template-columns: 1fr 1fr; }
 }
+
+.workspace-title { margin: 0 0 .4em; overflow-wrap: anywhere; }
+.section-title { font-size: clamp(20px, 2.3vw, 29px); line-height: 1.15; margin: 0; }

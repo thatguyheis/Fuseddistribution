@@ -3,16 +3,19 @@ import test from 'node:test';
 import {DatabaseSync} from 'node:sqlite';
 import {initOrders,handleOrders,ordersState,CSV_HEADER,createPrizeOrder,appendFulfillmentLine} from './orders.js';
 
+import {initInventory,handleInventory,inventoryState} from './inventory.js';
+import {initTrader,handleTrader,traderState} from './trader.js';
+
 const office={name:'Office',role:'office'}, shipping={name:'Shipping',role:'shipping'}, host={name:'Live host',role:'host'};
 const sale={channel:'auction',ref:'INV-1',lineRef:'1',description:'1921 dollar',settlement:'paid',qty:1};
 const due='2026-12-08T16:00:00Z';
 function desk() {
   const db=new DatabaseSync(':memory:');
   const sql={exec(q,...args){const statement=db.prepare(q);const rows=statement.all(...args);return {toArray(){return rows;}};}};
-  initOrders(sql);
+  initOrders(sql);initInventory(sql);initTrader(sql);
   const act=(action,data,actor=office)=>{
     db.exec('BEGIN');
-    try { const result=handleOrders(sql,action,data,actor);db.exec('COMMIT');return result; }
+    try { const result=handleOrders(sql,action,data,actor) ?? handleInventory(sql,action,data,actor) ?? handleTrader(sql,action,data,actor);db.exec('COMMIT');return result; }
     catch(error){db.exec('ROLLBACK');throw error;}
   };
   return {act,sql,state:()=>ordersState(sql)};
@@ -80,4 +83,72 @@ test('public packing references require the exact catalog sale and lot, with amb
   assert.equal(matched[0].lineRef,'match');
   assert.equal(matched[0].catalog.url,'https://auctions.coinssince1994.com/lotview/12353/1948814/0');
   assert.equal(new URL(matched[0].catalog.imageUrl).origin,'https://cronimages.auction.io');
+});
+
+test('buyer changes keep paid extras and claimed prizes with their original recipient through repacking',()=>{
+  const {act,state,sql}=desk(),owner={role:'owner',name:'Owner'};
+  act('show.save',{id:'A',channel:'auction',name:'Morning sale',host:'Host A'});
+  act('show.save',{id:'B',channel:'auction',name:'Evening sale',host:'Host B'});
+  const original={...sale,showId:'A',buyerRef:'buyer-A'};
+  const {id}=act('order.save',original);
+  act('stock.save',{sku:'CAP',name:'Capsule',bin:'C',price:'2.00'});
+  act('stock.adjust',{sku:'CAP',ref:'opening',reason:'Opening count',delta:10});
+  const offer=act('addon.offer',{offerRef:'o',orderId:id,sku:'CAP',qty:2,permissionRef:'p',cutoff:new Date(Date.now()+600000).toISOString()});
+  act('addon.paid',{id:offer.id,paymentRef:'R1'});
+  const awardReserve=act('giveaway.reserve',{showId:'A',sku:'CAP',qty:1});
+  const award=act('giveaway.award',{reserveId:awardReserve.id,winnerRef:'buyer-A',awardRef:'A1',qty:1},host);
+  act('giveaway.claim',{id:award.id,orderId:id});
+  act('trader.stock',{coinKey:'ag-dollar',onHand:3,bin:'T'},owner);
+  const coin={orderId:id,coinKey:'ag-dollar',qty:1,unitCents:2999,spotCents:2200,premiumBp:400};
+  const paid=act('trader.sale',coin,owner);act('trader.paid',{id:paid.id,paymentRef:'R2'},office);
+  const pending=act('trader.sale',coin,owner);
+  const extras=state().lines.filter(line=>line.source!=='sale').map(line=>line.id).sort();
+  act('order.save',{...original,buyerRef:'buyer-B',showId:'B'});
+  act('order.save',{...original,buyerRef:'buyer-C',showId:'B'});
+  assert.equal(state().cases.length,1);
+  const review=state().cases[0];
+  assert.equal(review.previousBuyer,'buyer-A');assert.equal(review.blocking,1);
+  for(const line of state().lines)act('line.pick',{id:line.id,picked:true},shipping);
+  assert.throws(()=>act('order.advance',{id,status:'packed'},shipping),/blocking/);
+  assert.throws(()=>act('order.tracking',{id,event:'label created',carrier:'Demo',tracking:'Demo'},shipping),/blocking/);
+  assert.throws(()=>act('trader.paid',{id:pending.id,paymentRef:'late'},office),/already been closed/);
+  const resolve={id:review.id,resolution:'Checked receipts and removed all three extras.'};
+  assert.throws(()=>act('case.resolve',resolve),/Confirm the item/);
+  assert.throws(()=>act('case.resolve',{...resolve,verifiedBuyer:'buyer-C',confirmBuyerReview:true}),/does not match/);
+  const confirm={...resolve,verifiedBuyer:'buyer-A',confirmBuyerReview:true};
+  assert.throws(()=>act('case.resolve',confirm,shipping),/role/);
+  act('case.resolve',confirm);act('case.resolve',confirm);
+  const snapshot=state(),separate=snapshot.orders.find(o=>o.id!==id);
+  assert.equal(snapshot.orders.length,2);
+  assert.equal(snapshot.cases[0].splitOrderId,separate.id);
+  assert.deepEqual([separate.buyerRef,separate.showId,separate.settlement,separate.status,separate.carrier,separate.tracking],['buyer-A','A','paid','ready','','']);
+  assert.deepEqual(snapshot.lines.filter(l=>l.orderId===separate.id).map(l=>l.id).sort(),extras);
+  assert.deepEqual(snapshot.lines.filter(l=>l.orderId===id).map(l=>l.source),['sale']);
+  assert.ok(snapshot.lines.every(l=>l.picked===0));
+  for(const line of snapshot.lines.filter(l=>l.orderId===id))act('line.pick',{id:line.id,picked:true},shipping);
+  act('order.advance',{id,status:'packed'},shipping);
+  act('order.advance',{id,status:'dispatched',carrier:'Test',tracking:'Test'},shipping);
+  const inventory=inventoryState(sql,office),trader=traderState(sql,owner);
+  assert.equal(inventory.inventory[0].onHand,7);assert.equal(trader.traderStock[0].onHand,2);
+  assert.equal(inventory.offers[0].orderId,separate.id);assert.equal(inventory.awards[0].orderId,separate.id);
+  assert.equal(trader.traderSales.find(s=>s.id===paid.id).orderId,separate.id);
+  act('addon.paid',{id:offer.id,paymentRef:'R1'});act('giveaway.claim',{id:award.id,orderId:id});act('trader.paid',{id:paid.id,paymentRef:'R2'});
+  assert.equal(state().lines.length,4);
+});
+
+test('verifying a restored original buyer keeps the existing parcel; a hold applied after packing blocks its handoff',()=>{
+  const {act,state,sql}=desk();
+  const original={...sale,buyerRef:'original'},order=act('order.save',original);
+  appendFulfillmentLine(sql,{orderId:order.id,source:'addon',sourceKey:'receipt',description:'Extra coin',qty:1},office);
+  act('order.save',{...original,buyerRef:'changed'});act('order.save',original);
+  const correction=state().cases[0];
+  act('case.resolve',{id:correction.id,resolution:'Buyer confirmed on invoice.',verifiedBuyer:'original',confirmBuyerReview:true});
+  assert.equal(state().orders.length,1);assert.equal(state().cases[0].splitOrderId,null);
+  for(const line of state().lines)act('line.pick',{id:line.id,picked:true},shipping);
+  act('order.advance',{id:order.id,status:'packed'},shipping);
+  const hold=act('case.open',{orderId:order.id,kind:'packing',owner:'Bench',detail:'Customer requested review',nextAction:'Review',due,blocking:true},shipping);
+  assert.throws(()=>act('order.advance',{id:order.id,status:'dispatched',carrier:'Test',tracking:'Test'},shipping),/blocking/);
+  act('case.resolve',{id:hold.id,resolution:'Checked.'},shipping);
+  act('order.advance',{id:order.id,status:'dispatched',carrier:'Test',tracking:'Test'},shipping);
+  assert.equal(state().orders[0].status,'dispatched');
 });

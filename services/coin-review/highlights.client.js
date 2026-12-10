@@ -80,13 +80,41 @@ if (location.pathname.startsWith(base)) {
     if(item.deadline)add('p','Content deadline · '+display(item.deadline,item.deadlineTime),entry);
     const submitted=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'}).format(new Date(item.submitted));
     add('small','Received '+submitted+' PT · '+item.id.slice(0,8).toUpperCase(),entry);
-    const photos=item.photos?.length ? item.photos : (item.photo?[item.photo]:[]);
-    for(const [index,photo] of photos.entries()){
-      const label=photo.name ? 'Photo '+(index+1)+' · '+photo.name : 'Open submitted photo';
-      const link=add('a',label,entry);
-      link.href=base+'requests/'+item.id+(photo.id?'/photos/'+photo.id:'/photo');
-      link.target='_blank';link.rel='noopener';
+    const attached=[...(item.photo?[item.photo]:[]),...(item.photos || [])];
+    const container=add('div','',entry);
+    const archive=add('a','Download all photos (ZIP)',entry);
+    archive.href=base+'requests/'+item.id+'/photos.zip';
+    archive.hidden=!attached.length;
+    function addPhoto(photo,index) {
+      const src=base+'requests/'+item.id+(photo.id?'/photos/'+photo.id:'/photo');
+      const label=photo.name || 'Photo '+(index+1);
+      const row=add('p','',container);
+      const img=document.createElement('img');
+      img.alt=label;img.loading='lazy';img.width=140;
+      img.addEventListener('error',()=>img.replaceWith(document.createTextNode('Preview unavailable. Download the original or request a JPEG copy. ')),{once:true});
+      img.src=src;row.append(img);
+      const link=add('a','Open '+label,row);
+      link.href=src;link.target='_blank';link.rel='noopener';
+      const download=add('a','Download '+label,row);
+      download.href=src+'?download=1';
     }
+    attached.forEach(addPhoto);
+    let recoveryLoaded=false;
+    entry.addEventListener('toggle',async()=>{
+      if (!entry.open || recoveryLoaded) return;
+      recoveryLoaded=true;
+      try {
+        const response=await fetch(base+'requests/'+item.id+'/unattached',{cache:'no-store'});
+        if (!response.ok) throw Error();
+        const {photos}=await response.json();
+        if (photos.length) {
+          add('p','Recovered photos',container);
+          photos.forEach((photo,i)=>addPhoto(photo,attached.length+i));
+          archive.hidden=false;
+        }
+      } catch { recoveryLoaded=false; }
+    });
+
   }
   async function load(append=false) {
     more.disabled=el('refreshRequests').disabled=true;

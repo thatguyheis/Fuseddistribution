@@ -16,7 +16,7 @@ function render(){
   const roles={owner:'Owner',admin:'Admin',office:'Data entry',service:'Customer service'};
   document.getElementById('identity').textContent=[state.actor.name,roles[state.actor.role]].filter((v,i,a)=>v&&a.indexOf(v)===i).join(' · ');
   mountSwitcher('service',state.actor.role);
-  document.title='Fused Customer Service Dashboard';
+  document.title='Fused Customer Service Dashboard | Calls and follow-ups';
   renderService(root,state,{el,act,notify,render});
 }
 async function load(){
