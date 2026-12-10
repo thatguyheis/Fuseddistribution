@@ -26,10 +26,10 @@
       [hidden] { display: none !important; }
       .skip:not(:focus) { position: absolute; transform: translateY(-140%); }
       .skip { position: absolute; z-index: 5; left: 1rem; background: var(--background); padding: .5rem; }
-      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+      .page-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
       .brand { font-size: 1.25rem; font-weight: 800; text-decoration: none; color: var(--text); line-height: 1.2; }
       .brand-sub { display: block; color: var(--accent); font-size: .65rem; text-transform: uppercase; letter-spacing: .12em; }
-      .nav-pages { display: flex; gap: 1rem; }
+      .nav-pages { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem .85rem; }
       .wrapper { width: min(52rem, 100% - 2rem); margin-inline: auto; }
       main { padding-block: clamp(2rem, 7vw, 4.5rem) 3rem; }
       h1 { font-size: clamp(2rem, 6vw, 3.7rem); line-height: 1.03; letter-spacing: -.055em; margin: 0 0 .8rem; }
@@ -59,7 +59,7 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to request form</a>
-    <header class="topbar">
+    <header class="page-header">
       <a class="brand" href="/" aria-label="Fused Distribution home">Fused<span class="brand-sub">Distribution</span></a>
       <nav class="nav" aria-label="Primary">
         <div class="nav-pages"><a href="/web-design/">Web Design</a><a href="/pricing/">Pricing</a><a href="/projects/">Projects</a></div>
@@ -122,7 +122,7 @@
       const send = document.getElementById("preview-send");
       const feedback = document.getElementById("preview-status");
       const params = new URLSearchParams(location.search);
-      const sources = new Set(["pricing", "web-design", "local-seo", "projects"]);
+      const sources = new Set(["pricing", "web-design", "local-seo", "projects", "case-study"]);
       const source = params.get("source");
       const entryPage = sources.has(source) ? source : "website-preview";
       const previewIntent = params.get("intent") === "consultation" ? "consultation" : "preview";

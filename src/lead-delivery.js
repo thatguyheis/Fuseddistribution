@@ -27,6 +27,7 @@ const PREVIEW_ENTRY_PAGES = {
   "local-seo": "Local SEO",
   pricing: "Pricing",
   projects: "Projects",
+  "case-study": "Coins and Auctions case study",
 };
 
 function requestReference(payload, RequestError) {
