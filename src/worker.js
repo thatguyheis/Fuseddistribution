@@ -2,7 +2,9 @@ import { DurableObject } from "cloudflare:workers";
 import { addSharedNav } from "./site-nav.js";
 import { addBlogArchive } from "./blog-archive.js";
 import { adminGate } from "./admin-gate.js";
+import { addCookiePreferences, analyticsAllowed, saveCookiePreferences } from "./cookie-preferences.js";
 import { PERMANENT_REDIRECTS } from "./redirects.js";
+import { cleanLeadMessage, validateSupportFields, sendLeadToWebhook, sendLeadWithResend } from "./lead-delivery.js";
 
 const SECURITY_HEADERS_BASE = {
   "X-Frame-Options": "SAMEORIGIN",
@@ -18,9 +20,9 @@ const MAILERLITE_GROUPS = {
   tech: "188458016342804399",
 };
 const MAX_JSON_BODY_BYTES = 4096;
+const MAX_LEAD_JSON_BODY_BYTES = 16000;
 const REEL_MEDIA_PREFIXES = ["/reels/", "/reels-x/"];
 const MP4_CACHE_CONTROL = "public, max-age=31536000, immutable";
-const GOOGLE_ANALYTICS_ID = "G-3J56X9V708";
 const APEX_HOST = "fuseddistribution.com";
 
 
@@ -86,17 +88,20 @@ export class SubmissionRateLimiter extends DurableObject {
   }
 }
 
-function buildCSP(nonce) {
+function buildCSP(nonce, analytics = false) {
   const scriptSrc = nonce ? `'self' 'nonce-${nonce}'` : `'self'`;
-  return `default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src ${scriptSrc} https://www.googletagmanager.com; img-src 'self' data: https://images.pexels.com https://www.google-analytics.com; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self'; frame-ancestors 'self'`;
+  const analyticsScript = analytics ? " https://www.googletagmanager.com" : "";
+  const analyticsImage = analytics ? " https://www.google-analytics.com" : "";
+  const analyticsConnect = analytics ? " https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com" : "";
+  return `default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src ${scriptSrc}${analyticsScript}; img-src 'self' data: https://images.pexels.com${analyticsImage}; connect-src 'self'${analyticsConnect}; frame-src 'self' https://www.youtube-nocookie.com https://www.youtube.com; form-action 'self'; frame-ancestors 'self'`;
 }
 
-function withSecurityHeaders(response, nonce) {
+function withSecurityHeaders(response, nonce, analytics = false) {
   const secured = new Response(response.body, response);
   for (const [key, value] of Object.entries(SECURITY_HEADERS_BASE)) {
     secured.headers.set(key, value);
   }
-  secured.headers.set("Content-Security-Policy", buildCSP(nonce));
+  secured.headers.set("Content-Security-Policy", buildCSP(nonce, analytics));
   return secured;
 }
 
@@ -109,7 +114,7 @@ function generateNonce() {
     .replace(/=/g, "");
 }
 
-async function applyNonce(response, nonce, consentState = "", path = "/", posts = null) {
+async function applyNonce(response, nonce, request, posts = null) {
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("text/html")) return response;
   let hasIcon = false;
@@ -124,46 +129,24 @@ async function applyNonce(response, nonce, consentState = "", path = "/", posts 
         element.onEndTag((end) => {
           if (!hasIcon) end.before(`    ${ICON_LINKS}\n  `, { html: true });
         });
-        // Google Consent Mode v2: GA always loads, but cookies are only allowed
-        // after the visitor accepts. Until then GA sends cookieless pings.
-        const consent = JSON.stringify({
-          ad_storage: "denied",
-          ad_user_data: "denied",
-          ad_personalization: "denied",
-          analytics_storage: consentState === "granted" ? "granted" : "denied",
-        });
-        element.append(
-          `<script nonce="${nonce}">
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('consent', 'default', ${consent});
-      gtag('js', new Date());
-      gtag('config', '${GOOGLE_ANALYTICS_ID}');
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}" nonce="${nonce}"></script>
-`,
-          { html: true },
-        );
       },
     });
-  if (!consentState) {
-    rewriter.on("body", {
-      element(element) {
-        element.append(
-          `<div id="fused-analytics-consent" role="dialog" aria-label="Analytics preferences" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483647;max-width:720px;margin:auto;padding:16px 18px;border:1px solid rgba(88,214,255,.35);border-radius:14px;background:#07131a;color:#ecf8fb;box-shadow:0 12px 40px rgba(0,0,0,.4);font:14px/1.5 system-ui,sans-serif"><div style="margin-bottom:10px">We use Google Analytics to see how the site is used. It runs without cookies unless you accept. <a href="/privacy/#cookies" style="color:#58d6ff">Privacy</a></div><a href="?analytics_consent=granted" style="display:inline-block;margin-right:8px;padding:8px 14px;border:1px solid #58d6ff;border-radius:8px;background:#58d6ff;color:#041018;font-weight:700;cursor:pointer;text-decoration:none">Accept analytics</a><a href="?analytics_consent=denied" style="display:inline-block;padding:8px 14px;border:1px solid rgba(236,248,251,.5);border-radius:8px;background:transparent;color:#ecf8fb;cursor:pointer;text-decoration:none">Decline</a></div>`,
-          { html: true },
-        );
-      },
-    });
-  }
+  addCookiePreferences(rewriter, request, nonce);
   if (posts) addBlogArchive(rewriter, posts);
-  return addSharedNav(rewriter, path)
+  const transformed = addSharedNav(rewriter, new URL(request.url).pathname)
     .on("script", {
       element(element) {
         element.setAttribute("nonce", nonce);
       },
     })
     .transform(response);
+
+  // The opt-in controls the response body, so a shared cache must never reuse it.
+  const headers = new Headers(transformed.headers);
+  headers.set("Cache-Control", "private, no-store");
+  const vary = (headers.get("Vary") || "").split(",").map(value => value.trim().toLowerCase());
+  if (!vary.includes("*") && !vary.includes("cookie")) headers.append("Vary", "Cookie");
+  return new Response(transformed.body, { status: transformed.status, statusText: transformed.statusText, headers });
 }
 
 function json(data, init = {}) {
@@ -184,7 +167,7 @@ function assertSameOrigin(request) {
   }
 }
 
-async function readJsonBody(request) {
+async function readJsonBody(request, maxBytes = MAX_JSON_BODY_BYTES) {
   const contentType = request.headers.get("Content-Type") || "";
   if (!contentType.toLowerCase().startsWith("application/json")) {
     throw new RequestError("Content-Type must be application/json.", 415);
@@ -193,7 +176,7 @@ async function readJsonBody(request) {
   const contentLength = request.headers.get("Content-Length");
   if (contentLength !== null) {
     const parsedLength = Number(contentLength);
-    if (!Number.isFinite(parsedLength) || parsedLength < 0 || parsedLength > MAX_JSON_BODY_BYTES) {
+    if (!Number.isFinite(parsedLength) || parsedLength < 0 || parsedLength > maxBytes) {
       throw new RequestError("Request body is too large.", 413);
     }
   }
@@ -212,7 +195,7 @@ async function readJsonBody(request) {
       const { done, value } = await reader.read();
       if (done) break;
       totalBytes += value.byteLength;
-      if (totalBytes > MAX_JSON_BODY_BYTES) {
+      if (totalBytes > maxBytes) {
         await reader.cancel();
         throw new RequestError("Request body is too large.", 413);
       }
@@ -287,13 +270,13 @@ function validateLead(payload) {
   const company = cleanOptionalString(payload.company, 120, "Company");
   const email = typeof payload.email === "string" ? payload.email.trim() : "";
   const phone = cleanOptionalString(payload.phone, 40, "Phone");
-  const message = cleanOptionalString(payload.message, 3000, "Message");
+  const message = cleanLeadMessage(payload.message, RequestError);
 
   if (!name || !message || !isValidEmail(email)) {
     throw new RequestError("Name, a valid email, and message are required.");
   }
 
-  return { name, company, email, phone, message };
+  return { name, company, email, phone, message, ...validateSupportFields(payload, RequestError) };
 }
 
 async function clientRateLimitKey(request) {
@@ -312,71 +295,6 @@ async function enforceRateLimit(request, env, bucket, limit, windowMs) {
   const limiter = env.SUBMISSION_RATE_LIMITER.getByName(key);
   if (!(await limiter.allow(bucket, limit, windowMs))) {
     throw new RequestError("Too many requests. Try again later.", 429);
-  }
-}
-
-async function sendLeadToWebhook(payload, env) {
-  const response = await fetch(env.LEAD_WEBHOOK_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) throw new Error(`Webhook delivery failed with status ${response.status}.`);
-}
-
-async function sendLeadWithResend(payload, env) {
-  const subject = `New Fused Distribution lead from ${payload.name}`;
-  const lines = [
-    `Name: ${payload.name}`,
-    `Company: ${payload.company || "Not provided"}`,
-    `Email: ${payload.email}`,
-    `Phone: ${payload.phone || "Not provided"}`,
-    "",
-    "Message:",
-    payload.message,
-  ];
-  const confirmationLines = [
-    `Hi ${payload.name},`,
-    "",
-    "We received your message and will follow up shortly.",
-    "",
-    "If you have anything to add, just reply to this email.",
-    "",
-    "Fused Distribution",
-    "help@fuseddistribution.com",
-  ];
-
-  const [internalResponse, confirmationResponse] = await Promise.all([
-    fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        from: env.LEAD_FROM_EMAIL,
-        to: [env.LEAD_DESTINATION_EMAIL],
-        subject,
-        text: lines.join("\n"),
-      }),
-    }),
-    fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        from: env.LEAD_FROM_EMAIL,
-        to: [payload.email],
-        subject: "We received your request",
-        text: confirmationLines.join("\n"),
-      }),
-    }),
-  ]);
-
-  if (!internalResponse.ok || !confirmationResponse.ok) {
-    throw new Error("Email delivery failed.");
   }
 }
 
@@ -496,10 +414,10 @@ async function handleNewsletter(request, env) {
   }
 }
 
-async function handleLead(request, env) {
+async function handleLead(request, env, ctx) {
   assertSameOrigin(request);
   await enforceRateLimit(request, env, "lead", 5, 60_000);
-  const submitted = validateLead(await readJsonBody(request));
+  const submitted = validateLead(await readJsonBody(request, MAX_LEAD_JSON_BODY_BYTES));
   const lead = {
     ...submitted,
     source: "fuseddistribution.com",
@@ -510,12 +428,12 @@ async function handleLead(request, env) {
     if (env.LEAD_WEBHOOK_URL) {
       await sendLeadToWebhook(lead, env);
     } else if (env.RESEND_API_KEY && env.LEAD_DESTINATION_EMAIL && env.LEAD_FROM_EMAIL) {
-      await sendLeadWithResend(lead, env);
+      await sendLeadWithResend(lead, env, ctx);
     } else {
       return json({ error: "Lead capture is not configured." }, { status: 503 });
     }
 
-    return json({ ok: true });
+    return json({ ok: true, ...(lead.reference ? { reference: lead.reference } : {}) });
   } catch (error) {
     console.error(JSON.stringify({ event: "lead_submission_failed", error: String(error) }));
     return json(
@@ -625,12 +543,17 @@ async function rangeStaticReelAsset(request, url, assetResponse) {
   return rangedMediaResponse(request, await assetResponse.arrayBuffer(), "assets");
 }
 
-async function handleApiRequest(request, env, url) {
+async function handleApiRequest(request, env, url, ctx) {
+  if (url.pathname === "/api/cookie-preferences") {
+    if (request.method !== "POST") return methodNotAllowed("POST");
+    assertSameOrigin(request);
+    return saveCookiePreferences(request);
+  }
   if (url.pathname === "/api/spot") {
     return request.method === "GET" ? handleSpot(env) : methodNotAllowed("GET");
   }
   if (url.pathname === "/api/lead") {
-    return request.method === "POST" ? handleLead(request, env) : methodNotAllowed("POST");
+    return request.method === "POST" ? handleLead(request, env, ctx) : methodNotAllowed("POST");
   }
   if (url.pathname === "/api/newsletter") {
     return request.method === "POST" ? handleNewsletter(request, env) : methodNotAllowed("POST");
@@ -672,12 +595,10 @@ async function rejectUnregisteredBlogAsset(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const nonce = generateNonce();
-    const consentState = (request.headers.get("Cookie") || "").match(
-      /(?:^|;\s*)fused_analytics_consent=(granted|denied)(?:;|$)/,
-    )?.[1] || "";
+    const allowAnalytics = analyticsAllowed(request);
 
     try {
       if (url.hostname === `www.${APEX_HOST}`) {
@@ -691,23 +612,6 @@ export default {
         return withSecurityHeaders(Response.redirect(new URL(redirectTarget, url).toString(), 301), null);
       }
 
-      const analyticsConsent = url.searchParams.get("analytics_consent");
-      if (analyticsConsent === "granted" || analyticsConsent === "denied") {
-        const cleanUrl = new URL(request.url);
-        cleanUrl.searchParams.delete("analytics_consent");
-        return withSecurityHeaders(
-          new Response(null, {
-            status: 303,
-            headers: {
-              Location: cleanUrl.toString(),
-              "Set-Cookie": `fused_analytics_consent=${analyticsConsent}; Max-Age=31536000; Path=/; SameSite=Lax`,
-              "Cache-Control": "no-store",
-            },
-          }),
-          null,
-        );
-      }
-
       if (BLOCKED_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
         return withSecurityHeaders(new Response("Not found.", { status: 404 }), null);
       }
@@ -718,7 +622,7 @@ export default {
       }
 
       if (url.pathname.startsWith("/api/")) {
-        return withSecurityHeaders(await handleApiRequest(request, env, url), null);
+        return withSecurityHeaders(await handleApiRequest(request, env, url, ctx), null);
       }
 
       const reelMediaResponse = await handleReelMediaRequest(request, env, url);
@@ -742,7 +646,7 @@ export default {
             headers.delete("content-encoding");
             headers.delete("content-length");
             const response = new Response(notFound.body, { status: 404, headers });
-            return withSecurityHeaders(await applyNonce(response, nonce, consentState, url.pathname), nonce);
+            return withSecurityHeaders(await applyNonce(response, nonce, request), nonce, allowAnalytics);
           }
         } catch (error) {
           console.error(JSON.stringify({ event: "custom_404_failed", error: String(error) }));
@@ -751,7 +655,7 @@ export default {
       }
 
       const posts = url.pathname === "/blog/" ? await readPosts(request, env) : null;
-      return withSecurityHeaders(await applyNonce(assetResponse, nonce, consentState, url.pathname, posts), nonce);
+      return withSecurityHeaders(await applyNonce(assetResponse, nonce, request, posts), nonce, allowAnalytics);
     } catch (error) {
       if (error instanceof RequestError) {
         return withSecurityHeaders(json({ error: error.message }, { status: error.status }), null);

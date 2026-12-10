@@ -10,7 +10,7 @@ const MENU = [
   {
     id: "tech",
     label: "Technology Solutions",
-    match: ["/projects/", "/process/", "/pricing/", "/web-design/", "/local-seo/"],
+    match: ["/projects/", "/process/", "/pricing/", "/web-design/", "/local-seo/", "/terms/", "/support/"],
     items: [
       { href: "/projects/", label: "Overview" },
       { href: "/web-design/", label: "Web Design" },
@@ -20,6 +20,8 @@ const MENU = [
       { href: "/pricing/", label: "Pricing" },
       { divider: true },
       { href: "/projects/faq/", label: "FAQ" },
+      { href: "/terms/", label: "Service Terms" },
+      { href: "/support/", label: "Customer Support" },
     ],
   },
   {

@@ -23,54 +23,92 @@ describe("Project phone previews", () => {
   });
 });
 
-describe("Google Analytics", () => {
-  it("persists consent through a native redirect fallback", async () => {
-    const response = await SELF.fetch(`${ORIGIN}/?analytics_consent=granted`, {
+describe("Cookie preferences", () => {
+  function choose(choice, path, { origin = ORIGIN, cookie = "" } = {}) {
+    return SELF.fetch(`${ORIGIN}/api/cookie-preferences`, {
+      method: "POST",
+      headers: { Origin: origin, Cookie: cookie },
+      body: new URLSearchParams({ choice, return_to: path }),
       redirect: "manual",
     });
+  }
 
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe(`${ORIGIN}/`);
-    expect(response.headers.get("set-cookie")).toContain("fused_analytics_consent=granted");
+  it("blocks Google Analytics until a new preference is accepted and ignores old GET links", async () => {
+    const response = await SELF.fetch(`${ORIGIN}/?analytics_consent=granted`, {
+      headers: { Cookie: "fused_analytics_consent=granted" },
+    });
+    const html = await response.text();
+    expect(response.status).toBe(200);
+    expect(response.headers.get("set-cookie")).toBeNull();
+    expect(response.headers.get("content-security-policy")).not.toContain("www.googletagmanager.com");
+    expect(response.headers.get("cache-control")).toMatch(/private.*no-store/);
+    expect(response.headers.get("vary")?.split(",").map(value => value.trim().toLowerCase())).toContain("cookie");
+    expect(html).not.toContain("googletagmanager.com/gtag/js");
+    expect(html).toContain('<details id="fused-cookie-preferences" class="fused-cookie-preferences" open>');
+    expect(html).toContain('action="/api/cookie-preferences" method="post"');
   });
 
-  it("injects the configured tag into HTML responses with a matching CSP", async () => {
+  it("stores secure consent and redirects back to the same path, query, and fragment", async () => {
+    const response = await choose("granted", "/pricing/?type=web%20design&plan=standard#compare");
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(`${ORIGIN}/pricing/?type=web%20design&plan=standard#compare`);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(response.headers.get("set-cookie")).toContain("fused_analytics_preferences=granted");
+    expect(response.headers.get("set-cookie")).toContain("Secure; HttpOnly; SameSite=Lax");
+  });
+
+  it("injects the configured tag and matching CSP only after acceptance and keeps the preferences control", async () => {
     const response = await SELF.fetch(`${ORIGIN}/`, {
-      headers: { Cookie: "fused_analytics_consent=granted" },
+      headers: { Cookie: "fused_analytics_preferences=granted" },
     });
     const html = await response.text();
     const csp = response.headers.get("content-security-policy");
 
     expect(response.status).toBe(200);
     expect(html).toContain("https://www.googletagmanager.com/gtag/js?id=G-3J56X9V708");
-    expect(html).toContain("gtag('config', 'G-3J56X9V708')");
-    expect(html).toContain('"analytics_storage":"granted"');
-    expect(html).not.toContain("fused-analytics-consent");
+    expect(html).toContain("analytics_storage:'granted'");
+    expect(html).toContain("ad_storage:'denied'");
+    expect(html).toContain("Analytics is on.");
+    expect(html).toContain('<details id="fused-cookie-preferences" class="fused-cookie-preferences">');
     expect(csp).toContain("https://www.googletagmanager.com");
-    expect(csp).toContain("https://www.google-analytics.com");
-  });
-});
-
-describe("Google Consent Mode", () => {
-  it("loads GA with consent denied by default and shows the banner", async () => {
-    const response = await SELF.fetch(`${ORIGIN}/`);
-    const html = await response.text();
-    expect(html).toContain("gtag/js?id=G-3J56X9V708");
-    expect(html).toContain("gtag('consent', 'default', {\"ad_storage\":\"denied\",\"ad_user_data\":\"denied\",\"ad_personalization\":\"denied\",\"analytics_storage\":\"denied\"})");
-    expect(html).toContain('id="fused-analytics-consent"');
+    const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+    expect(html).toContain(`nonce="${nonce}"`);
   });
 
-  it("grants analytics storage after the visitor accepts", async () => {
-    const html = await (await SELF.fetch(`${ORIGIN}/`, { headers: { Cookie: "fused_analytics_consent=granted" } })).text();
-    expect(html).toContain('"analytics_storage":"granted"');
-    expect(html).toContain('"ad_storage":"denied"');
-    expect(html).not.toContain('id="fused-analytics-consent"');
+  it("turns off Google Analytics on decline and expires its first-party cookies", async () => {
+    const response = await choose("denied", "/privacy/#cookies", {
+      cookie: "fused_analytics_preferences=granted; _ga=one; _ga_3J56X9V708=two; staff_session=keep",
+    });
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe(`${ORIGIN}/privacy/#cookies`);
+    const cookies = response.headers.getSetCookie();
+    expect(cookies).toContainEqual(expect.stringContaining("fused_analytics_preferences=denied"));
+    for (const name of ["_ga", "_ga_3J56X9V708"]) {
+      expect(cookies).toContainEqual(expect.stringContaining(`${name}=; Path=/; Max-Age=0; Secure; SameSite=Lax; Domain=fuseddistribution.com`));
+      expect(cookies).toContain(`${name}=; Path=/; Max-Age=0; Secure; SameSite=Lax`);
+    }
+    expect(cookies.join(" ")).not.toContain("staff_session");
+
+    const page = await SELF.fetch(`${ORIGIN}/`, { headers: { Cookie: "fused_analytics_preferences=denied" } });
+    const html = await page.text();
+    expect(html).not.toContain("googletagmanager.com/gtag/js");
+    expect(html).toContain("Analytics is off.");
+    expect(html).toContain('<details id="fused-cookie-preferences" class="fused-cookie-preferences">');
   });
 
-  it("keeps cookieless measurement after the visitor declines", async () => {
-    const html = await (await SELF.fetch(`${ORIGIN}/`, { headers: { Cookie: "fused_analytics_consent=denied" } })).text();
-    expect(html).toContain('"analytics_storage":"denied"');
-    expect(html).not.toContain('id="fused-analytics-consent"');
+  it("rejects cross-origin and invalid choices and does not redirect to external URLs", async () => {
+    const foreign = await choose("granted", "/", { origin: "https://example.com" });
+    expect(foreign.status).toBe(403);
+    expect(foreign.headers.get("set-cookie")).toBeNull();
+    const invalid = await choose("bad", "/");
+    expect(invalid.status).toBe(400);
+    expect(invalid.headers.get("set-cookie")).toBeNull();
+    const external = await choose("denied", "//example.com/foreign");
+    expect(external.headers.get("location")).toBe(ORIGIN + "/");
+    const get = await SELF.fetch(`${ORIGIN}/api/cookie-preferences`);
+    expect(get.status).toBe(405);
+    expect(get.headers.get("set-cookie")).toBeNull();
+    await Promise.all([foreign.text(), invalid.text(), external.text(), get.text()]);
   });
 });
 

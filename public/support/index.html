@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Support | Fused Distribution</title>
+    <meta name="description" content="Get help with a Fused website, billing, content approvals, file exports or Fused Reserve. Send a support request or contact Fused directly.">
+    <link rel="canonical" href="https://fuseddistribution.com/support/">
+    <meta name="theme-color" content="#07111a">
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07111a;
+        --panel: #101e2a;
+        --ink: #f0f6fa;
+        --muted: #b5c6d1;
+        --line: #314958;
+        --accent: #78deff;
+        --success: #99e5be;
+        --error: #ffb9a8;
+        font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; }
+      a { color: var(--accent); text-underline-offset: .19em; }
+      button, input, select, textarea { font: inherit; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+      [hidden] { display: none !important; }
+      .skip-link { position: absolute; top: .75rem; left: 1rem; z-index: 20; background: var(--bg); padding: .5rem 1rem; }
+      .skip-link:not(:focus) { transform: translateY(-150%); }
+      .topbar { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; max-width: 1280px; margin-inline: auto; padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+      .brand { color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.3rem; line-height: 1.05; }
+      .brand-sub { display: block; font-size: .67rem; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); }
+      .nav, .nav-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+      .nav a { color: var(--ink); }
+      .wrapper { width: min(1120px, 100% - 2rem); margin-inline: auto; }
+      .support-hero { padding-block: clamp(2.5rem, 8vw, 5.7rem) clamp(1.5rem, 4vw, 3rem); }
+      h1, h2, p { margin: 0; }
+      h1 { font-size: clamp(2.6rem, 7vw, 5rem); letter-spacing: -.065em; line-height: 1; margin-bottom: 1rem; }
+      h2 { font-size: clamp(1.35rem, 3vw, 1.65rem); letter-spacing: -.02em; line-height: 1.18; }
+      .intro { color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); max-width: 61ch; }
+      .support-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr); gap: 1.5rem; padding-bottom: clamp(2.5rem, 7vw, 5rem); align-items: start; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: clamp(1rem, 4vw, 2rem); min-width: 0; }
+      .card > * + * { margin-top: 1rem; }
+      .support-form { display: grid; gap: 1rem; }
+      .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+      label { display: block; font-weight: 650; margin-bottom: .35rem; }
+      .optional { color: var(--muted); font-size: .85rem; font-weight: 400; }
+      input, select, textarea { color: var(--ink); width: 100%; display: block; padding: .7rem .8rem; background: #091720; border: 1px solid #547184; border-radius: .5rem; min-height: 46px; }
+      textarea { resize: vertical; min-height: 125px; }
+      .field-note, .card p { color: var(--muted); }
+      .field-note { font-size: .9rem; margin-top: .35rem; }
+      .form-status { min-height: 1.5em; color: var(--success); overflow-wrap: anywhere; }
+      .form-status[data-state="error"] { color: var(--error); }
+      .support-button { display: inline-flex; justify-content: center; align-items: center; min-height: 46px; padding: .65rem 1rem; border: 0; border-radius: .5rem; cursor: pointer; font-weight: 750; background: var(--accent); color: #06151d; }
+      .support-button:disabled { opacity: .72; cursor: wait; }
+      .contact-links { display: grid; gap: .55rem; margin-top: .3rem; }
+      .contact-links a { min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; width: fit-content; }
+      .support-aside { display: grid; gap: 1rem; }
+      .support-topics { margin: 0; }
+      .support-topics dt { font-weight: 650; }
+      .support-topics dd { margin: 0 0 .8rem; color: var(--muted); }
+      .support-topics a { display: inline-block; padding: .35rem 0; }
+      .support-footer { border-top: 1px solid var(--line); padding: 1.25rem 0; color: var(--muted); }
+      .support-footer .wrapper { display: flex; flex-wrap: wrap; column-gap: 1.2rem; }
+      .support-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+      @media (max-width: 790px) {
+        .support-grid { grid-template-columns: minmax(0, 1fr); }
+      }
+      @media (max-width: 490px) {
+        .topbar { gap: .65rem; }
+        .nav-pages { gap: .65rem; }
+        .form-row { grid-template-columns: minmax(0, 1fr); }
+        .support-button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Fused Distribution home">Fused<span class="brand-sub">Distribution</span></a>
+      <nav class="nav" aria-label="Primary">
+        <div class="nav-pages"><a href="/">Home</a><a href="/pricing/">Pricing</a><a href="/support/" aria-current="page">Support</a></div>
+      </nav>
+    </header>
+
+    <main id="main" class="wrapper">
+      <header class="support-hero">
+        <h1>Customer support</h1>
+        <p class="intro">Get help with an existing website, an invoice, a content preview, an export, or a Fused Reserve request.</p>
+      </header>
+
+      <div class="support-grid">
+        <section class="card" aria-labelledby="request-heading">
+          <h2 id="request-heading">Send a support request</h2>
+          <noscript><p>Use the email or phone link on this page to contact Fused.</p></noscript>
+          <form class="support-form" id="support-form" method="post" action="/api/lead" hidden>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
+            <div>
+              <label for="support-category">What do you need help with?</label>
+              <select id="support-category" name="supportCategory" required>
+                <option value="">Choose a category</option>
+                <option value="site-outage">Website outage</option>
+                <option value="billing">Billing or cancellation</option>
+                <option value="content-approval">Content approval</option>
+                <option value="file-export">Website or file export</option>
+                <option value="reserve">Fused Reserve</option>
+                <option value="other">Other support</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="support-name">Name</label>
+                <input id="support-name" name="name" maxlength="100" autocomplete="name" required>
+              </div>
+              <div>
+                <label for="support-email">Reply email</label>
+                <input id="support-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+              </div>
+            </div>
+            <div>
+              <label for="support-reference">Website or invoice reference <span class="optional">(optional)</span></label>
+              <input id="support-reference" name="reference" maxlength="120" autocomplete="off">
+            </div>
+            <div>
+              <label for="support-message">Details</label>
+              <textarea id="support-message" name="message" rows="5" maxlength="2750" required aria-describedby="support-safety"></textarea>
+              <p class="field-note" id="support-safety">Keep passwords, sign-in links, and payment card details out of your message.</p>
+            </div>
+            <div>
+              <button class="support-button" id="support-submit" type="submit">Send request</button>
+              <p class="field-note">See the <a href="/privacy/">Privacy Policy</a> for how Fused handles your contact information.</p>
+            </div>
+            <p class="form-status" id="support-status" role="status" aria-atomic="true"></p>
+          </form>
+        </section>
+
+        <aside class="support-aside" aria-label="Other ways to get help">
+          <section class="card" aria-labelledby="direct-heading">
+            <h2 id="direct-heading">Contact Fused directly</h2>
+            <p>If your site is down, call with your website address. For everything else, use the form or email.</p>
+            <div class="contact-links">
+              <a href="tel:+15038479425">503 847 9425</a>
+              <a href="mailto:nick@fuseddistribution.com">nick@fuseddistribution.com</a>
+            </div>
+          </section>
+          <section class="card" aria-labelledby="details-heading">
+            <h2 id="details-heading">What to include</h2>
+            <dl class="support-topics">
+              <dt>Website outage</dt>
+              <dd>Share the affected page, the error you see, and when it started.</dd>
+              <dt>Billing or cancellation</dt>
+              <dd>Include an invoice number if you have one and the change you’re requesting.</dd>
+              <dt>Content approval or file export</dt>
+              <dd>Include the project name and the content or files you need help with.</dd>
+              <dt>Fused Reserve</dt>
+              <dd>Include the email used for early access or your order reference. <a href="/reserve/faq/">Reserve FAQ</a></dd>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="support-footer">
+      <div class="wrapper">
+        <a href="/terms/">Service terms</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/faq/">Fused FAQ</a>
+      </div>
+    </footer>
+    <script>
+      const supportForm = document.getElementById("support-form");
+      const supportSubmit = document.getElementById("support-submit");
+      const supportStatus = document.getElementById("support-status");
+      let pendingSupportRequest;
+
+      supportForm.addEventListener("input", () => {
+        supportForm.elements.message.setCustomValidity("");
+        supportStatus.textContent = "";
+        delete supportStatus.dataset.state;
+      });
+
+      supportForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (supportSubmit.disabled) return;
+
+        const form = new FormData(supportForm);
+        const details = form.get("message").trim();
+        if (!details) {
+          supportForm.elements.message.setCustomValidity("Enter the details of your request.");
+          supportForm.elements.message.reportValidity();
+          return;
+        }
+        const reference = form.get("reference").trim();
+        const data = {
+          name: form.get("name").trim(),
+          email: form.get("email").trim(),
+          website: form.get("website"),
+          supportCategory: form.get("supportCategory"),
+          message: reference ? "Website or invoice reference: " + reference + "\n\n" + details : details,
+        };
+        const signature = JSON.stringify(data);
+        if (pendingSupportRequest?.signature !== signature) {
+          pendingSupportRequest = { signature, id: crypto.randomUUID() };
+        }
+
+        const controls = Array.from(supportForm.elements);
+        for (const control of controls) control.disabled = true;
+        supportStatus.textContent = "Sending your request…";
+        delete supportStatus.dataset.state;
+        try {
+          const response = await fetch(supportForm.action, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...data, requestId: pendingSupportRequest.id }),
+            signal: AbortSignal.timeout(15000),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || result.ok !== true) {
+            throw new Error(result.error || "Your request could not be confirmed. Try again or email Fused.");
+          }
+          supportForm.reset();
+          pendingSupportRequest = undefined;
+          supportStatus.dataset.state = "success";
+          supportStatus.textContent = result.reference
+            ? "Request received. Your reference is " + result.reference + "."
+            : "Request received. Fused will reply by email.";
+        } catch (error) {
+          supportStatus.dataset.state = "error";
+          supportStatus.textContent = error.name === "TimeoutError"
+            ? "Your request could not be confirmed. Try again or email Fused."
+            : error.name === "TypeError"
+              ? "The connection failed. Try again or email Fused."
+              : error.message;
+        } finally {
+          for (const control of controls) control.disabled = false;
+        }
+      });
+      supportForm.hidden = false;
+    </script>
+  </body>
+</html>

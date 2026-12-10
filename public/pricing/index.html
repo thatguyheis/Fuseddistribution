@@ -252,17 +252,6 @@
         box-shadow: 0 0 0 1px rgba(88, 214, 255, 0.3);
       }
 
-      .save-badge {
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: rgba(77, 255, 184, 0.14);
-        border: 1px solid rgba(77, 255, 184, 0.28);
-        color: var(--accent-2);
-        font-size: 0.68rem;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
 
       /* ── Pricing grid ── */
       .pricing-grid {
@@ -777,7 +766,7 @@
       html, body { overflow-x: clip; }
       body { font-family: var(--font-body); }
       h1, h2, h3 { font-family: var(--font-body); letter-spacing: -0.01em; }
-      .eyebrow, .plan-label, .save-badge, .best-value-badge, .comparison-label,
+      .eyebrow, .plan-label, .best-value-badge, .comparison-label,
       .pricing-faq-label, .sec-label, .stat-num, .stat-cap, .calc-out, .step-num,
       .plan-price strong, .plan-annual-cost, .plan-note { font-family: var(--font-mono); }
       .plan-price strong { font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
@@ -985,18 +974,16 @@
         <p class="hero-sub">
           Every plan starts with a free custom build. You see your site fully built
           before you pay anything. Standard adds a content system that writes, narrates,
-          and posts for you. Pay yearly and get two months free.
+          and posts for you under the approval rules you agree to. Compare plan fees for monthly and annual billing below.
         </p>
       </section>
 
       <main class="main">
 
         <div class="billing-wrap">
-          <div class="billing-toggle">
-            <button class="billing-btn active" data-billing="monthly">Monthly</button>
-            <button class="billing-btn" data-billing="annual">
-              Annual <span class="save-badge">2 months free</span>
-            </button>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button type="button" class="billing-btn active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" class="billing-btn" data-billing="annual" aria-pressed="false">Annual</button>
           </div>
         </div>
 
@@ -1009,7 +996,7 @@
               <span class="price-monthly"><strong>$99</strong><em>/mo</em></span>
               <span class="price-annual"><strong>$1,000</strong><em>/yr</em></span>
             </div>
-            <div class="plan-savings">You save $188 vs monthly</div>
+            <div class="plan-savings">Save $188 compared with 12 monthly plan payments</div>
             <p class="plan-desc">
               A professionally built website without the agency invoice. You get a custom
               site, fast and secure hosting, and a steady hand keeping it live, so you look
@@ -1031,7 +1018,7 @@
             </ul>
             <a class="plan-cta secondary" href="/#contact">Get Started</a>
             <p class="plan-risk">No charge until you approve the build.</p>
-            <p class="plan-annual-cost">First year total: <strong>$1,188</strong> (monthly) · <strong>$1,000</strong> (annual)</p>
+            <p class="plan-annual-cost">First-year plan fees: <strong>$1,188</strong> with monthly billing or <strong>$1,000</strong> prepaid annually</p>
           </div>
 
           <!-- Standard -->
@@ -1042,11 +1029,11 @@
               <span class="price-monthly"><strong>$499</strong><em>/mo</em></span>
               <span class="price-annual"><strong>$4,990</strong><em>/yr</em></span>
             </div>
-            <div class="plan-savings">You save $998 vs monthly</div>
+            <div class="plan-savings">Save $998 compared with 12 monthly plan payments</div>
             <p class="plan-desc">
               Your website, blog, and video content running on their own. I set up the system
               that writes your posts, turns each one into a narrated video reel, and shares it
-              where your customers already are. You approve it. It publishes.
+              where your customers already are, based on the publishing rules you agree to during onboarding.
             </p>
             <div class="plan-divider"></div>
             <ul class="plan-features">
@@ -1054,7 +1041,7 @@
               <li>8 blog posts and 8 video reels every month</li>
               <li>Reels narrated in your own cloned voice, with captions and charts</li>
               <li>Every post fact checked before it goes live</li>
-              <li>You approve content before it posts, or it goes out after 48 hours</li>
+              <li>Agree on who approves content and when it can publish during onboarding</li>
               <li><span>Posted for you to 3 social channels you choose. <a class="inline-link" href="#social-channels">See all 11</a></span></li>
               <li>Monthly email newsletter written, scheduled, and sent</li>
               <li>Fresh AI brand images every month</li>
@@ -1063,7 +1050,7 @@
               <li>Monthly results report in plain English</li>
               <li>1:1 support and strategy session every month (1 hour)</li>
               <li>Hosted by Fused, or self hosted on your own machine</li>
-              <li>You own everything we make: posts, reels, files, and your voice model</li>
+              <li>Export your custom site files, posts, and reels. Review any third-party licenses and voice model terms in your proposal.</li>
             </ul>
             <details class="plan-more">
               <summary>Full feature list</summary>
@@ -1082,8 +1069,8 @@
             </details>
             <a class="plan-cta primary" href="/#contact">Get Started</a>
             <p class="plan-risk">No charge until you approve the build.</p>
-            <p class="plan-annual-cost">First year total: <strong>$5,988</strong> (monthly) · <strong>$4,990</strong> (annual)</p>
-            <p class="plan-note">Self hosting setup is $499 one time on monthly billing, free with annual. Volume and pricing can grow with your needs.</p>
+            <p class="plan-annual-cost">First-year plan fees: <strong>$5,988</strong> with monthly billing or <strong>$4,990</strong> prepaid annually</p>
+            <p class="plan-note">Optional self-hosting setup costs $499 once on monthly Standard and is included on annual Standard. Volume and pricing can grow with your needs.</p>
           </div>
 
           <!-- Expansion -->
@@ -1093,7 +1080,7 @@
               <span class="price-monthly"><span class="price-from">From</span><strong>$999</strong><em>/mo</em></span>
               <span class="price-annual"><span class="price-from">From</span><strong>$9,990</strong><em>/yr</em></span>
             </div>
-            <div class="plan-savings">You save $1,998 vs monthly</div>
+            <div class="plan-savings">At the starting rate, save $1,998 compared with 12 monthly plan payments</div>
             <p class="plan-desc">
               Built around how your business runs. Expansion starts at $999 a month and grows
               with what you need. I build custom workflows around your tools, train your team
@@ -1119,6 +1106,7 @@
             </ul>
             <a class="plan-cta secondary" href="/#contact">Book a Scoping Call</a>
             <p class="plan-risk">Written quote before anything starts.</p>
+            <p class="plan-annual-cost">Starting first-year plan fees: <strong>$11,988</strong> with monthly billing or <strong>$9,990</strong> prepaid annually</p>
             <p class="plan-note">Final price depends on scope. Setup is included at no extra charge, subject to scope.</p>
           </div>
 
@@ -1130,12 +1118,12 @@
             <p>We build your site before you pay a dollar. You subscribe only if you love what you see.</p>
           </div>
           <div class="note-item">
-            <strong>No annual contract</strong>
-            <p>Monthly plans are billed month to month. Stay because it is working, not because a contract says so.</p>
+            <strong>Monthly and annual options</strong>
+            <p>Monthly plans are billed month to month. Review renewal, cancellation, and what an annual payment covers before you commit. <a class="inline-link" href="/terms/">Service terms</a></p>
           </div>
           <div class="note-item">
-            <strong>You own it all</strong>
-            <p>Your site, posts, reels, files, and voice model are yours. If you leave, they leave with you.</p>
+            <strong>Take your site with you</strong>
+            <p>Keep your domain and export your custom site and content. Your proposal describes included files, third-party licenses, and any voice model handoff.</p>
           </div>
         </div>
 
@@ -1145,8 +1133,7 @@
           <h2>One post in. A blog, a reel, and social posts out.</h2>
           <p class="sec-lead">
             Standard runs on the same system I built for this site. It plans the topic, writes the post,
-            checks every number, makes the images, narrates a video in your voice, and posts it. You stay
-            in control with an approval step before anything goes out.
+            checks every number, makes the images, narrates a video in your voice, and publishes under the approval rules recorded during onboarding.
           </p>
 
           <div class="pipe-wrap">
@@ -1161,7 +1148,7 @@
                 <li><span class="step-num">01 Topic</span><h3>Plan the topic</h3><p>Topics are picked from what your customers actually search for.</p></li>
                 <li><span class="step-num">02 Draft</span><h3>Write the post</h3><p>AI drafts the article in your voice, with your services and location.</p></li>
                 <li><span class="step-num">03 Fact check</span><h3>Check every number</h3><p>Any stat without a real source gets blocked. Nothing made up goes live.</p></li>
-                <li><span class="step-num">04 Approve</span><h3>You approve</h3><p>You get a preview. Reply to approve, or it goes out after 48 hours.</p></li>
+                <li><span class="step-num">04 Approve</span><h3>Review the preview</h3><p>Approve or request changes. If you authorize automatic publishing during onboarding, agree on its timing and how to pause it.</p></li>
                 <li><span class="step-num">05 Publish</span><h3>Publish and verify</h3><p>The post goes live and the system confirms the page actually loads.</p></li>
                 <li><span class="step-num">06 Visuals</span><h3>Images and charts</h3><p>A hero image, brand graphics, and data charts are made for each post.</p></li>
                 <li><span class="step-num">07 Voice</span><h3>Narrate in your voice</h3><p>The post becomes a short script, read by a clone of your own voice.</p></li>
@@ -1367,8 +1354,8 @@
                 <td>Sometimes</td>
               </tr>
               <tr>
-                <td>You own everything</td>
-                <td class="fused-col check">✓ Always</td>
+                <td>Export your custom site</td>
+                <td class="fused-col check">✓ Site files and custom content</td>
                 <td>Site locked to platform</td>
                 <td>Varies</td>
                 <td>Varies</td>
@@ -1404,7 +1391,7 @@
               </button>
               <div class="pfaq-answer">
                 <div class="pfaq-answer-inner">
-                  <p>Monthly plans are billed month to month. Cancel any time, no penalty, no questions. Annual plans are billed upfront at a discount and we will be clear about what that covers before you commit.</p>
+                  <p>Monthly plans are billed month to month and can be canceled without a penalty. Annual plans are paid upfront. Check the end date, renewal and refund terms in your written proposal, and <a href="/support/">contact support</a> to request cancellation.</p>
                 </div>
               </div>
             </div>
@@ -1456,7 +1443,7 @@
               </button>
               <div class="pfaq-answer">
                 <div class="pfaq-answer-inner">
-                  <p>Each month the system writes 8 blog posts for your business and turns each one into a short narrated video. Every post is fact checked. You get a preview and can approve or change it. If you do not reply in 48 hours, it goes out as planned.</p>
+                  <p>Each month the system writes 8 blog posts for your business and turns each one into a short narrated video. Every post is fact checked. During onboarding, record who can approve previews and how changes are requested. Any automatic publishing requires your explicit approval and an agreed timing and pause process.</p>
                 </div>
               </div>
             </div>
@@ -1482,7 +1469,7 @@
               </button>
               <div class="pfaq-answer">
                 <div class="pfaq-answer-inner">
-                  <p>You own it. Your posts, reels, source files, and voice model are yours to keep. We help you export everything and we delete our copy of your voice model when you ask.</p>
+                  <p>We help you export your custom content and source files. If your project uses a voice model, review the permitted uses, available export options, and deletion process in your proposal. <a href="/support/">Contact support</a> for a handoff or deletion request.</p>
                 </div>
               </div>
             </div>
@@ -1531,6 +1518,10 @@
       <footer class="footer">
         © 2026 Fused Technology Solutions. All rights reserved.
         &nbsp;·&nbsp;
+        <a href="/terms/">Service terms</a>
+        &nbsp;·&nbsp;
+        <a href="/support/">Support</a>
+        &nbsp;·&nbsp;
         <a href="/privacy/">Privacy Policy</a>
       </footer>
     </div>
@@ -1546,7 +1537,11 @@
           btn.addEventListener("click", function () {
             var billing = btn.dataset.billing;
             if (billing !== "monthly" && billing !== "annual") return;
-            billingBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+            billingBtns.forEach(function (b) {
+              const selected = b === btn;
+              b.classList.toggle("active", selected);
+              b.setAttribute("aria-pressed", String(selected));
+            });
             document.body.classList.toggle("annual", billing === "annual");
           });
         });
