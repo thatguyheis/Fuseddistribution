@@ -671,6 +671,7 @@
 
       /* ── Results row ── */
       .reviews { padding: 36px 40px 12px; }
+      .reviews, .review-card--featured { scroll-margin-top: 112px; }
       .reviews h2 { margin: 0 0 18px; }
       .reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
       .review-card { margin: 0; padding: 22px 24px; border-radius: 20px; border: 1px solid rgba(97, 255, 215, 0.14); background: rgba(8, 18, 28, 0.7); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
@@ -680,6 +681,43 @@
       .review-card figcaption { display: flex; flex-direction: column; gap: 2px; }
       .review-card figcaption strong { color: var(--accent); }
       .review-card figcaption span { color: var(--muted); font-size: 0.85rem; }
+      .review-card--featured {
+        margin-bottom: 16px;
+        padding: clamp(22px, 4vw, 42px);
+        gap: 22px;
+        border-color: rgba(241, 209, 133, 0.38);
+        background: radial-gradient(ellipse at right top, rgba(117, 94, 48, 0.24), transparent 66%), #101d2b;
+      }
+      .review-card--featured blockquote p { max-width: 86ch; font-size: clamp(1.06rem, 1.6vw, 1.27rem); }
+      .review-card--featured blockquote p::before { color: #f1d185; }
+      .review-card--featured figcaption {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        padding-top: 14px;
+        border-top: 1px solid rgba(241, 209, 133, 0.23);
+      }
+      .featured-review-credit, .review-credit { display: grid; gap: 2px; }
+      .review-card--featured .featured-review-credit strong { color: #f1d185; font-size: 1.1rem; }
+      .review-case-link {
+        display: grid;
+        gap: 2px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid rgba(241, 209, 133, 0.38);
+        color: #f8dda2;
+        font-weight: 750;
+        text-underline-offset: 0.2em;
+      }
+      .review-case-link:hover { background: rgba(241, 209, 133, 0.12); }
+      .review-card .review-case-link span { color: var(--muted); font-size: 0.84rem; font-weight: 500; }
+      .review-card--consultation p { margin: 0 0 0.65rem; color: var(--text); font-size: 0.98rem; line-height: 1.65; }
+      .review-card--consultation p:last-child { margin-bottom: 0; }
+      .review-card--consultation .review-context { color: var(--accent); font-size: 0.84rem; font-weight: 750; }
+      .review-credit strong { color: var(--accent); }
+      .review-credit span { color: var(--muted); font-size: 0.85rem; }
       .reviews-more { margin: 16px 0 0; }
       .reviews-more a { color: var(--accent); font-weight: 700; }
       @media (max-width: 900px) { .reviews-grid { grid-template-columns: 1fr; } .reviews { padding: 24px 20px 8px; } }
@@ -1378,6 +1416,19 @@
         <!-- Client reviews -->
         <section class="reviews" id="reviews" aria-labelledby="reviews-title">
           <h2 id="reviews-title">What Clients Say</h2>
+          <figure class="review-card review-card--featured" id="ken-vilkin-review">
+            <blockquote><p>When Nick presented what he could do for my social media, I was sold instantly. We&#39;ve since seen a massive increase in social media success. He&#39;s trained my existing social media team and improved all areas he&#39;s touched. His project management skills kept me aware of the status and clearly outlined what was being done. He was excited to integrate into my team. The website he made for Coin History Talk is fantastic and promising. He was quick to make adjustments as needed, always ready with innovative ideas, and understood our direction right away.</p></blockquote>
+            <figcaption>
+              <div class="featured-review-credit">
+                <strong>Ken Vilkin</strong>
+                <span>Coins and Auctions Since 1994 · Vancouver, WA</span>
+              </div>
+              <a class="review-case-link" href="/case-studies/coins-and-auctions-since-1994/">
+                Read Ken’s case study
+                <span>49,869 organic views in 30 days</span>
+              </a>
+            </figcaption>
+          </figure>
           <div class="reviews-grid">
             <figure class="review-card">
               <blockquote><p>Nick taught me all the skills and tools needed to master AI. My output went through the roof after being able to actually understand and use AI, bringing my business and workflow to the 21st century with AI taking care of the small repetitive tasks, helping me take on more projects and just generally getting more done.</p></blockquote>
@@ -1387,10 +1438,17 @@
               <blockquote><p>Nick was able to help me get my social media presence on a regular daily rhythm. His ability to find a package that fits my needs and customize it to my business was awesome. He&#39;s been great to work with, and easier and faster to reach than previous organizations I&#39;ve worked with.</p></blockquote>
               <figcaption><strong>Alex Bredesen</strong><span>Data Dog · Vancouver, WA</span></figcaption>
             </figure>
-            <figure class="review-card">
-              <blockquote><p>When Nick presented what he could do for my social media, I was sold instantly. We&#39;ve since seen a massive increase in social media success. He&#39;s trained my existing social media team and improved all areas he&#39;s touched. His project management skills kept me aware of the status and clearly outlined what was being done. He was excited to integrate into my team. The website he made for Coin History Talk is fantastic and promising. He was quick to make adjustments as needed, always ready with innovative ideas, and understood our direction right away.</p></blockquote>
-              <figcaption><strong>Ken Vilkin</strong><span>Coins and Auctions Since 1994 · Vancouver, WA</span></figcaption>
-            </figure>
+            <article class="review-card review-card--consultation" aria-labelledby="brown-consultation-name">
+              <div>
+                <p class="review-context">Free consultation</p>
+                <p>Time Brown had 68 cases coming in over the next 30 days and no clear view of which were open. He tracked retainers by hand, billing was hard to follow, and closeout details were scattered.</p>
+                <p>In our free consultation, we mapped his workflow from the first call through closeout. I outlined automatic case creation, retainer tracking, and one dashboard for open, aging, and due cases. The plan uses his own accounts, so he keeps the keys.</p>
+              </div>
+              <div class="review-credit">
+                <strong id="brown-consultation-name">Time Brown</strong>
+                <span>Private investigator and process server</span>
+              </div>
+            </article>
           </div>
           <p class="reviews-more"><a href="/projects/">See client work and concept builds &rarr;</a></p>
         </section>
