@@ -2,6 +2,17 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 export const CTA_SLOTS = ['reserve', 'newsletter', 'engagement'];
+const ownerApprovedBlogLinkSlugs = new Set([
+  'draft-a-customer-email-with-ai-and-review-before-sending',
+  'google-workspace-custom-domain-email-for-small-business',
+  'move-personal-gmail-to-google-workspace-business-email',
+  'protect-google-workspace-business-email-with-spf-dkim-dmarc',
+  'summarize-your-own-document-with-ai',
+  'why-ai-video-works-better-with-story-structure',
+  'ai-video-scene-changes-should-move-the-story-forward',
+  'myth-check-one-number-small-business-should-check-weekly',
+  'side-by-side-one-number-small-business-should-check-weekly',
+]);
 export function nextSlot(previous) {return CTA_SLOTS[(CTA_SLOTS.indexOf(previous) + 1) % 3];}
 export function inferSlot(row) {
   if (CTA_SLOTS.includes(row?.cta_slot)) return row.cta_slot;
@@ -35,7 +46,12 @@ export function assertCtaOrder(job, rows) {
   if (before && inferSlot(before) && job.cta_slot !== nextSlot(inferSlot(before))) throw new Error(`${job.slug}: CTA cycle conflicts with preceding post; replan`);
   if (after && inferSlot(after) && inferSlot(after) !== nextSlot(job.cta_slot)) throw new Error(`${job.slug}: CTA cycle conflicts with following post; replan`);
   const caption = job.createPostPayload?.text || '';
-  if (job.cta_slot === 'engagement' && /https?:\/\//i.test(caption)) throw new Error('Engagement-only caption cannot contain links');
+  const urls = [...caption.matchAll(/https?:\/\/[^\s<>"']+/gi)].map(match => match[0]);
+  const blogUrl = `https://fuseddistribution.com/blog/${job.slug}/`;
+  if (job.requireBlogLink === true && (!ownerApprovedBlogLinkSlugs.has(job.slug) || !urls.includes(blogUrl))) {
+    throw new Error('Required matching blog link missing');
+  }
+  if (job.cta_slot === 'engagement' && urls.some(url => job.requireBlogLink !== true || url !== blogUrl)) throw new Error('Engagement-only caption cannot contain links other than its required blog link');
   if (job.cta_slot === 'reserve') {
     const hasDestination = [...caption.matchAll(/https?:\/\/[^\s<>"']+/gi)].some(([candidate]) => {
       try {
