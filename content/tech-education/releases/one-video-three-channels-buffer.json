@@ -1,0 +1,193 @@
+{
+  "slug": "one-video-three-channels-buffer",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "approved do the two others, and generate matching blog posts to fused dsitribution",
+    "publicationRequest": "Yes, include 21715822 and publish the articles",
+    "mediaPublicationRequest": "Yes, publish all three MP4s on Fused’s media host"
+  },
+  "sha256": "ecc3cb7d89d86d110fb8f33aada20ecf0854a45e9f260a59af59e20182e3c855",
+  "bytes": 8160774,
+  "seconds": 56.63,
+  "scriptSha256": "6a417f76db8a370a9072980ea0ba7f90a09fb824e38a666f4a4f2df5ddfc739d",
+  "narration": [
+    "What if your social media kept running while you slept?",
+    "I took one video about business email in Gmail and prepared it for three channels in Buffer.",
+    "For YouTube Shorts, I checked the scheduled video and matched the article link to our Gmail guide.",
+    "Next came Instagram Reels. I checked that the same video was attached and the link matched the guide.",
+    "Then I checked the video and article link on X, one last time.",
+    "All three were scheduled for December nineteenth at one in the afternoon, Pacific time.",
+    "I saved these records on December eleventh. They show what was scheduled. Delivery is a separate check.",
+    "Once that time passes, I can open each post and follow its link back to the guide.",
+    "I used one video and checked three scheduled posts, each with the right article link.",
+    "Which channel would you start with? Comment GROW."
+  ],
+  "approvedHook": "What if your social media kept running while you slept?",
+  "approvedCta": "Which channel would you start with? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "5f17bb79e8542953d4e1b692480b4b37776329bd0fdd57d0ee595bdca3a13061",
+  "visualReview": {
+    "sha256": "ecc3cb7d89d86d110fb8f33aada20ecf0854a45e9f260a59af59e20182e3c855",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "inspectedTimes": [
+      0,
+      2.2666666666666666,
+      7.1,
+      12.933333333333334,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      19.333333333333332,
+      25.533333333333335,
+      30.966666666666665,
+      36.7,
+      42.666666666666664,
+      48.46666666666667,
+      54.233333333333334,
+      55.333333333333336
+    ],
+    "reviewedAt": "2026-12-15T20:02:58.388579+00:00"
+  },
+  "speech": [
+    {
+      "expected": "What if your social media kept running while you slept?",
+      "heard": "What if your social media kept running while you slept?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "I took one video about business email in Gmail and prepared it for three channels in Buffer.",
+      "heard": "I took one video about business email in Gmail and prepared it for three channels in Buffer.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "For YouTube Shorts, I checked the scheduled video and matched the article link to our Gmail guide.",
+      "heard": "For YouTube Shorts, I checked the scheduled video and matched the article link to our Gmail guide.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Next came Instagram Reels. I checked that the same video was attached and the link matched the guide.",
+      "heard": "Next came Instagram Reels. I checked that the same video was attached and the link matched the guide.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Then I checked the video and article link on X, one last time.",
+      "heard": "Then, I checked the video and article link on X. One last time.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "All three were scheduled for December nineteenth at one in the afternoon, Pacific time.",
+      "heard": "All three were scheduled for December 19th at 1 in the afternoon, Pacific Time.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "I saved these records on December eleventh. They show what was scheduled. Delivery is a separate check.",
+      "heard": "I saved these records on December 11th. They show what was scheduled. Delivery is a separate check.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Once that time passes, I can open each post and follow its link back to the guide.",
+      "heard": "Once that time passes, I can open each post and follow its link back to the guide.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "I used one video and checked three scheduled posts, each with the right article link.",
+      "heard": "I used one video and checked three scheduled posts, each with the right article link.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Which channel would you start with? Comment GROW.",
+      "heard": "Which channel would you start with? Comment, Grow.",
+      "score": 1.0,
+      "issues": []
+    }
+  ],
+  "timings": [
+    {
+      "index": 1,
+      "startSec": 0.0,
+      "endSec": 3.91
+    },
+    {
+      "index": 2,
+      "startSec": 3.91,
+      "endSec": 9.39
+    },
+    {
+      "index": 3,
+      "startSec": 9.39,
+      "endSec": 15.51
+    },
+    {
+      "index": 4,
+      "startSec": 15.51,
+      "endSec": 22.11
+    },
+    {
+      "index": 5,
+      "startSec": 22.11,
+      "endSec": 28.03
+    },
+    {
+      "index": 6,
+      "startSec": 28.03,
+      "endSec": 33.07
+    },
+    {
+      "index": 7,
+      "startSec": 33.07,
+      "endSec": 39.35
+    },
+    {
+      "index": 8,
+      "startSec": 39.35,
+      "endSec": 45.07
+    },
+    {
+      "index": 9,
+      "startSec": 45.07,
+      "endSec": 50.91
+    },
+    {
+      "index": 10,
+      "startSec": 50.91,
+      "endSec": 56.63
+    }
+  ],
+  "measurements": {
+    "avDriftSec": 0.0003,
+    "loudnessLufs": -17.8,
+    "truePeakDbTP": -2.37,
+    "size": "720x1280",
+    "fps": "30/1",
+    "audio": "aac",
+    "video": "h264"
+  }
+}

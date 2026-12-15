@@ -1,0 +1,36 @@
+{
+  "title": "How I schedule one video on three channels with Buffer",
+  "slug": "one-video-three-channels-buffer",
+  "description": "Follow one Gmail video through Buffer for YouTube Shorts, Instagram Reels and X. Check the file, article link and scheduled time for each channel.",
+  "alt": "Three scheduled channels for one video",
+  "squareCover": true,
+  "blogCover": "photo-post.jpg",
+  "date": "2026-12-15",
+  "tags": [
+    "Social Media",
+    "Workflow"
+  ],
+  "brand": "tech",
+  "ctaLine": "Which channel would you start with?",
+  "contentGraphic": {
+    "label": "What the December 11 schedule showed",
+    "rows": [
+      {
+        "condition": "Destinations",
+        "action": "YouTube Shorts, Instagram Reels and X"
+      },
+      {
+        "condition": "Video and article",
+        "action": "Gmail with a business domain"
+      },
+      {
+        "condition": "Scheduled time",
+        "action": "December 19, 2026 at 1 p.m. Pacific"
+      },
+      {
+        "condition": "After release",
+        "action": "Open each post and check the route to the guide."
+      }
+    ]
+  }
+}

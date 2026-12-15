@@ -1,0 +1,49 @@
+{
+  "topic": "How I turn one article into five useful video ideas",
+  "researchedAt": "2026-12-15",
+  "sources": [
+    {
+      "title": "Fused guide to Gmail with a custom domain",
+      "url": "https://fuseddistribution.com/blog/google-workspace-custom-domain-email-for-small-business/",
+      "accessed": "2026-12-15",
+      "claim": "Five Gmail setup steps and the outside inbox reply test."
+    },
+    {
+      "title": "Natalia S on Pexels",
+      "url": "https://www.pexels.com/photo/a-black-and-white-calendar-with-a-pen-on-top-28353121/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    },
+    {
+      "title": "Stefan Lobont on Pexels",
+      "url": "https://www.pexels.com/photo/black-flat-screen-computer-monitor-4069064/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    },
+    {
+      "title": "cottonbro studio on Pexels",
+      "url": "https://www.pexels.com/photo/person-using-white-computer-keyboard-6143822/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    },
+    {
+      "title": "MART PRODUCTION on Pexels",
+      "url": "https://www.pexels.com/photo/a-person-typing-on-a-laptop-7679690/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    },
+    {
+      "title": "Mikhail Nilov on Pexels",
+      "url": "https://www.pexels.com/photo/person-in-white-dress-shirt-holding-black-pen-and-black-calculator-8297150/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    },
+    {
+      "title": "ANTONI SHKRABA production on Pexels",
+      "url": "https://www.pexels.com/photo/a-person-typing-on-a-laptop-8374254/",
+      "accessed": "2026-12-15",
+      "claim": "Stock image or video used for illustration."
+    }
+  ],
+  "scopeNote": "The example week adapts the published Gmail guide. The AI draft was checked against the five headings."
+}

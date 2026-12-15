@@ -1,0 +1,24 @@
+{
+  "slug": "photo-to-moving-reel",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-15T19:53:23.561251+00:00",
+  "review_notes": [
+    "Reviewed the article, its sources, the opening cover, teaching graphics, final narration and decoded captions against the exact export.",
+    "The desk movement uses two crops of one photograph. The latte pour uses seconds two to five of a real clip."
+  ],
+  "artifactSha256": {
+    "verified.md": "a5d37fadef843f4391e9746d91108b9d2dea10d77d03dccc91db61fe9823a13c",
+    "index.html": "737fd77047db2277d941df9eadd93c4148e1366b51e50ac1c7b5ceb380ca3539",
+    "meta.json": "2aa1ee50dd0dc76347cc468ed1a8a5ddf25f9fb052d8af475980c703326de9d1",
+    "research.json": "3aba1e55fcde56aa2e6b5338e62d765af0be69fa2377889f729d8600d9a56253",
+    "hero.jpg": "87b4f0b42ca7a58a632eab26161a68ca455cf54758b76e0df5598cca37424006",
+    "photo-post.jpg": "663c3d724d8d7ac25886a8569f601ac6bbcaf123af0d946c3bbe2dd2647e8a0a",
+    "reel-script.md": "64d3c1466f9557477f403d9ed49a67f672184cbc7d9dea8b9e0a621f88f90ba4",
+    "reel-data.md": "f651a58cedf934e85fdaac64fb191df2f0402b60888d3d1ae3ec716bbf1f2849",
+    "social-copy.json": "15bfe8283aaf14bf3982d93423b9a5b6ebb6a37ff4464d36be0785ba0044f252",
+    "social-video.json": "d07ebbb33ee02cad0a5148a19ab2efead5bed3e72d0bfb36ab3150b98674db54"
+  }
+}

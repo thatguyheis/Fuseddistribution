@@ -1,0 +1,40 @@
+{
+  "title": "How I turn one article into five useful video ideas",
+  "slug": "one-article-five-video-ideas",
+  "description": "Use one article to plan five short videos. Follow a worked example with a Gmail guide, a simple AI prompt and a practical check for each answer.",
+  "alt": "Laptop beside five weekday video ideas",
+  "squareCover": true,
+  "blogCover": "photo-post.jpg",
+  "date": "2026-12-15",
+  "tags": [
+    "AI Tools",
+    "Content Planning"
+  ],
+  "brand": "tech",
+  "ctaLine": "Which article would you turn into a series?",
+  "contentGraphic": {
+    "label": "Five video ideas from one Gmail article",
+    "rows": [
+      {
+        "condition": "Monday",
+        "action": "Which email address should I use?"
+      },
+      {
+        "condition": "Tuesday",
+        "action": "How do I prove I own the domain?"
+      },
+      {
+        "condition": "Wednesday",
+        "action": "Who needs a mailbox?"
+      },
+      {
+        "condition": "Thursday",
+        "action": "What tells mail where to go?"
+      },
+      {
+        "condition": "Friday",
+        "action": "How do I test that replies reach me?"
+      }
+    ]
+  }
+}

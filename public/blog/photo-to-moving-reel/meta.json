@@ -1,0 +1,32 @@
+{
+  "title": "How I turn a Pexels photo into a moving reel background",
+  "slug": "photo-to-moving-reel",
+  "description": "Turn a Pexels desk photo into a moving background for a vertical reel. Set two crops, check caption placement and see when a real video clip works better.",
+  "alt": "Desk photo behind a video lesson",
+  "squareCover": true,
+  "blogCover": "photo-post.jpg",
+  "date": "2026-12-15",
+  "tags": [
+    "Video Editing",
+    "Content Creation"
+  ],
+  "brand": "tech",
+  "ctaLine": "Which shot would you try first?",
+  "contentGraphic": {
+    "label": "Choosing between a still and a clip",
+    "rows": [
+      {
+        "condition": "Show the desk",
+        "action": "Start with a wide view of one photo."
+      },
+      {
+        "condition": "Point out the pens",
+        "action": "Move the crop closer to the pens."
+      },
+      {
+        "condition": "Show the milk flowing",
+        "action": "Play a video of the pour."
+      }
+    ]
+  }
+}

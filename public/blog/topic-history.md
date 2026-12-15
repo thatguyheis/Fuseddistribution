@@ -14,6 +14,9 @@ Tracks every blog post angle by date. The cron agent reads this before picking t
 
 | Date | Slug | Broad Category | Angle |
 |------|------|----------------|-------|
+| 2026-12-15 | photo-to-moving-reel | Video editing | Use two crops to move across a Pexels photo and compare it with a real coffee pour |
+| 2026-12-15 | one-article-five-video-ideas | Content planning | Turn five Gmail setup steps into a week of beginner video questions and verify the AI draft |
+| 2026-12-15 | one-video-three-channels-buffer | Social media scheduling | Prepare one lesson for three accounts in Buffer and check the article link on each |
 | 2026-10-30 | business-networking-that-creates-opportunities | Business networking | Build trust, make useful introductions, and develop local business connections |
 | 2026-10-15 | fort-vancouver-centennial-half-dollar | Coin history | Fort Vancouver and the Hudson's Bay Company on a 1925 commemorative |
 | 2026-10-14 | pittman-act-silver-dollar-melting | Coin history | How the Pittman Act melted silver dollars and brought Morgan dollars back |

@@ -1,0 +1,24 @@
+{
+  "slug": "one-video-three-channels-buffer",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-15T20:03:05.541828+00:00",
+  "review_notes": [
+    "Reviewed the article, its sources, the opening cover, teaching graphics, final narration and decoded captions against the exact export.",
+    "The December 11 snapshot showed three scheduled entries for December 19 at 1 p.m. Pacific. It does not establish live delivery."
+  ],
+  "artifactSha256": {
+    "verified.md": "d7b7aaad3332498ffe094f2050679d50ca1aa5ed3d38f8e696530b2936daf654",
+    "index.html": "418eff6c54e6b1ea066f862db3673775c52134837ff0b76a7d25b4a17bd713c8",
+    "meta.json": "951230f3f490bd80b538b26dfd3f751308cc50ac85b452c3812dd77c2fca51dc",
+    "research.json": "014caac3cd04e559e7ebff231cbe67f304c02d7c5b18d778b127c5cfb6d70ec6",
+    "hero.jpg": "5f17bb79e8542953d4e1b692480b4b37776329bd0fdd57d0ee595bdca3a13061",
+    "photo-post.jpg": "550c1106f208e69fcb7417f33f1596fc66e67292799e7c6e269e6f551899866d",
+    "reel-script.md": "6a417f76db8a370a9072980ea0ba7f90a09fb824e38a666f4a4f2df5ddfc739d",
+    "reel-data.md": "0d76235d72c6b48da226b99ad6dd0129a945867e4df4e3a868c305078e862d9c",
+    "social-copy.json": "b4df6ab8e51eed128c2cd89de2fc802d8090416b584e017a325c0c9446eb4ab4",
+    "social-video.json": "a8610af7e11a0a17320f34a215c0d01740300ce5ea3b6662b0ae90dcee49b55f"
+  }
+}

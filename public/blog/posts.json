@@ -1,5 +1,47 @@
 [
   {
+    "slug": "photo-to-moving-reel",
+    "title": "How I turn a Pexels photo into a moving reel background",
+    "date": "2026-12-15",
+    "excerpt": "Turn a Pexels desk photo into a moving background for a vertical reel. Set two crops, check caption placement and see when a real video clip works better.",
+    "tags": [
+      "Video Editing",
+      "Content Creation"
+    ],
+    "brand": "tech",
+    "author": "Nick Hughes",
+    "image": "/blog/photo-to-moving-reel/hero.jpg",
+    "imageAlt": "Desk photo behind a video lesson"
+  },
+  {
+    "slug": "one-article-five-video-ideas",
+    "title": "How I turn one article into five useful video ideas",
+    "date": "2026-12-15",
+    "excerpt": "Use one article to plan five short videos. Follow a worked example with a Gmail guide, a simple AI prompt and a practical check for each answer.",
+    "tags": [
+      "AI Tools",
+      "Content Planning"
+    ],
+    "brand": "tech",
+    "author": "Nick Hughes",
+    "image": "/blog/one-article-five-video-ideas/hero.jpg",
+    "imageAlt": "Laptop beside five weekday video ideas"
+  },
+  {
+    "slug": "one-video-three-channels-buffer",
+    "title": "How I schedule one video on three channels with Buffer",
+    "date": "2026-12-15",
+    "excerpt": "Follow one Gmail video through Buffer for YouTube Shorts, Instagram Reels and X. Check the file, article link and scheduled time for each channel.",
+    "tags": [
+      "Social Media",
+      "Workflow"
+    ],
+    "brand": "tech",
+    "author": "Nick Hughes",
+    "image": "/blog/one-video-three-channels-buffer/hero.jpg",
+    "imageAlt": "Three scheduled channels for one video"
+  },
+  {
     "slug": "check-reel-captions-with-the-sound-off",
     "title": "Check Reel Captions With the Sound Off",
     "date": "2026-12-05",

@@ -1,0 +1,193 @@
+{
+  "slug": "one-article-five-video-ideas",
+  "profile": "fused-tech-short-v1",
+  "ownerApproval": {
+    "approvedBy": "Nick",
+    "generationRequest": "approved do the two others, and generate matching blog posts to fused dsitribution",
+    "publicationRequest": "Yes, include 21715822 and publish the articles",
+    "mediaPublicationRequest": "Yes, publish all three MP4s on Fused’s media host"
+  },
+  "sha256": "53231d22c449e0b322afabd4deab74324035b20d81eeb628f56e3846ceece0cb",
+  "bytes": 8508283,
+  "seconds": 63.23,
+  "scriptSha256": "3babdf80cdc1be46a5f6102ba8b20ddd763c9bf08c96238a9b62b9ea3f33356b",
+  "narration": [
+    "What if one article could create your entire week of content?",
+    "I opened our guide to using Gmail with a business address and copied its five steps.",
+    "I asked AI for one beginner question per step, using only the guide. Then I checked each answer.",
+    "On Monday, which email address should I use? Show a name beside the business domain.",
+    "On Tuesday, how do I prove I own the domain? Show the verification record.",
+    "On Wednesday, who needs a mailbox? Give each person their own account.",
+    "On Thursday, what tells mail where to go? Show how the domain’s mail records direct messages.",
+    "On Friday, how do I test that replies reach me? Send a message to an outside address. Reply from there and check the business inbox.",
+    "One guide gave me five questions. Each answer can stand on its own.",
+    "Which article would you turn into a series? Comment GROW."
+  ],
+  "approvedHook": "What if one article could create your entire week of content?",
+  "approvedCta": "Which article would you turn into a series? Comment GROW.",
+  "checks": {
+    "captionRegression": true,
+    "decodedCaptionBands": true,
+    "decode": true,
+    "dimensions": true,
+    "fps": true,
+    "videoCodec": true,
+    "audioCodec": true,
+    "avSync": true,
+    "size": true,
+    "loudness": true,
+    "truePeak": true,
+    "duration": true,
+    "hookStartsAtZero": true,
+    "heroFirst": true,
+    "noAdditionalClipDuration": true
+  },
+  "heroFrameZeroSha256": "793b9b53f3b17d5337e555d042333a9697683dee4d5e7def234e576f6db14740",
+  "visualReview": {
+    "sha256": "53231d22c449e0b322afabd4deab74324035b20d81eeb628f56e3846ceece0cb",
+    "noAccumulatedSubtitlesInInspectedFrames": true,
+    "inspectedTimes": [
+      0,
+      2.7333333333333334,
+      8.033333333333333,
+      15.0,
+      16,
+      16.5,
+      17,
+      17.5,
+      18,
+      21.9,
+      27.966666666666665,
+      33.2,
+      39.4,
+      48.1,
+      55.166666666666664,
+      60.7,
+      61.93333333333333
+    ],
+    "reviewedAt": "2026-12-15T19:50:08.496107+00:00"
+  },
+  "speech": [
+    {
+      "expected": "What if one article could create your entire week of content?",
+      "heard": "What if one article could create your entire week of content?",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "I opened our guide to using Gmail with a business address and copied its five steps.",
+      "heard": "I opened our guide to using Gmail with the business address and copied its five steps.",
+      "score": 0.971,
+      "issues": []
+    },
+    {
+      "expected": "I asked AI for one beginner question per step, using only the guide. Then I checked each answer.",
+      "heard": "I asked AI for one beginner question per step using only the guide. Then I checked each answer.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "On Monday, which email address should I use? Show a name beside the business domain.",
+      "heard": "On Monday, which email address should I use? Show a name beside the business domain.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "On Tuesday, how do I prove I own the domain? Show the verification record.",
+      "heard": "On Tuesday, how do I prove I own the domain? Show the verification record.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "On Wednesday, who needs a mailbox? Give each person their own account.",
+      "heard": "On Wednesday, who needs a mailbox? Give each person their own account.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "On Thursday, what tells mail where to go? Show how the domain’s mail records direct messages.",
+      "heard": "On Thursday, what tells Mail where to go? Show how the domain's mail records direct messages.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "On Friday, how do I test that replies reach me? Send a message to an outside address. Reply from there and check the business inbox.",
+      "heard": "On Friday, how do I test that replies reach me? Send a message to an outside address. Reply from there and check the business inbox.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "One guide gave me five questions. Each answer can stand on its own.",
+      "heard": "One guide gave me five questions. Each answer can stand on its own.",
+      "score": 1.0,
+      "issues": []
+    },
+    {
+      "expected": "Which article would you turn into a series? Comment GROW.",
+      "heard": "Which article would you turn into a series? Comment, Grow.",
+      "score": 1.0,
+      "issues": []
+    }
+  ],
+  "timings": [
+    {
+      "index": 1,
+      "startSec": 0.0,
+      "endSec": 4.71
+    },
+    {
+      "index": 2,
+      "startSec": 4.71,
+      "endSec": 10.43
+    },
+    {
+      "index": 3,
+      "startSec": 10.43,
+      "endSec": 18.31
+    },
+    {
+      "index": 4,
+      "startSec": 18.31,
+      "endSec": 24.51
+    },
+    {
+      "index": 5,
+      "startSec": 24.51,
+      "endSec": 30.47
+    },
+    {
+      "index": 6,
+      "startSec": 30.47,
+      "endSec": 35.19
+    },
+    {
+      "index": 7,
+      "startSec": 35.19,
+      "endSec": 42.47
+    },
+    {
+      "index": 8,
+      "startSec": 42.47,
+      "endSec": 52.19
+    },
+    {
+      "index": 9,
+      "startSec": 52.19,
+      "endSec": 57.31
+    },
+    {
+      "index": 10,
+      "startSec": 57.31,
+      "endSec": 63.17
+    }
+  ],
+  "measurements": {
+    "avDriftSec": 0.0663,
+    "loudnessLufs": -18.2,
+    "truePeakDbTP": -3.28,
+    "size": "720x1280",
+    "fps": "30/1",
+    "audio": "aac",
+    "video": "h264"
+  }
+}

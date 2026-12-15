@@ -1,0 +1,24 @@
+{
+  "slug": "one-article-five-video-ideas",
+  "score": 90,
+  "pass": true,
+  "blockers": [],
+  "mode": "codex-editorial",
+  "reviewed_at": "2026-12-15T19:53:23.823493+00:00",
+  "review_notes": [
+    "Reviewed the article, its sources, the opening cover, teaching graphics, final narration and decoded captions against the exact export.",
+    "The example week adapts the published Gmail guide. The AI draft was checked against the five headings."
+  ],
+  "artifactSha256": {
+    "verified.md": "fc8db0360caf9d9973eab7c4891dbe504fd8350d2db6a36293c3406079b2529d",
+    "index.html": "f5c04303f8e05320b52d4bed2c2649e1ff8b07c2a1fe0eb067e0167253c61d3c",
+    "meta.json": "c404533ff42bd9b8f1c1bd0d5a91cb4b17f715228803f6d89cf0d778dcc04222",
+    "research.json": "ef63729680f3ed03f381f9b2cb3562765814d5c10420f3e500d5fa5b50e8cd8d",
+    "hero.jpg": "793b9b53f3b17d5337e555d042333a9697683dee4d5e7def234e576f6db14740",
+    "photo-post.jpg": "98f7839e0e10393eb71aab4bf1b452936e9e24589df17758f8006445ce993195",
+    "reel-script.md": "3babdf80cdc1be46a5f6102ba8b20ddd763c9bf08c96238a9b62b9ea3f33356b",
+    "reel-data.md": "98dfd2ed4ae637ea591737f2e41b5c8ce56c4b9cea91bf4d16ceea988ab5f3a5",
+    "social-copy.json": "21060a186c5f06a6cf7f5f2538d4e80f79b0d09262c715117968b6f0f636ac44",
+    "social-video.json": "d67e295b95f3aa244c369f75fbd890ba7615885b3b86ae44b4ebc865c9439d91"
+  }
+}
