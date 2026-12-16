@@ -1,6 +1,77 @@
 {
   "slug": "short-form-video-for-local-business-complete-guide",
-  "title": "short-form-video-for-local-business-complete-guide",
-  "totalDuration": 0,
-  "segments": []
+  "title": "Short Form Video For Local Business Complete Guide",
+  "totalDuration": 56.13,
+  "segments": [
+    {
+      "type": "hook",
+      "startSec": 0,
+      "endSec": 6.03,
+      "text": "What should your local business film when you only have a phone and ten minutes?",
+      "narration": "What should your local business film when you only have a phone and ten minutes?"
+    },
+    {
+      "type": "overlay",
+      "startSec": 6.03,
+      "endSec": 11.95,
+      "text": "One thing a customer wants to see.",
+      "narration": "Start with one thing a customer would want to see. Here are three shots you can try."
+    },
+    {
+      "type": "overlay",
+      "startSec": 11.95,
+      "endSec": 16.71,
+      "text": "Film the final pour.",
+      "narration": "Run a cafe? Film the final pour on your most popular drink."
+    },
+    {
+      "type": "overlay",
+      "startSec": 16.71,
+      "endSec": 21.87,
+      "text": "Set up by a window. Start before the pour.",
+      "narration": "Set your phone by a window. Start recording just before the action."
+    },
+    {
+      "type": "overlay",
+      "startSec": 21.87,
+      "endSec": 27.19,
+      "text": "Name + how you help customers.",
+      "narration": "For a team intro, ask one person to say their name and what they help customers with."
+    },
+    {
+      "type": "overlay",
+      "startSec": 27.19,
+      "endSec": 31.23,
+      "text": "Start with a question you hear every week.",
+      "narration": "For a customer question, pick one you answer every week."
+    },
+    {
+      "type": "overlay",
+      "startSec": 31.23,
+      "endSec": 36.99,
+      "text": "Show the walk from parking to the door.",
+      "narration": "If people ask where to park, film the walk from the lot to your front door."
+    },
+    {
+      "type": "overlay",
+      "startSec": 36.99,
+      "endSec": 43.03,
+      "text": "Shoot vertically. Add captions.",
+      "narration": "Film vertically. Add captions. Then watch it muted before you post."
+    },
+    {
+      "type": "overlay",
+      "startSec": 43.03,
+      "endSec": 48.19,
+      "text": "Film one shot today.",
+      "narration": "Pick one of these shots and film it today. You do not need all three."
+    },
+    {
+      "type": "question",
+      "startSec": 48.19,
+      "endSec": 56.13,
+      "text": "Which would you film first: a demo, a team intro, or a customer question?",
+      "narration": "Which would you film first: a demo, a team intro, or a customer question? Comment GROW."
+    }
+  ]
 }
