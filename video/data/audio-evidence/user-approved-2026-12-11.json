@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-11",
+  "confirmedBy": "Nick",
+  "source": "User message 2026-12-11: 'add these to background music, already approved free use' with 13 files from ~/Downloads",
+  "licenseText": "Nick attests these exact files are approved for free use as background music in his videos. Treat as embedded use in videos only, no standalone redistribution.",
+  "scope": "13 supplied files; embedded use in reels (Fused personal brand and Coins & Auctions Since 1994)",
+  "independentStudioVerification": false,
+  "files": [
+    {
+      "file": "free-eyes-of-glory-aakash-gandhi.mp3",
+      "originalFilename": "Aakash Gandhi - Eyes of Glory.mp3",
+      "sha256": "bca8a15c5442a46a40f1e8db8c81214b5b54b409d056900742fb99fd6cb457a2"
+    },
+    {
+      "file": "free-dark-tranquility-anno-domini-beats.mp3",
+      "originalFilename": "Anno Domini Beats - Dark Tranquility.mp3",
+      "sha256": "612af17a346bfb796f09195f59e5f013cce361e274183c92424af425bebbebfe"
+    },
+    {
+      "file": "free-apprehensive-at-best-biz-baz-studio.mp3",
+      "originalFilename": "Biz Baz Studio - Apprehensive at Best.mp3",
+      "sha256": "c9087d9dd2362d43effb3e17e72e789c3f4262bdf2cd17a4ef3644c996e38d02"
+    },
+    {
+      "file": "free-heaven-and-hell-jeremy-blake.mp3",
+      "originalFilename": "Jeremy Blake - Heaven and Hell.mp3",
+      "sha256": "f5de1fd78fe680fe548c195edc9f89af283f6260e32f46a6619b8a9505e0390c"
+    },
+    {
+      "file": "free-strange-stuff-matt-harris.mp3",
+      "originalFilename": "Matt Harris - Strange Stuff.mp3",
+      "sha256": "d6a7c064b7fbcdc5c33fce5076d198e0b24969b0177983b6c6648da65480233d"
+    },
+    {
+      "file": "free-final-boss-myuu.mp3",
+      "originalFilename": "Myuu - Final Boss.mp3",
+      "sha256": "6d7365de551208ff56960f255d520812c268e63c8c9eac922146ce90938e50bb"
+    },
+    {
+      "file": "free-the-awakening-patrick-patrikios.mp3",
+      "originalFilename": "Patrick Patrikios - The Awakening.mp3",
+      "sha256": "83f81be0655b21572d2d3db2c4940e559ddb054a722c1adcecf6315a41855961"
+    },
+    {
+      "file": "free-above-and-beyond-silent-partner.mp3",
+      "originalFilename": "Silent Partner - Above and Beyond.mp3",
+      "sha256": "7ab7df53492674646ea971fc46fe3bfd3fdc9c79a760da102ad87a6db4cb2259"
+    },
+    {
+      "file": "free-alternate-vibe-tracks.mp3",
+      "originalFilename": "Vibe Tracks - Alternate.mp3",
+      "sha256": "bf499cef5be6d0b7abcd1dacaac21a1cd3f3cccf121a39c47c86a8a6069f8444"
+    },
+    {
+      "file": "free-beat-your-competition-vibe-tracks.mp3",
+      "originalFilename": "Vibe Tracks - Beat Your Competition.mp3",
+      "sha256": "ba8d612560f3ba066a4069f1a624ea8491ea96f07c0ca5d75f0eca3f31989f82"
+    },
+    {
+      "file": "free-invisible-vibe-tracks.mp3",
+      "originalFilename": "Vibe Tracks - Invisible.mp3",
+      "sha256": "f7f423738615dc36c836b4f7dce68e71046f83f09e97dc04dc116f8d22a4d61a"
+    },
+    {
+      "file": "free-universal-vibe-tracks.mp3",
+      "originalFilename": "Vibe Tracks - Universal.mp3",
+      "sha256": "96474ffd2990675855f73c0cacd3bb3446a1b4ea27ea4ce93235f346a343ff31"
+    },
+    {
+      "file": "free-retro-wayne-jones.mp3",
+      "originalFilename": "Wayne Jones - Retro.mp3",
+      "sha256": "a897687b6d76f358f4eb9f04182f1cfe94ff70b3bb228b05e2b2967a090746b3"
+    }
+  ]
+}
