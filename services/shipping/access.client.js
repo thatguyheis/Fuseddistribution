@@ -1,5 +1,6 @@
-const roleLabels = {office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', social:'Social media', admin:'Admin (leadership)'};
+const roleLabels = {stakeholder:'Stakeholder (promotion totals only)', office:'Data entry', shipping:'Shipping', host:'Streamer (live sales)', service:'Customer service', trader:'Trader', social:'Social media', admin:'Admin (leadership)'};
 const invitationDesks = {
+  stakeholder:['Fused Promotions Dashboard','/promotions/login'],
   office:['Fused Data Entry Dashboard','/shipping/login'],
   shipping:['Fused Shipping Dashboard','/shipping/login'],
   host:['Fused Streamer Dashboard','/streamers/login'],
@@ -97,18 +98,19 @@ export function renderAccess(container, state, api) {
   const rows = active.map(user=>el('tr',{},
     el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Name'),el('div',{class:'cell-value'},el('strong',{},user.name))),
     el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Role'),el('div',{class:'cell-value'},roleLabels[user.role] || user.role)),
+    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Last sign in'),el('div',{class:'cell-value'},user.lastLogin?new Date(user.lastLogin).toLocaleString()+' · '+user.desk+' · '+user.signIns+' total':'No sign in recorded')),
     el('td',{},el('span',{class:'mobile-label'}),el('div',{class:'cell-value actions'},
       user.role==='admin' && !owner ? el('small',{},'Managed by the owner') : [button('New link',()=>reissue(user),'secondary'),button('Revoke',()=>revoke(user),'danger')]))));
   const list = active.length
     ? el('div',{class:'table-wrap desk-records staff-list'},el('table',{},
-        el('thead',{},el('tr',{},el('th',{scope:'col'},'Name'),el('th',{scope:'col'},'Role'),el('th',{scope:'col'},'Link'))),
+        el('thead',{},el('tr',{},el('th',{scope:'col'},'Name'),el('th',{scope:'col'},'Role'),el('th',{scope:'col'},'Last sign in'),el('th',{scope:'col'},'Link'))),
         el('tbody',{},rows)))
     : el('div',{class:'empty'},el('h3',{},'No team links yet'),el('p',{},'Create a personal link for each team member above.'));
 
   container.append(
     el('section',{class:'panel stack'},
       el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
-      el('p',{class:'muted compact'},'Choose the role for this person’s work. Data entry handles settlements and payments. Shipping packs and dispatches parcels. Customer service logs calls and shipping issues. Traders manage quotes and stock, streamers record giveaways and sales, and social media staff review content requests.'),
+      el('p',{class:'muted compact'},'Stakeholders see campaign totals only. Choose the role for this person’s work. Data entry handles settlements and payments. Shipping packs and dispatches parcels. Customer service logs calls and shipping issues. Traders manage quotes and stock, streamers record giveaways and sales, and social media staff review content requests.'),
       el('p',{class:'muted compact'},owner?'Admins can open every dashboard and manage staff invitations. The owner manages Admin invitations.':'You can manage regular staff links. The owner manages Admin links.'),
       form),
     el('section',{class:'panel stack'},

@@ -28,6 +28,13 @@ import login from './login.html';
 import loginClient from './login.client.js';
 import loginCss from './login.css';
 import caLogo from './ca-logo.png';
+import promotionsPage from './promotions-shell.html';
+import promotionsLogin from './promotions-login.html';
+import promotionsApp from './promotions.client.js';
+import promotionsCss from './promotions.css';
+import welcome from './welcome.html';
+import welcomeApp from './welcome.client.js';
+import welcomeCss from './welcome.css';
 export {ShippingDesk} from './shipping-desk.js';
 
 const commonAssets=[
@@ -40,6 +47,9 @@ const traderAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'
 const streamerAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],['streamer-shell.client.js',[streamerApp,'text/javascript']],
   ['streamer.client.js',[streamer,'text/javascript']],['trader.client.js',[trader,'text/javascript']]]);
 const socialAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],['social-shell.client.js',[socialApp,'text/javascript']],['social.client.js',[social,'text/javascript']]]);
+const promotionAssets=new Map([...commonAssets,['dash-shell.client.js',[dashShell,'text/javascript']],
+  ['promotions.client.js',[promotionsApp,'text/javascript']],['promotions.css',[promotionsCss,'text/css']]]);
+const landingAssets=new Map([['/welcome/offer.js',[welcomeApp,'text/javascript']],['/welcome/offer.css',[welcomeCss,'text/css']],['/welcome/ca-logo.png',[caLogo,'image/png']]]);
 const shippingAssets=new Map([...commonAssets,
   ['desk.client.js',[client,'text/javascript']],
   ['access.client.js',[access,'text/javascript']],['inventory.client.js',[inventory,'text/javascript']],
@@ -69,17 +79,27 @@ function shippingPageFor(role) {
 }
 async function route(request,env) {
   const url=new URL(request.url), path=url.pathname,method=request.method;
+  const promotions=path==='/promotions'||path.startsWith('/promotions/');
+  if(path.startsWith('/welcome/')){
+    const asset=landingAssets.get(path);
+    if(asset&&method==='GET')return page(...asset);
+    if(!/^\/welcome\/[a-z0-9-]{2,40}\/[a-z0-9-]{2,40}$/.test(path))return page('Offer not found.','text/plain',404);
+    if(method==='GET'&&!url.searchParams.has('offer'))return page(welcome);
+    if(method!=='GET'&&method!=='POST')return page('Method not allowed','text/plain',405);
+    if(method==='POST'&&request.headers.get('Origin')!==url.origin)return Response.json({error:'Open this offer to enroll.'},{status:403});
+    return env.SHIPPING.get(env.SHIPPING.idFromName('coins-shipping')).fetch(request);
+  }
   const service=path==='/customer-service' || path.startsWith('/customer-service/');
   const traders=path==='/traders' || path.startsWith('/traders/');
   const streamers=path==='/streamers' || path.startsWith('/streamers/');
   const socials=path==='/social' || path.startsWith('/social/');
-  const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
+  const base=promotions ? '/promotions/' : service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
   if (path===base.slice(0,-1)) return Response.redirect(new URL(base,url),308);
   if (!path.startsWith(base)) return page('Not found','text/plain',404);
   const name=path.slice(base.length);
-  const asset=(service ? serviceAssets : traders ? traderAssets : streamers ? streamerAssets : socials ? socialAssets : shippingAssets).get(name);
+  const asset=(promotions ? promotionAssets : service ? serviceAssets : traders ? traderAssets : streamers ? streamerAssets : socials ? socialAssets : shippingAssets).get(name);
   if (asset && (method==='GET' || method==='HEAD')) return page(method==='HEAD'?null:asset[0],asset[1]);
-  if(name==='login' && method==='GET') return page(service ? serviceLogin : traders ? traderLogin : streamers ? streamerLogin : socials ? socialLogin : login);
+  if(name==='login' && method==='GET') return page(promotions ? promotionsLogin : service ? serviceLogin : traders ? traderLogin : streamers ? streamerLogin : socials ? socialLogin : login);
   const store=env.SHIPPING.get(env.SHIPPING.idFromName('coins-shipping'));
   if (!name && (method==='GET' || method==='HEAD')) {
     const session=await store.fetch(new Request(new URL('api/session',url),{headers:{Cookie:request.headers.get('Cookie') || ''}}));
@@ -87,7 +107,7 @@ async function route(request,env) {
     const role=session.ok ? (await session.json()).actor.role : '';
     if (!service && role==='service') return Response.redirect(new URL('/customer-service/',url),302);
     if (!service && !socials && role==='social') return Response.redirect(new URL('/social/',url),302);
-    const html=service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : socials ? (session.ok ? socialPage : socialLogin) : (session.ok ? shippingPageFor(role) : login);
+    const html=promotions ? (session.ok ? promotionsPage : promotionsLogin) : service ? (session.ok ? servicePage : serviceLogin) : traders ? (session.ok ? traderPage : traderLogin) : streamers ? (session.ok ? streamerPage : streamerLogin) : socials ? (session.ok ? socialPage : socialLogin) : (session.ok ? shippingPageFor(role) : login);
     return page(method==='HEAD'?null:html);
   }
   if(name.startsWith('api/')) {

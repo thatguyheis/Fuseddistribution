@@ -68,7 +68,7 @@ export function renderInventory(container,state,api) {
   // Sign up promotion: a freebie for each new account, shipped like any other giveaway prize.
   const promos=shows.filter(s=>s.kind==='promo'), channelNames={auction:'Auction',whatnot:'Whatnot',tiktok:'TikTok'};
   const promoReserves=reserves.filter(r=>promos.some(p=>p.id===r.showId));
-  const promoPanel=block('Sign up promotion',el('p',{class:'muted compact'},'New accounts get a freebie from stock. Record each sign up here; confirming the claim below sends the freebie to packing.'),
+  const promoPanel=block('Signup only promotions',el('p',{class:'muted compact'},'These manual prizes do not require a purchase. For first purchase gifts, use the Promotions dashboard.',office?el('a',{href:'/shipping/api/open/promotions'},' Open Promotions'):null),
     table(['Promotion','Freebie','Set aside','Sign ups waiting','Sent to packing','Left'],promoReserves.map(r=>{
       const p=promos.find(x=>x.id===r.showId), list=awards.filter(a=>a.reserveId===r.id);
       const sum=st=>String(list.filter(a=>a.status===st).reduce((n,a)=>n+a.qty,0));

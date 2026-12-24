@@ -79,7 +79,7 @@ export function initInventory(sql) {
 
 const prizeStock = `SELECT r.*, (r.total-r.released-r.issued) held,
   (r.total-r.released-r.issued-COALESCE((SELECT SUM(a.qty) FROM inventory_awards a
-  WHERE a.reserveId=r.id AND a.status='awarded'),0)) unassigned FROM inventory_reserves r`;
+  WHERE a.reserveId=r.id AND a.status='awarded'),0)) unassigned FROM (SELECT * FROM inventory_reserves WHERE showId NOT LIKE 'welcome:%') r`;
 const stock = `SELECT i.*, i.onHand
   - COALESCE((SELECT SUM(r.total-r.released-r.issued) FROM inventory_reserves r WHERE r.sku=i.sku),0)
   - COALESCE((SELECT SUM(f.qty) FROM inventory_offers f JOIN orders o ON o.id=f.orderId
@@ -99,7 +99,7 @@ export function inventoryState(sql, actor) {
   };
 }
 
-function findStock(sql, sku) {
+export function findStock(sql, sku) {
   return requireRecord(first(sql, stock+' WHERE i.sku=?', now(), sku), 'Stock item');
 }
 function openOrder(sql, orderId) {

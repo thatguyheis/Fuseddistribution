@@ -4,7 +4,8 @@ const service=location.pathname.startsWith('/customer-service/');
 const traders=location.pathname.startsWith('/traders/');
 const streamers=location.pathname.startsWith('/streamers/');
 const socials=location.pathname.startsWith('/social/');
-const base=service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
+const promotions=location.pathname.startsWith('/promotions/');
+const base=promotions ? '/promotions/' : service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
 const key=location.hash.slice(1);
 
 // The personal link is the permanent way back in. After the first sign-in on a device,
@@ -30,7 +31,7 @@ function offerSave(link,flag){
   };
   open.onclick=()=>{try{localStorage.setItem(flag,'1');}catch{}location.replace(base);};
   save.replaceChildren(
-    node('ol',{},node('li',{},'Copy the link below.'),node('li',{},'Save it in Notes, a password manager, or as a home screen bookmark.'),node('li',{},'Keep it private. It works like a key.')),
+    node('ol',{},node('li',{},'Copy the link below.'),node('li',{},'Save it in your private password manager.'),node('li',{},'Keep it private. It works like a key.')),
     field,node('div',{class:'save-actions'},copy,open));
   save.hidden=false;field.focus();field.select();
 }
@@ -45,11 +46,11 @@ if(key){
     let saved=false;try{saved=localStorage.getItem(flag)==='1';}catch{}
     if(saved)location.replace(base);else offerSave(link,flag);
   }catch(error){message.textContent=error.message;}
-}else if((service || traders || streamers || socials) && location.pathname===base){
+}else if((service || traders || streamers || socials || promotions) && location.pathname===base){
   // Staff already signed into shipping can open the other dashboards without a second link.
   try{
-    const bridge=socials
-      ? await fetch('/shipping/api/open/social',{redirect:'manual'})
+    const bridge=socials || promotions
+      ? await fetch('/shipping/api/open/'+(promotions?'promotions':'social'),{redirect:'manual'})
       : await fetch('/shipping/api/'+(service?'open-service':traders?'open-trader':'open-streamer'),{method:'POST'});
     if(bridge.ok||bridge.type==='opaqueredirect')location.replace(base);
   }catch{}

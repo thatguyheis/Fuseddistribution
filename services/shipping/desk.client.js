@@ -139,7 +139,7 @@ function issueRow(c){
 function showToday(){
   view.append(head('Today’s shipping',el('div',{class:'actions'},['owner','admin','office','host'].includes(state.actor.role)?el('a',{class:'button',href:'/shipping/api/open/social'},leadership(state.actor)?'Social requests':'Request a coin'):null,button('Refresh',()=>load().catch(fail),'secondary'))));
   const orders=currentOrders(),issues=openCases(),ready=orders.filter(o=>o.status==='ready'&&isReleased(o)&&!openHolds(o.id).length);
-  const prizeIds=new Set(state.lines.filter(l=>l.source==='giveaway').map(l=>l.orderId));
+  const prizeIds=new Set(state.lines.filter(l=>['giveaway','welcome'].includes(l.source)).map(l=>l.orderId));
   const counts=[['Ready to pack',ready.length],['Open exceptions',issues.length],['Prize parcels due',orders.filter(o=>prizeIds.has(o.id)&&['ready','packed'].includes(o.status)).length],['Awaiting handoff',orders.filter(o=>o.status==='packed'&&orderLabel(o)!=='On hold').length]];
   view.append(el('div',{class:'stats'},counts.map(([label,count])=>el('div',{class:'stat'},el('span',{},label),el('strong',{},count)))));
   const work=orders.filter(o=>['ready','packed'].includes(o.status));
@@ -223,7 +223,7 @@ function openOrder(id){
       pick.disabled=true;
       try{await act('line.pick',{id:l.id,picked:pick.checked});if(activeOrderId===id&&dialog.open)openOrder(id);}catch(e){pick.checked=!!l.picked;pick.disabled=false;fail(e);}
     };
-    return [canShip()?el('label',{class:'pick-target'},pick):(l.picked?'Yes':'No'),el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
+    return [canShip()?el('label',{class:'pick-target'},pick):(l.picked?'Yes':'No'),el('div',{},el('strong',{},l.description),el('small',{},[l.sku,l.lot&&'Lot '+l.lot,l.source==='welcome'?'First purchase gift':human(l.source)].filter(Boolean).join(' · ')),catalogLinks(l.catalog)),l.qty,l.bin||'—'];
   });
   const tools=el('div',{class:'actions'});
   tools.append(button(state.actor.role==='trader'?'Request lot clarification':'Report a problem',()=>caseForm(o),'secondary'));
@@ -256,6 +256,8 @@ function openOrder(id){
   if(events.length)tracker.append(table(['Event','Carrier note','Recorded'],events.map(t=>[human(t.event),t.detail||'—',when(t.createdAt)])));
   const content=el('div',{class:'stack'},meta,holds?el('p',{class:'message'},'Shipping hold. Resolve the blocking exception before dispatch.'):null,
     !isReleased(o)&&state.actor.role!=='trader'?el('p',{class:'message'},'Shipping is held for settlement: '+human(o.settlement)+'.'):null,
+    canShip()&&!locked&&o.channel==='auction'&&state.offerShows?.includes(o.showId)&&!lines.some(l=>l.source==='welcome')
+      ?el('p',{class:'message'},'First purchase offer for this auction. Confirm Data Entry checked this buyer before packing. If the match is unresolved, open a blocking exception.'):null,
     pendingAddons(id).length?el('div',{class:'message'},el('strong',{},'Add-on sold, awaiting payment. '),pendingAddons(id).map(s=>s.qty+' × '+coinName(state,s.coinKey)+' (sold by '+s.actor+')').join('; ')+'. It joins the packing list once payment is confirmed. Hold the parcel if it is about to ship.'):null,
     el('section',{class:'stack unit'},el('h3',{},'Packing list'),rows.length?table(['Picked','Item','Qty','Bin'],rows):empty('No packing lines'),tools),
     issues.length?el('section',{class:'stack unit'},el('h3',{},'Order exceptions'),table(['Case','Order','Next action / owner','Due','Status'],issues.map(issueRow))):null,state.actor.role==='trader'?null:tracker);

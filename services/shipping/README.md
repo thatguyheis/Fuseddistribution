@@ -1,12 +1,12 @@
 # Fused Dashboard
 
-The department switcher opens Shipping (`/shipping/`), Customer Service (`/customer-service/`), Trader (`/traders/`), Streamer (`/streamers/`), Social Media (`/social/`) and Video Review (`/coin-review/`) according to the signed-in role. Data entry staff use the Data Entry Dashboard at `/shipping/`. The video desk also accepts direct production and reviewer invitations.
+The department switcher opens Promotions (`/promotions/`), Shipping (`/shipping/`), Customer Service (`/customer-service/`), Trader (`/traders/`), Streamer (`/streamers/`), Social Media (`/social/`) and Video Review (`/coin-review/`) according to the signed-in role. Data entry staff use the Data Entry Dashboard at `/shipping/`. The video desk also accepts direct production and reviewer invitations.
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
 ## Admin access for leadership
 
-The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across all dashboard departments, including video review, the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions on all dashboards.
+The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across all dashboard departments, including video review, the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions in the shared Shipping service. A previously issued Video Review handoff can last up to 12 hours. Standalone video invitations have separate access controls.
 
 ## First shift
 
@@ -43,6 +43,35 @@ Run the tests with `node --test services/shipping/*.test.mjs services/customer-s
 The **Fused Trader Dashboard** (`/traders/`, owner and Trader roles; trader links open it directly) has Quotes, Call list, Inventory and Sales. It reads the site's daily silver and gold spot from `/api/spot` (one snapshot per day; anyone can type their own price), and quotes common coins by fine metal weight. Each person sets their own % over spot (default 10%), saved on their device; any coin can have its own %. The call list shows paid live auction buyers whose parcel has not shipped, plus past buyers for later catalogue emails. Buyer references are IDs only; contact details stay on the auction platform.
 
 Trader inventory (`trader_stock`) is separate from giveaway inventory. **Sell as add-on** records a sale on an open parcel and holds the units. Shipping sees it on the order as awaiting payment. The owner or Data entry confirms payment under Buyer add-ons, which adds the coin to the packing list and deducts trader stock.
+
+## First paid purchase campaigns
+
+Use **Promotions** at `/promotions/` for the Coins & Auctions Since 1994 offer. The older signup-only giveaway below awards a separate prize and has no paid purchase check. Never use both for the same offer.
+
+* Owner and Admin approve, create, pause, resume and close campaigns. They and Data Entry can share links, see entries, match records and review recorded decisions.
+* A named Stakeholder sees aggregate results for **all campaigns**. There are no contact lists, order IDs, editing controls or staff logs in that response. Only invite people authorized for all of these results. A small group can still be identifiable.
+* Shipping picks the item on the paid order. Shipping, Streamer, Trader, Social media and Customer service have no access to the Promotions desk. Existing operational permissions elsewhere are unchanged.
+* Team access shows the last successful link sign-in, entry desk and sign-in count for each active invitation. Opening another desk with an existing session is not a new sign-in. Activity in Promotions shows this campaign's decisions from the latest 300 events, with staff name, role and time. The store also records the staff ID. Use one invitation per person.
+
+### Before advertising
+
+1. Get written approval of terms and promotion wording for this auction, including who qualifies, fees, deadline, regions, quantities, pickup and refunds. Verify the official auction link on a phone. The page states one item for a verified first paid purchase, with normal fees, tax and shipping. The offer excludes pickups, voids and refunds.
+2. Create a General auction show using its official sale ID. Count and label the three gift items in Giveaways & inventory. Product names are public. Specify gold weight and purity, Goldback denomination and holder size. Reserve only physically available units.
+3. In New campaign choose the show, a unique campaign code and one to three distinct gift SKUs. Set a quantity for each, 1–1,000 places total. Enter payment deadline in local time within 180 days. The public page displays Pacific time. The same deadline stops enrollment. Use separate lowercase placement codes per asset, such as `penny-qr` and `penny-link`. Only official HTTPS auction paths without query strings or fragments are accepted.
+4. Opening the campaign reserves every unit and enables intake at `/welcome/{campaign}/{placement}`. Download the SVG from Links and put the corresponding clickable link in the caption. Check the final video QR on a second device. A preview counts as a page load. Pause stops intake without canceling commitments. Terms and quantities are fixed once opened.
+
+### After the auction and before packing
+
+1. Map the authorized settlement to Orders using the existing CSV template. Use `auction`, the sale ID in `showId`, a stable account ID in `buyerRef` across sales, and the exact parcel reference in `ref`. Do not put names, emails, addresses, passwords or card data into this import. The paid winner list and purchase history stay with the auction team.
+2. In Review search by the auction email and compare the name, account, sale, bid after signup, shipping eligibility, paid invoice time and complete purchase history. Email matching ignores case and surrounding spaces. No fuzzy matching. A successful form does not register an auction account or verify ownership of an email. A recent bidder list alone cannot prove a first purchase.
+3. Use **Match winner** with the stable account ID, order reference, first payment time and a non-personal history report reference. The payment time comes from the auction record. The winner route uses staff confirmation of bid timing. Where a separate bid report is available, record the bid time and reference first, then verify payment. Leave uncertain entries pending. A second paid order for the account blocks automatic issuance even when two parcels belong to one invoice. Escalate for manual reconciliation and never change an ID to bypass the check.
+4. Check paid winners before clearing parcels. The packing reminder is advisory. Use a blocking exception on a particular order while evidence is missing. Resolve it after verification and before adding the gift. The order must be paid, in Ready to pack and free of holds. Each approved choice becomes one line on the original order. Check the bin, pick every line, pack and enter tracking at dispatch.
+5. A pre-dispatch change of buyer, auction or payment removes the gift and creates a blocking exception. Return any physical item, verify the stock correction and resolve the case. A change after dispatch opens a follow-up and keeps the packing history. Review those cases separately from the reported totals.
+6. Resolve unmatched entries after the deadline. Leadership must close the campaign under Links to release unused inventory and clear names and emails. Decline removes those contact fields immediately. The deadline alone does not clear them. Retain order and history references only under the approved retention policy.
+
+### Interpreting the report
+
+Page loads can repeat. Each accepted entry keeps the first placement and choice for that email until the contact is cleared. Declined entries remain in the signup denominator. Matched bidders reflect recorded matches only. Paid winners alone miss losing bidders. First paid buyers count approved gifts excluding reversals before dispatch. Picked and shipped follow the packing line and parcel. Signup to paid is approved gifts divided by enrollments. Never describe this as measured auction registrations, unique scans, or incremental sales.
 
 ## Sign up promotion (freebies)
 

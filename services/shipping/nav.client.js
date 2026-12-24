@@ -6,6 +6,7 @@ import {el} from './ui.client.js';
 
 const departments=[
   {key:'shipping',desk:'shipping',href:'/shipping/',label:'Shipping',roles:['owner','admin','office','shipping','host','trader']},
+  {key:'promotions',desk:'promotions',href:'/promotions/',label:'Promotions',roles:['owner','admin','office','stakeholder']},
   {key:'social',desk:'social',href:'/social/',label:'Social media',roles:['owner','admin','office','host','social']},
   {key:'service',desk:'service',href:'/customer-service/',label:'Customer Service',roles:['owner','admin','office','service']},
   {key:'traders',desk:'trader',href:'/traders/',label:'Traders',roles:['owner','admin','trader']},

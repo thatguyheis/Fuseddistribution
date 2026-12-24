@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>First purchase offer | Coins &amp; Auctions Since 1994</title>
+  <link rel="stylesheet" href="/welcome/offer.css">
+  <script type="module" src="/welcome/offer.js"></script>
+</head>
+<body>
+<main>
+  <header><img src="/welcome/ca-logo.png" width="139" height="63" alt="Coins &amp; Auctions Since 1994"><span>First purchase offer</span></header>
+  <p id="loading" role="status">Checking this auction offer…</p>
+  <noscript>Please turn on JavaScript to enter this promotion.</noscript>
+  <div id="offer" hidden>
+    <p class="eyebrow" id="sale"></p>
+    <h1>Pick your first purchase gift</h1>
+    <p class="intro">Sign up here before bidding. Win a lot in this auction and pay by <strong id="deadline"></strong>. We’ll verify your first purchase and ship your gift with it.</p>
+    <div class="rules">
+      <strong id="places"></strong>
+      <p>One item per first-time buyer at Coins &amp; Auctions Since 1994. Auction fees, tax and shipping apply. Pickup, voided and refunded orders are excluded.</p>
+      <p id="terms"></p>
+    </div>
+    <form id="join" method="post">
+      <fieldset><legend>Choose one item</legend><div id="choices"></div></fieldset>
+      <label for="fullName">Name on your auction account</label>
+      <input id="fullName" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+      <label for="email">Email you’ll use at the auction</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <input name="website" tabindex="-1" hidden autocomplete="off">
+      <label class="check"><input type="checkbox" name="accept" required><span>I accept the offer terms. Fused and the auction team may use my name and email to match my bid and payment and handle this offer.</span></label>
+      <button>Join the offer</button>
+      <p id="error" role="alert"></p>
+      <small>This enrolls you in the promotion only. Register and bid on the auction site. No newsletter signup.</small>
+    </form>
+    <details>
+      <summary>How we use your entry</summary>
+      <p>Fused Distribution records your name, email, gift choice, signup time and the link you used. Fused and the auction team use them to check eligibility and send the gift. We count visits and limit repeated submissions.</p>
+      <p>We remove your name and email from the promotion list when the team declines your entry or closes the campaign. We keep order references, decisions and totals for fulfillment and to prevent duplicate gifts. <a href="/support/">Contact us about your entry</a>.</p>
+    </details>
+    <section id="done" hidden tabindex="-1">
+      <h2>Next, register and bid</h2>
+      <p>We received your entry. Only your first entry and choice count. Use the same email on the auction site so we can match your purchase.</p>
+      <a class="button" id="auction" rel="noreferrer">Continue to the auction ↗</a>
+    </section>
+  </div>
+  <footer>Hosted by Fused Distribution <span>·</span> <a href="/privacy/#auction-offers">Privacy</a> <span>·</span> <a href="/support/">Help</a></footer>
+</main>
+</body>
+</html>

@@ -224,7 +224,7 @@ export function createPrizeOrder(sql, data) {
 
 export function appendFulfillmentLine(sql, data, actor) {
   const order = getOrder(sql,data.orderId);
-  const source = choice(data.source,['giveaway','addon'],'fulfillment source');
+  const source = choice(data.source,['giveaway','addon','welcome'],'fulfillment source');
   const key = text(data.sourceKey,'source key',160,true);
   const description = text(data.description,'item description',240,true), qty=count(data.qty),sku=text(data.sku,'SKU',96),bin=text(data.bin,'bin',80);
   const existing = first(sql,'SELECT * FROM lines WHERE orderId=? AND source=? AND lineRef=?',order.id,source,key);
