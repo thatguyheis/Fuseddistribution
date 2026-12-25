@@ -75,6 +75,8 @@
     "sharp": "$sharp"
   },
   "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "@simplewebauthn/server": "14.2.1",
     "qrcode-generator": "2.0.4"
   }
 }

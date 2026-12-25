@@ -34,6 +34,8 @@ export function deptSwitcher(current,role){
 // Mount the switcher once into the element with id "dept".
 export function mountSwitcher(current,role){
   const slot=document.getElementById('dept');
+  const logout=document.getElementById('logout')||document.getElementById('signout');
+  if(logout&&!document.getElementById('my-account'))logout.before(el('a',{class:'plain',id:'my-account',href:departments.find(d=>d.key===current).href+'api/open/account'},'My account'));
   if(slot&&!slot.dataset.ready){slot.replaceChildren(deptSwitcher(current,role));slot.dataset.ready='1';}
 }
 

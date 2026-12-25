@@ -24,6 +24,9 @@ import socialPage from './social-shell.html';
 import socialLogin from './social-login.html';
 import socialApp from './social-shell.client.js';
 import social from './social.client.js';
+import accountPage from './account.html';
+import accountClient from './account.client.js';
+import accountCss from './account.css';
 import login from './login.html';
 import loginClient from './login.client.js';
 import loginCss from './login.css';
@@ -79,6 +82,14 @@ function shippingPageFor(role) {
 }
 async function route(request,env) {
   const url=new URL(request.url), path=url.pathname,method=request.method;
+  if(path==='/login')return Response.redirect(new URL('/login/',url),308);
+  if(path.startsWith('/login/')){
+    if(path.startsWith('/login/api/'))return env.SHIPPING.get(env.SHIPPING.idFromName('coins-shipping')).fetch(request);
+    if(method!=='GET'&&method!=='HEAD')return page('Method not allowed','text/plain',405);
+    const asset=new Map([['/login/',[accountPage,'text/html']],['/login/account.js',[accountClient,'text/javascript']],
+      ['/login/account.css',[loginCss+'\n'+accountCss,'text/css']],['/login/ui.client.js',[ui,'text/javascript']]]).get(path);
+    return asset?page(method==='HEAD'?null:asset[0],asset[1]):page('Not found','text/plain',404);
+  }
   const promotions=path==='/promotions'||path.startsWith('/promotions/');
   if(path.startsWith('/welcome/')){
     const asset=landingAssets.get(path);

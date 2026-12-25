@@ -76,7 +76,7 @@ button:disabled { opacity: .5; cursor: not-allowed; }
 .top { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px clamp(18px, 4vw, 56px); background: var(--paper); border-bottom: 1px solid var(--line); }
 .org { display: flex; align-items: center; }
 .client-logo { display: block; height: 42px; width: auto; mix-blend-mode: multiply; }
-.user { display: flex; align-items: center; gap: 14px; font-size: 13px; min-width: 0; }
+.user { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 14px; font-size: 13px; min-width: 0; }
 .user span { color: var(--muted); overflow-wrap: anywhere; }
 main { max-width: 1480px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 56px) 70px; }
 
@@ -169,7 +169,10 @@ details summary { cursor: pointer; font-weight: 700; }
 .link-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .link-box input { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
 .callout { padding: 12px 14px; border-left: 3px solid var(--gold-dark); background: #fbf3df; border-radius: 0 8px 8px 0; line-height: 1.5; }
-.staff-list .badge { margin-left: 4px; }
+.role-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:8px; border:1px solid var(--line); border-radius:9px; padding:14px; }
+.role-choices[hidden] { display:none; }
+.role-choices legend { font-weight:700; font-size:14px; }
+.role-choices input { width:18px; min-height:18px; accent-color:var(--gold-dark); }
 
 /* Dialogs */
 dialog { width: min(760px, 94vw); max-height: 90dvh; overflow-y: auto; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(0, 0, 0, .35); }

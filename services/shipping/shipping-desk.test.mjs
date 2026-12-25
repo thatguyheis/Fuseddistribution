@@ -456,7 +456,6 @@ test('Owner and Admin review every highlight request and open or download its ph
 });
 
 test('Social Media Dashboard: staff send photos, reviewers download them, one link opens every department',async()=>{
-  const {checkPass,passCookie}=await import('../shared-pass.js');
   function photoStore(){
     const db=new DatabaseSync(':memory:');
     return {sql:{exec(query,...args){
@@ -547,10 +546,11 @@ test('Social Media Dashboard: staff send photos, reviewers download them, one li
   assert.match(go.headers.getSetCookie()[0],/^__Secure-social_session=.+; Path=\/social\//);
   const coin=await call('/shipping/api/open/coindesk',ownerShip);
   assert.equal(coin.status,302);assert.equal(coin.headers.get('Location'),'/coin-review/');
-  const pass=coin.headers.getSetCookie()[0];
-  assert.match(pass,new RegExp('^'+passCookie+'=.+; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict'));
-  assert.equal(await checkPass(handoff,pass.split(';')[0].split('=')[1]),true);
-  assert.equal(await checkPass(randomBytes(32).toString('base64url'),pass.split(';')[0].split('=')[1]),false);
+  const video=coin.headers.getSetCookie()[0];
+  assert.match(video,/^__Secure-fused_video=.+; Path=\/coin-review\/; HttpOnly; Secure; SameSite=Strict/);
+  const verify=token=>desk.fetch(new Request('https://staff.internal/video',{headers:{Cookie:token}}));
+  assert.deepEqual(await (await verify(video.split(';')[0])).json(),{role:'reviewer',leadership:true});
+  assert.equal((await verify('__Secure-fused_video='+randomBytes(32).toString('base64url'))).status,403);
   const officeShip='__Secure-shipping_session='+office['__Secure-shipping_session'];
   assert.equal((await call('/shipping/api/open/coindesk',officeShip)).status,403);
   assert.equal((await call('/shipping/api/open/trader',officeShip)).status,403);

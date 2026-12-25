@@ -4,15 +4,20 @@ The department switcher opens Promotions (`/promotions/`), Shipping (`/shipping/
 
 The authenticated Worker serves `/shipping/` on fuseddistribution.com. One SQLite Durable Object holds this shop’s orders, pick lists, tracking history, cases, stock ledger and staff invitations.
 
-## Admin access for leadership
+## Individual sign-in and Manage Users
 
-The owner can create a named **Admin (leadership)** invitation in Team access. An Admin gets the same operational access as the owner across all dashboard departments, including video review, the social requests inbox, reports, customer service records, inventory and regular staff access. Their own name appears in activity history. Only the owner can create, replace or revoke Admin invitations; nobody needs to share the root owner link. Revoking a staff invitation or replacing its link invalidates its sessions in the shared Shipping service. A previously issued Video Review handoff can last up to 12 hours. Standalone video invitations have separate access controls.
+1. Open [Team sign in](https://fuseddistribution.com/login/) and select **Owner setup or recovery**. Choose the private Shipping desk owner link text file or paste the full private link. Set your own email and password. This also resets an existing owner password, removes owner passkeys and ends other owner sessions. Keep the file private for recovery.
+2. Use **Manage Users** in the owner or admin account, or open [Manage Users](https://fuseddistribution.com/shipping/#access) when signed in. Select **Add user** for new staff. For a person with an existing individual invitation, choose **Manage → Set up email login** instead.
+3. Choose the primary role and any other jobs they perform. Stakeholder and Admin each stand alone. Only Owner can manage Admin accounts. Video review includes publishing privileges. Video production is for submitting work. Each person works under one role at a time and switches in **My account**.
+4. Copy the setup instructions and send them directly to the verified person. Fused sends no email. Each code works once for 30 minutes. Staff select **First sign-in or forgot your password?** at the same address. After activation they may add a passkey from **My account**.
+5. To reset access, verify the person first. A new setup code signs them out and clears passwords, passkeys and earlier codes. Personal links still work until retired, replaced, disabled or the primary role changes. Converting an old link to email access preserves the link for the original role only. **Retire personal link** ends sessions and keeps the login.
+6. **Disable user** ends their individual sessions across desks and removes their individual credentials. Standalone production, reviewer and staff request links are separate shared credentials. Rotate those separately if someone leaving had access. Existing signed video handoffs expire within 12 hours. New video sessions are checked against the staff service on each request.
+
+The login service uses a separate database table in the existing ShippingDesk object. The video worker uses its STAFF binding to that object. Deploy both services together. Passwords use individually salted scrypt. Only setup code digests are stored. Access history retains up to 1,000 sign-ins and role switches and shows the latest 40. Never put a password, raw setup code or invitation into a ticket or the repository.
 
 ## First shift
 
-1. Open the private owner invitation. In Team access, issue a personal invitation per teammate. Data entry handles settlements and confirmed payments, shipping handles packing and carrier events, and live sales handles show activity and assigned clarifications. Traders can look up lots and open nonblocking clarification requests. Customer service invitations open the standalone customer service dashboard directly. Revoking an invitation also invalidates its sessions. **New link** replaces a lost invitation: the old link and its sessions stop working at once.
-
-Each personal link is permanent until revoked or replaced. The first time a link is opened on a device, the sign-in page shows it once with a Copy button so the teammate can save it. Sessions last 30 days and renew whenever the desk is opened, so a saved bookmark keeps working for anyone who uses the desk at least once a month.
+1. Sign in at `/login/`. Use a separate account for each person. Data entry handles settlements and payments, shipping handles packing and carrier events, and streamers record show activity. Traders can look up lots and open clarification requests. Customer service opens its own dashboard directly.
 2. Create the show in Shows & hosts before importing orders that reference it. For a direct auction, use the auction platform’s sale ID as the show ID so lot numbers can match packing references.
 3. Download the settlement template from Orders. Map an authorized export into its columns and include stable order and line references. Each order reference represents one parcel in this pilot. For split shipments, use stable parcel-specific references in the import. Use a platform buyer or invoice reference in place of contact details. Keep addresses and original shipping labels in the source system.
 4. Import a closed sale and reconcile its lines, unpaid orders, pickups and cancellations. Check each line at the bench. A blocking case or ineligible settlement prevents dispatch. Record the carrier and tracking number at handoff.
@@ -51,7 +56,7 @@ Use **Promotions** at `/promotions/` for the Coins & Auctions Since 1994 offer. 
 * Owner and Admin approve, create, pause, resume and close campaigns. They and Data Entry can share links, see entries, match records and review recorded decisions.
 * A named Stakeholder sees aggregate results for **all campaigns**. There are no contact lists, order IDs, editing controls or staff logs in that response. Only invite people authorized for all of these results. A small group can still be identifiable.
 * Shipping picks the item on the paid order. Shipping, Streamer, Trader, Social media and Customer service have no access to the Promotions desk. Existing operational permissions elsewhere are unchanged.
-* Team access shows the last successful link sign-in, entry desk and sign-in count for each active invitation. Opening another desk with an existing session is not a new sign-in. Activity in Promotions shows this campaign's decisions from the latest 300 events, with staff name, role and time. The store also records the staff ID. Use one invitation per person.
+* Manage Users shows the last sign-in, roles and sign-in count for each active team member. Opening another desk with an existing session is not a new sign-in. Activity in Promotions shows this campaign's decisions from the latest 300 events, with staff name, role and time. The store also records the staff ID. Use one invitation per person.
 
 ### Before advertising
 

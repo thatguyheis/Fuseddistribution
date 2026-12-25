@@ -61,9 +61,9 @@ export function renderAccess(container, state, api) {
       });
   }
   function revoke(user) {
-    confirmStep('Revoke '+user.name,
-      user.name+' will be signed out everywhere and their link will stop working. You can invite them again later.',
-      'Revoke access',async()=>{
+    confirmStep('Disable '+user.name,
+      user.name+' will lose their login, passkeys, personal link and all open sessions. To restore access, add them as a new user.',
+      'Disable user',async()=>{
         await act('access.revoke',{id:user.id});
         closeDialog();notify(user.name+' no longer has access.');
       });
@@ -93,30 +93,117 @@ export function renderAccess(container, state, api) {
     } catch(error) {fail(error);} finally {submit.disabled=false;}
   });
 
-  const staff = state.staff || [];
-  const active = staff.filter(user=>!user.revoked), revoked = staff.filter(user=>user.revoked);
-  const rows = active.map(user=>el('tr',{},
-    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Name'),el('div',{class:'cell-value'},el('strong',{},user.name))),
-    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Role'),el('div',{class:'cell-value'},roleLabels[user.role] || user.role)),
-    el('td',{},el('span',{class:'mobile-label','aria-hidden':'true'},'Last sign in'),el('div',{class:'cell-value'},user.lastLogin?new Date(user.lastLogin).toLocaleString()+' · '+user.desk+' · '+user.signIns+' total':'No sign in recorded')),
-    el('td',{},el('span',{class:'mobile-label'}),el('div',{class:'cell-value actions'},
-      user.role==='admin' && !owner ? el('small',{},'Managed by the owner') : [button('New link',()=>reissue(user),'secondary'),button('Revoke',()=>revoke(user),'danger')]))));
-  const list = active.length
-    ? el('div',{class:'table-wrap desk-records staff-list'},el('table',{},
-        el('thead',{},el('tr',{},el('th',{scope:'col'},'Name'),el('th',{scope:'col'},'Role'),el('th',{scope:'col'},'Last sign in'),el('th',{scope:'col'},'Link'))),
-        el('tbody',{},rows)))
-    : el('div',{class:'empty'},el('h3',{},'No team links yet'),el('p',{},'Create a personal link for each team member above.'));
 
+  const labels={...roleLabels,production:'Video production',reviewer:'Video review & publishing'};
+  const options=Object.fromEntries(Object.entries(labels).filter(([value])=>owner||value!=='admin'));
+  const descriptions={
+    office:'Imports sales, records payments and manages promotions, service and shipping.',
+    shipping:'Checks orders, packs shipments and resolves exceptions.',
+    service:'Logs calls and sends issues to shipping.',
+    stakeholder:'Only sees promotion totals. No names, contacts or edits.',
+    trader:'Records quotes and sales and checks inventory.',
+    host:'Reports live sales, tracks giveaways and requests social content.',
+    social:'Reviews social requests and downloads photos.',
+    reviewer:'Reviews finished videos and can publish them through Buffer.',
+    production:'Submits finished videos and accesses the production workflow.',
+    admin:'Full operations, publishing and staff management. Only the owner manages admins.'
+  };
+  function showCode(name,email,code,expires){
+    const input=el('input',{type:'text',value:code,readOnly:true,'aria-label':'One-time setup code'});
+    const copy=button('Copy instructions',async()=>{
+      try{
+        await navigator.clipboard.writeText('Open '+location.origin+'/login/ and select “First sign-in or forgot your password?”\nEmail  '+email+'\nOne-time setup code  '+code+'\nUse within 30 minutes. Keep this code private.');
+        copy.textContent='Copied';
+      }catch{input.focus();input.select();copy.textContent='Select and copy';}
+    });
+    openDialog('Setup code for '+name,el('div',{class:'stack'},
+      el('p',{},'Share these instructions privately with '+name+'. No email was sent. This code is shown once and expires at '+new Date(expires).toLocaleTimeString()+'.'),
+      el('p',{class:'callout'},'Open '+location.origin+'/login/ and choose “First sign-in or forgot your password?” Use '+email+' and this code.'),
+      input,el('div',{class:'actions'},copy,button('Done',closeDialog,'secondary'))));
+  }
+  function editUser(user,reset=false){
+    const create=!user;
+    const name=el('input',{name:'name',maxLength:72,required:true,autocomplete:'off',value:user?.name||''});
+    const email=el('input',{name:'email',type:'email',maxLength:254,required:true,autocomplete:'off',value:user?.email||''});
+    const role=api.select(options,user?.role||'stakeholder',{name:'role'});
+    const choices=el('fieldset',{class:'role-choices'});
+    const summary=el('p',{class:'callout compact'});
+    const warning=el('p',{class:'muted compact'});
+    const submit=el('button',{type:'submit',class:'button'});
+    const emailField=api.field('Email',email);
+    const needsCode=()=>create||reset||(role.value==='admin'&&user.role!=='admin');
+    function refresh(){
+      const solo=['admin','stakeholder'].includes(role.value);
+      choices.hidden=solo;
+      choices.replaceChildren(el('legend',{},'Additional roles (optional)'),...Object.entries(options)
+        .filter(([value])=>!solo&&!['admin','stakeholder',role.value].includes(value))
+        .map(([value,title])=>el('label',{class:'field'},el('input',{name:'extra',type:'checkbox',value,checked:user?.extra.includes(value)}),title)));
+      summary.textContent=descriptions[role.value];
+      emailField.hidden=email.disabled=!needsCode();
+      submit.textContent=create?'Create user':needsCode()?'Create setup code':'Save changes';
+      const retire=user?.hasLink&&role.value!==user.role;
+      warning.textContent=create?'You’ll get a one-time setup code to share privately.':
+        (needsCode()?'This signs them out and clears the old password, passkeys and previous code. ':'This signs them out on all devices. ')+
+        (retire?'Changing the primary role also retires the old link.':user.hasLink?'Their personal link stays active until you retire it.':'');
+    }
+    role.onchange=refresh;
+    refresh();
+    const editor=el('form',{class:'stack'},reset?null:api.field('Full name',name),emailField,
+      reset?null:[api.field('Primary role',role),summary,choices],warning,el('div',{class:'actions'},submit,button('Cancel',closeDialog,'secondary')));
+    editor.onsubmit=async event=>{
+      event.preventDefault();submit.disabled=true;
+      try{
+        const data=reset?{id:user.id}:{name:name.value.trim(),role:role.value,extra:new FormData(editor).getAll('extra')};
+        if(user)data.id=user.id;
+        const code=needsCode()?makeKey():null;
+        if(code){data.email=email.value.trim();data.codeHash=await sha256('setup:'+code);}
+        const result=await act(create?'access.add':reset?'access.setup':'access.roles',data);
+        if(code)showCode(name.value.trim(),data.email,code,result.expires);
+        else{closeDialog();notify('Your changes were saved. Ask the team member to sign in again.');}
+      }catch(error){fail(error);}finally{submit.disabled=false;}
+    };
+    openDialog(create?'Add user':reset?'Set up access for '+user.name:'Edit '+user.name,editor);
+  }
+  function manageUser(user){
+    const actions=el('div',{class:'stack'},
+      el('p',{},user.email||'This team member uses a personal link.'),
+      button(!user.email?'Set up email login':user.ready?'Reset password or change email':'Replace setup code',()=>editUser(user,true)),
+      user.email?button('Edit name and roles',()=>editUser(user),'secondary'):null,
+      user.hasLink?button('Replace personal link',()=>reissue(user),'secondary'):null,
+      user.hasLink&&user.ready?button('Retire personal link',()=>confirmStep('Retire personal link',
+        'The link will stop working and all devices will sign out. '+user.name+' can sign in again with their email or passkey.',
+        'Retire link',async()=>{await act('access.retire',{id:user.id});closeDialog();notify('Link retired.');}),'secondary'):null,
+      button('Disable user',()=>revoke(user),'danger'));
+    openDialog(user.name,actions);
+  }
+  const staff=state.staff||[],active=staff.filter(u=>!u.revoked),disabled=staff.filter(u=>u.revoked);
+  const status=u=>u.ready?'Active':!u.email?'Link only':u.expires>Date.now()?'Setup pending':'Code expired';
+  const rows=active.map(user=>[
+    el('div',{},el('strong',{},user.name),el('small',{},user.email||'No email login')),
+    [user.role,...user.extra].map(value=>labels[value]).join(' · '),
+    el('div',{},api.badge(status(user)),user.hasLink&&user.email?el('small',{},'Link also active'):null,
+      user.passkeys?el('small',{},'Passkeys · '+user.passkeys):null),
+    user.lastLogin?el('div',{},new Date(user.lastLogin).toLocaleString(),el('small',{},user.signIns+' sign-ins')):'Never',
+    user.role==='admin'&&!owner?el('small',{},'Owner only'):button('Manage',()=>manageUser(user),'secondary')
+  ]);
   container.append(
     el('section',{class:'panel stack'},
-      el('div',{class:'panel-head'},el('h2',{},'Add a team member')),
-      el('p',{class:'muted compact'},'Stakeholders see campaign totals only. Choose the role for this person’s work. Data entry handles settlements and payments. Shipping packs and dispatches parcels. Customer service logs calls and shipping issues. Traders manage quotes and stock, streamers record giveaways and sales, and social media staff review content requests.'),
-      el('p',{class:'muted compact'},owner?'Admins can open every dashboard and manage staff invitations. The owner manages Admin invitations.':'You can manage regular staff links. The owner manages Admin links.'),
-      form),
+      el('div',{class:'panel-head'},el('h2',{},'Team members · '+active.length),el('div',{class:'actions'},button('Refresh',()=>api.load().catch(fail),'secondary'),button('Add user',()=>editUser()))),
+      el('p',{class:'muted compact'},'Everyone signs in at ',el('a',{href:'/login/'},location.host+'/login/'),'. Choose Manage to give someone with a personal link an email login.'),
+      active.length?api.table(['Team member','Roles','Access','Last sign-in','Actions'],rows):api.empty('No team members yet','Add a user and share their one-time setup code privately.'),
+      disabled.length?el('details',{},el('summary',{},'Disabled users ('+disabled.length+')'),
+        el('ul',{class:'scroll-list compact'},disabled.map(u=>el('li',{},u.name+' · '+labels[u.role])))):null),
     el('section',{class:'panel stack'},
-      el('div',{class:'panel-head'},el('h2',{},'Team links')),
-      el('p',{class:'muted compact'},'Lost a link? Use New link. The old one stops working right away.'),
-      list,
-      revoked.length ? el('details',{},el('summary',{},'Revoked ('+revoked.length+')'),
-        el('ul',{class:'scroll-list compact'},revoked.map(user=>el('li',{},user.name+' · '+(roleLabels[user.role] || user.role))))) : null));
+      el('h2',{},'Recent sign-ins and role switches'),
+      el('ul',{class:'scroll-list compact'},state.signIns.map(item=>el('li',{},
+        [new Date(item.at).toLocaleString(),item.name,labels[item.role],item.method].filter(Boolean).join(' · '))))),
+    el('section',{class:'panel stack'},el('details',{},el('summary',{},'Account activity'),
+        el('ul',{class:'scroll-list compact'},state.activity.filter(a=>a.action.startsWith('access.')).map(a=>{
+          const who=staff.find(u=>u.id===a.subject)?.name;
+          return el('li',{},[new Date(a.at).toLocaleString(),a.actor,a.action.slice(7),who||a.note].filter(Boolean).join(' · '));
+        }))),
+      el('details',{},el('summary',{},'About roles and permissions'),
+      el('ul',{class:'compact'},Object.entries(descriptions).map(([key,description])=>el('li',{},el('strong',{},labels[key]+' · '),description)))),
+      el('details',{},el('summary',{},'Create a personal link for the transition'),
+        el('p',{class:'muted compact'},'For regular use, choose Add user above. Anyone who has a personal link can open that dashboard. Shared video and highlight links are separate from these accounts.'),form)));
 }

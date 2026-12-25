@@ -61,8 +61,8 @@
   .service-top .brand { font-size: 17px; gap: 8px; }
   .service-top .mark { transform: scale(.78); transform-origin: left center; width: 26px; }
   .service-top .brand-sub { display: none; }
-  .service-top nav { justify-content: space-between; flex-wrap: nowrap; gap: 10px; font-size: 13px; }
-  .service-top #identity { flex: 1; min-width: 0; text-align: right; font-size: 12px; }
+  .service-top nav { justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+  .service-top #identity { order: -1; flex: 1 0 100%; min-width: 0; text-align: left; font-size: 12px; }
   .service-top nav a, .service-top button { min-height: 44px; display: inline-flex; align-items: center; }
   .service-app main { padding: 14px 12px max(24px, env(safe-area-inset-bottom)); }
   .service-app .page-head { gap: 6px; margin-bottom: 12px; }

@@ -12,9 +12,9 @@ const channels={auction:'General auction',whatnot:'Whatnot',tiktok:'TikTok LIVE'
 const roles={owner:'Owner',admin:'Admin',office:'Data entry',shipping:'Shipping',host:'Streamer',service:'Customer service',trader:'Trader',social:'Social media'};
 const statuses={ready:'Ready to pack',packed:'Packed',dispatched:'Dispatched',delivered:'Delivered'};
 const kinds={clarification:'Lot clarification',packing:'Packing mistake',carrier:'Carrier exception',other:'Other issue'};
-const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',social:'Social requests',access:'Team access',spot:'Spot & add-ons'};
+const tabs={today:'Today',orders:'Orders & parcels',cases:'Exceptions',inventory:'Giveaways & inventory',shows:'Shows & hosts',addons:'Buyer add-ons',social:'Social requests',access:'Manage Users',spot:'Spot & add-ons'};
 // Short labels for the phone tab bar.
-const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',social:'Social',access:'Team',spot:'Spot'};
+const shortTabs={today:'Today',orders:'Orders',cases:'Exceptions',inventory:'Inventory',shows:'Shows',addons:'Add-ons',social:'Social',access:'Users',spot:'Spot'};
 const columns='channel,ref,lineRef,description,qty,settlement,showId,buyerRef,due,sku,lot,bin';
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;
 const fmt=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -92,7 +92,7 @@ async function act(action,data){
     return result;
   }finally{busy=false;}
 }
-const api={el,act,notify,fail,render,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select};
+const api={el,act,notify,fail,load,render,openDialog,closeDialog,button,table,badge,empty,panel,field,input,select};
 const nav=$('nav');
 const sections=sectionNav(nav);
 // Desktop groups; the phone bar keeps the same order.
@@ -350,13 +350,16 @@ function render(){
   renderNav();
   const roleName=roles[state.actor.role]||state.actor.role;
   $('identity').textContent=state.actor.name===roleName?roleName:state.actor.name+' · '+roleName;
+  const heading=$('workspace-title');
+  if(!heading.dataset.original)heading.dataset.original=heading.textContent;
+  heading.textContent=tab==='access'?'Manage Users':heading.dataset.original;
   view.replaceChildren();view.setAttribute('aria-busy','false');
   if(tab==='today')showToday();else if(tab==='orders')orderPage();else if(tab==='cases')casesPage();else if(tab==='shows')showsPage();
   else{
-    view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
+    if(tab!=='access')view.append(head(tabs[tab]));const content=el('div',{class:'stack'});view.append(content);
     ({inventory:(c,st,a)=>{renderInventory(c,st,a);streamReportsPanel(c);},addons:(c,st,a)=>{renderTraderPayments(c,st,a);renderAddons(c,st,a);},access:renderAccess})[tab](content,state,api);
   }
-  document.title=$('workspace-title').textContent+' | '+tabs[tab];
+  document.title=tab==='access'?'Manage Users | Fused Dashboard':heading.textContent+' | '+tabs[tab];
 }
 // Owner and data entry: stream reports from the Streamer Dashboard, with the freebies they took from stock.
 function streamReportsPanel(container){

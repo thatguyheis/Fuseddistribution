@@ -23,7 +23,7 @@ const headers = {
   'Cross-Origin-Resource-Policy': 'same-origin',
   'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; media-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 };
-const shell = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Private link access</title><link rel="stylesheet" href="/coin-review/dashboard.css"><main class="entry"><h1>Private link access</h1><p id="message">Open your full invitation link to access the review desk.</p></main><script type="module" src="/coin-review/dashboard.js"></script></html>';
+const shell = '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Team sign in | Fused Video Dashboard</title><link rel="stylesheet" href="/coin-review/dashboard.css"><main class="entry"><h1>Team sign in</h1><p><a class="fused-home" href="/login/">Sign in with your account</a></p><p id="message">You can also open your original invitation link to access the review desk.</p></main><script type="module" src="/coin-review/dashboard.js"></script></html>';
 function respond(body, status, type = 'text/plain; charset=utf-8', extra = {}) {
   return new Response(body, { status, headers: { ...headers, 'Content-Type': type, ...extra } });
 }
@@ -111,14 +111,27 @@ export default {
       if (!await roleFor(token, env)) return respond('This invitation is invalid or has expired.', 403);
       return respond(null, 204, 'text/plain', { 'Set-Cookie': cookieName + '=' + token + '; Secure; HttpOnly; SameSite=Strict; Path=' + root + '; Max-Age=43200' });
     }
-    const leadership = await checkPass(env.DESK_HANDOFF_KEY,cookieValue(request,passCookie));
-    const role = await roleFor(cookieValue(request,cookieName),env) || (leadership ? 'reviewer' : null);
+    const legacy = await roleFor(cookieValue(request,cookieName),env);
+    const session = cookieValue(request,'__Secure-fused_video');
+    let role = legacy, leadership = false;
+    if (!legacy && session) {
+      try {
+        // Recheck each request so a disabled account loses video access immediately.
+        const staff = env.STAFF.get(env.STAFF.idFromName('coins-shipping'));
+        const result = await staff.fetch('https://staff.internal/video',{headers:{Cookie:'__Secure-fused_video='+session}});
+        if(result.ok) ({role,leadership}=await result.json());
+      } catch { return respond('Sign-in is temporarily unavailable.',503); }
+    } else if (!legacy && await checkPass(env.DESK_HANDOFF_KEY,cookieValue(request,passCookie))) {
+      // Outstanding leadership passes expire within 12 hours of the rollout.
+      leadership=true;
+      role='reviewer';
+    }
     const workspaceTitle = role==='worker' ? 'Fused Video Production Dashboard' : 'Fused Video Review Dashboard';
     if (path.startsWith(intake)) return highlightRoute(request,env,url,role);
     if (method === 'GET' && path === root) {
       const invitation = /^[A-Za-z0-9_-]{43}$/.test(env.HIGHLIGHT_INVITE || '') ? intake+'#'+env.HIGHLIGHT_INVITE : intake;
       const deskPage = role && page.replaceAll('<!-- workspace title -->',workspaceTitle)
-        .replace('<!-- leadership return -->',leadership?'<a class="fused-home" href="/shipping/">Shipping dashboard</a>':'')
+        .replace('<!-- leadership return -->',(leadership?'<a class="fused-home" href="/shipping/">Shipping dashboard</a> ':'')+(session&&!legacy?'<a class="fused-home" href="/login/">My account</a>':''))
         .replace('<!-- workflow panel -->',role === 'worker' ? workflowPanel : '').replace('<!-- staff invitation -->',invitation);
       return respond(deskPage || shell,200,'text/html; charset=utf-8');
     }
@@ -148,6 +161,7 @@ export default {
     const route = /^\/coin-review\/days\/(\d{4}-\d{2}-\d{2})(?:\/([1-8])(?:\/(media|decision|publish|submit|photos))?)?$/.exec(path);
     if (!route || !validDay(route[1])) return respond('Not found', 404);
     const trusted = new Request(request);
+    trusted.headers.delete('Cookie');
     trusted.headers.set('X-Desk-Role', role);
     try {
       const day = env.DAYS.get(env.DAYS.idFromName(route[1]));

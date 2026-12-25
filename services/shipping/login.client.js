@@ -6,9 +6,13 @@ const streamers=location.pathname.startsWith('/streamers/');
 const socials=location.pathname.startsWith('/social/');
 const promotions=location.pathname.startsWith('/promotions/');
 const base=promotions ? '/promotions/' : service ? '/customer-service/' : traders ? '/traders/' : streamers ? '/streamers/' : socials ? '/social/' : '/shipping/';
-const key=location.hash.slice(1);
+const key=/^#[a-zA-Z0-9_-]{43}$/.test(location.hash)?location.hash.slice(1):'';
+if(!key){
+  message.textContent='Sign in with your email or open your existing personal link.';
+  message.after(node('a',{href:'/login/',class:'go'},'Sign in with your account'));
+}
 
-// The personal link is the permanent way back in. After the first sign-in on a device,
+// Existing personal links stay available during migration. On first use,
 // show it once so the teammate can save it. Only a short fingerprint of the link is kept
 // on the device, never the link itself, so a new link from the owner prompts again.
 async function fingerprint(value){

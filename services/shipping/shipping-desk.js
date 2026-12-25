@@ -4,7 +4,8 @@ import {initInventory, inventoryState, handleInventory} from './inventory.js';
 
 import {lookupFedEx} from './fedex.js';
 import {listSocialRequests,submitSocialRequest,listHighlightRequests,highlightPhoto,highlightArchive,stageHighlightPhoto,sendHighlightRequest} from './social-requests.js';
-import {passCookie,makePass} from '../shared-pass.js';
+import {passCookie} from '../shared-pass.js';
+import {initAccounts,activeActor,accessList,manage,recorded,accountRequest} from './accounts.js';
 import {initTrader,traderState,handleTrader,bullion} from './trader.js';
 import {initStreams,streamState,handleStreams} from './streams.js';
 import {initEvidence,evidenceState,handleEvidence,readEvidence} from './evidence.js';
@@ -40,7 +41,20 @@ export function canReviewSocial(actor) {return leadership(actor) || actor?.role=
 const canUse = {service:canUseService,trader:canUseTrader,streamer:canUseStreamer,social:canUseSocial,promotions:canUsePromotions};
 // Where the department switcher may send each role.
 const openTargets = {shipping:actor=>['owner','admin','office','host','shipping','trader'].includes(actor.role),...canUse};
-const passLifetime = 12 * 60 * 60 * 1000;
+const accountCookie='__Secure-fused_account';
+const videoCookie='__Secure-fused_video';
+const videoRole=actor=>leadership(actor)||actor?.role==='reviewer'?'reviewer':actor?.role==='production'?'worker':null;
+function scoped(name,path,token){
+  return name+'='+token+'; Path='+path+'; HttpOnly; Secure; SameSite=Strict; Max-Age='+(token?lifetime:0);
+}
+function companionCookies(headers,token,actor,clear=false){
+  headers.append('Set-Cookie',scoped(accountCookie,'/login/',token));
+  headers.append('Set-Cookie',scoped(videoCookie,'/coin-review/',videoRole(actor)?token:''));
+  if(clear){
+    for(const name of [passCookie,'__Secure-coin_review'])headers.append('Set-Cookie',scoped(name,'/coin-review/',''));
+    headers.append('Set-Cookie',scoped('__Secure-coin_highlights','/coin-review/highlights/',''));
+  }
+}
 function deskFor(path) {return Object.keys(desks).find(name=>name!=='shipping' && path.startsWith(desks[name].api)) || 'shipping';}
 // Sessions slide: each visit renews them, so a saved bookmark keeps working until 30 days of disuse or revocation.
 const lifetime = 30 * 24 * 60 * 60;
@@ -89,7 +103,7 @@ export class ShippingDesk {
       'CREATE INDEX IF NOT EXISTS requests_by_time ON requests(at)'
     ];
     for(const query of schema) this.sql.exec(query);
-    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);initTrader(this.sql);initStreams(this.sql);initPromotions(this.sql);
+    initOrders(this.sql);initInventory(this.sql);initEvidence(this.sql);initService(this.sql);initTrader(this.sql);initStreams(this.sql);initPromotions(this.sql);initAccounts(this.sql);
   }
   one(query,...args) {return this.sql.exec(query,...args).toArray()[0];}
   revision() {return this.one('SELECT coalesce(max(id),0) AS n FROM activity').n;}
@@ -101,7 +115,7 @@ export class ShippingDesk {
   resolveSession(hash) {
     const row=this.one('SELECT staffId,credential FROM sessions WHERE hash=? AND expires>?',hash,Date.now());
     const actor=row && this.identity(row.credential);
-    return actor?.id===row?.staffId ? actor : null;
+    return actor&&actor.id===row.staffId ? activeActor(this,actor,hash) : null;
   }
   renew(hash,token,actor) {
     const row=this.one('SELECT expires FROM sessions WHERE hash=?',hash);
@@ -110,6 +124,7 @@ export class ShippingDesk {
     const headers=new Headers();
     if(actor.role!=='stakeholder')headers.append('Set-Cookie',cookie(token,lifetime));
     for (const [desk,allowed] of Object.entries(canUse)) if (allowed(actor)) headers.append('Set-Cookie',cookie(token,lifetime,desk));
+    companionCookies(headers,token,actor);
     return headers;
   }
   state(desk,actor) {
@@ -137,7 +152,7 @@ export class ShippingDesk {
       const orders=this.sql.exec('SELECT id,channel,ref,status,carrier,tracking FROM orders ORDER BY ref').toArray();
       return Response.json({revision:this.revision(),actor,orders,...serviceState(this.sql,actor)});
     }
-    const staff=leadership(actor) ? this.sql.exec('SELECT s.id,s.name,s.role,s.revoked,l.lastLogin,l.desk,l.signIns FROM staff s LEFT JOIN staff_logins l ON l.staffId=s.id ORDER BY s.revoked,s.name').toArray() : [];
+    const directory=leadership(actor)?accessList(this):{staff:[]};
     if (actor.role==='trader') {
       const {orders,lines,shows,cases}=ordersState(this.sql);
       return Response.json({revision:this.revision(),actor,lines,shows,cases:cases.filter(item=>item.kind==='clarification'),
@@ -148,7 +163,7 @@ export class ShippingDesk {
     }
     const activity=this.sql.exec("SELECT * FROM activity WHERE action NOT LIKE 'service.%' AND action NOT LIKE 'campaign.%' AND (?=1 OR action NOT LIKE 'access.%') ORDER BY id DESC LIMIT 100",Number(leadership(actor))).toArray();
     const offerShows=actor.role==='host'?[]:this.sql.exec("SELECT DISTINCT showId FROM campaigns WHERE status<>'closed'").toArray().map(row=>row.showId);
-    return Response.json({revision:this.revision(),actor,staff,activity,offerShows,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),...streamState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
+    return Response.json({revision:this.revision(),actor,...directory,activity,offerShows,...ordersState(this.sql),...inventoryState(this.sql,actor),...evidenceState(this.sql),...traderState(this.sql,actor),...streamState(this.sql,actor),integrations:{fedex:Boolean(this.env.FEDEX_CLIENT_ID && this.env.FEDEX_CLIENT_SECRET)}});
   }
   async login(request,desk) {
     const body=await readJSON(request,500);
@@ -157,19 +172,35 @@ export class ShippingDesk {
     const actor=this.identity(credential);
     if (!actor || (desk!=='shipping' && !canUse[desk](actor))) throw problem(403,'Invalid link for this dashboard.');
     if(actor.role==='stakeholder'&&desk!=='promotions')throw problem(403,'Open your Promotions invitation.');
-    this.sql.exec(`INSERT INTO staff_logins VALUES(?,?,?,?,1) ON CONFLICT(staffId) DO UPDATE SET
+    return new Response(null,{status:204,headers:this.issue(actor,credential,token,hash,desk,'Personal link')});
+  }
+  issue(actor,credential,token,hash,desk,method) {
+    recorded(this,actor,method);
+    if(method!=='Switch role')this.sql.exec(`INSERT INTO staff_logins VALUES(?,?,?,?,1) ON CONFLICT(staffId) DO UPDATE SET
       role=excluded.role,lastLogin=excluded.lastLogin,desk=excluded.desk,signIns=signIns+1`,actor.id,actor.role,new Date().toISOString(),desk);
     this.sql.exec('DELETE FROM sessions WHERE expires<=?',Date.now());
+    this.sql.exec('DELETE FROM named_sessions WHERE hash NOT IN (SELECT hash FROM sessions)');
+    if(method!=='Personal link')this.sql.exec('INSERT INTO named_sessions VALUES(?,?)',hash,actor.role);
     this.sql.exec('INSERT INTO sessions VALUES(?,?,?,?)',hash,actor.id,credential,Date.now()+lifetime*1000);
     const headers=new Headers();
-    headers.append('Set-Cookie',actor.role==='stakeholder'?cookie('',0):cookie(token,lifetime));
+    headers.append('Set-Cookie',['stakeholder','production','reviewer'].includes(actor.role)?cookie('',0):cookie(token,lifetime));
     for (const [name,allowed] of Object.entries(canUse)) headers.append('Set-Cookie',allowed(actor) ? cookie(token,lifetime,name) : cookie('',0,name));
-    headers.append('Set-Cookie',passCookie+'=; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
+    companionCookies(headers,token,actor,true);
+    return headers;
+  }
+  signOut(hash) {
+    this.sql.exec('DELETE FROM sessions WHERE hash=?',hash);
+    this.sql.exec('DELETE FROM named_sessions WHERE hash=?',hash);
+    const headers=new Headers();
+    for (const name of Object.keys(desks)) headers.append('Set-Cookie',cookie('',0,name));
+    companionCookies(headers,'',null,true);
     return new Response(null,{status:204,headers});
   }
   access(action,data,actor) {
     if (!action.startsWith('access.')) return undefined;
     if (!leadership(actor)) throw problem(403,'Only the owner or an admin can manage staff access.');
+    const managed=manage(this,action,data,actor);
+    if(managed)return managed;
     // Leadership invitations remain the owner's recovery boundary. Admins
     // may manage operational staff, but cannot transfer or extend Admin access.
     const target=(action==='access.revoke'||action==='access.reissue') && typeof data.id==='string' && uuid.test(data.id)
@@ -178,7 +209,7 @@ export class ShippingDesk {
       throw problem(403,'Only the owner can manage Admin access.');
     }
     if (action==='access.create') {
-      if (typeof data.name!=='string' || !data.name.trim() || data.name.length>72 || /[\x00-\x1f]/.test(data.name) ||
+      if (typeof data.name!=='string' || !data.name.trim() || data.name.trim().toLowerCase()==='owner' || data.name.length>72 || /[\x00-\x1f]/.test(data.name) ||
         !roles.includes(data.role) || typeof data.digest!=='string' || !/^[a-f0-9]{64}$/.test(data.digest)) throw problem(400,'Enter a staff name and valid role.');
       if (data.digest===this.env.SHIPPING_OWNER_HASH || this.one('SELECT id FROM staff WHERE digest=? OR (lower(name)=lower(?) AND revoked=0)',data.digest,data.name.trim())) throw problem(409,'There is already an invitation for this staff member.');
       const id=crypto.randomUUID();
@@ -187,6 +218,9 @@ export class ShippingDesk {
     }
     if (action==='access.revoke') {
       if (typeof data.id!=='string' || !uuid.test(data.id) || !this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
+      this.sql.exec('DELETE FROM staff_accounts WHERE staffId=?',data.id);
+      this.sql.exec('DELETE FROM staff_passkeys WHERE staffId=?',data.id);
+      this.sql.exec('DELETE FROM staff_roles WHERE staffId=?',data.id);
       this.sql.exec('UPDATE staff SET revoked=1 WHERE id=?',data.id);
       this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
       return {id:data.id};
@@ -195,6 +229,7 @@ export class ShippingDesk {
       if (typeof data.id!=='string' || !uuid.test(data.id) || typeof data.digest!=='string' || !/^[a-f0-9]{64}$/.test(data.digest)) throw problem(400,'Choose a staff member to reissue.');
       if (!this.one('SELECT id FROM staff WHERE id=? AND revoked=0',data.id)) throw problem(404,'Active staff invitation not found.');
       if (data.digest===this.env.SHIPPING_OWNER_HASH || this.one('SELECT id FROM staff WHERE digest=?',data.digest)) throw problem(409,'Generate a new link and try again.');
+      if(!this.one('SELECT id FROM staff WHERE id=? AND length(digest)=64',data.id))throw problem(403,'Use a setup code for this account.');
       this.sql.exec('UPDATE staff SET digest=? WHERE id=?',data.digest,data.id);
       this.sql.exec('DELETE FROM sessions WHERE staffId=?',data.id);
       return {id:data.id};
@@ -212,7 +247,7 @@ export class ShippingDesk {
       if (!result) throw problem(400,'Unknown shipping action.');
       if (action==='order.save'||action==='order.import') reconcilePromotions(this.sql,actor);
       const subject=String(data.orderId || data.ref || data.id || data.sku || result.orderId || result.id || '').slice(0,110);
-      const note=String(action==='access.create'?data.name:action==='access.reissue'?'New link issued':action==='order.import'?'Settlement import':'').slice(0,110);
+      const note=String(action.startsWith('access.')&&data.name?data.name:action==='access.reissue'?'New link issued':action==='order.import'?'Settlement import':'').slice(0,110);
       this.sql.exec('INSERT INTO activity(at,actor,action,subject,note) VALUES(?,?,?,?,?)',new Date().toISOString(),actor.name,action,subject,note);
       const reply={...result,revision:this.revision()};
       this.sql.exec('DELETE FROM requests WHERE at<?',Date.now()-7*86400000);
@@ -249,6 +284,16 @@ export class ShippingDesk {
   async fetch(request) {
     try {
       const url=new URL(request.url), path=url.pathname, method=request.method;
+      if(path.startsWith('/login/api/')){
+        const token=readCookie(request,accountCookie);
+        return await accountRequest(this,request,url,tokenFormat.test(token)?await digest(token):'',readJSON,randomKey);
+      }
+      if(url.hostname==='staff.internal'&&path==='/video'&&method==='GET'){
+        const token=readCookie(request,videoCookie);
+        const actor=tokenFormat.test(token)&&this.resolveSession(await digest(token));
+        const role=videoRole(actor);
+        return role?Response.json({role,leadership:leadership(actor)}):new Response(null,{status:403});
+      }
       const landing=path.match(/^\/welcome\/([a-z0-9-]{2,40})\/([a-z0-9-]{2,40})$/);
       if(landing){
         if(method!=='GET'&&method!=='POST')throw problem(405,'Invalid method.');
@@ -266,22 +311,17 @@ export class ShippingDesk {
       if(path===api+'session' && method==='POST') return await this.login(request,desk);
       const token=readCookie(request,desks[desk].cookie);
       const hash=tokenFormat.test(token) ? await digest(token) : '';
-      if(path===api+'session' && method==='DELETE') {
-        this.sql.exec('DELETE FROM sessions WHERE hash=?',hash);
-        const headers=new Headers();
-        headers.append('Set-Cookie',passCookie+'=; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict; Max-Age=0');
-        for (const name of Object.keys(desks)) headers.append('Set-Cookie',cookie('',0,name));
-        return new Response(null,{status:204,headers});
-      }
+      if(path===api+'session' && method==='DELETE')return this.signOut(hash);
       let body, fingerprint;
       if (path===api+'action' && method==='POST') {
-        if (!this.resolveSession(hash)) throw problem(401,'Open your shipping invitation to sign in.');
+        if (!this.resolveSession(hash)) throw problem(401,'Sign in to your dashboard.');
         body=await readJSON(request,600000);
         if (!record(body) || typeof body.action!=='string' || body.action.length>50 || !record(body.data)) throw problem(400,'Invalid shipping action.');
         fingerprint=await digest(JSON.stringify([body.action,body.data]));
       }
       const actor=this.resolveSession(hash);
-      if (!actor) throw problem(401,'Open your shipping invitation to sign in.');
+      if (!actor) throw problem(401,'Sign in to your dashboard.');
+      if(['production','reviewer'].includes(actor.role))throw problem(403,'Open your video dashboard.');
       if (desk==='promotions'&&!canUsePromotions(actor))throw problem(403,'Promotion access is required.');
       if (actor.role==='stakeholder'&&desk!=='promotions')throw problem(403,'This link opens promotion reports only.');
       if (isService && !canUseService(actor)) throw problem(403,'Customer service access is required.');
@@ -292,11 +332,15 @@ export class ShippingDesk {
       const open=path.startsWith(api+'open/') && method==='GET' && path.slice((api+'open/').length);
       if (open) {
         const headers=new Headers({'Cache-Control':'private, no-store'});
+        if(open==='account'){
+          headers.append('Set-Cookie',scoped(accountCookie,'/login/',token));
+          headers.set('Location','/login/');
+          return new Response(null,{status:302,headers});
+        }
         if (open==='coindesk') {
           if (!leadership(actor)) throw problem(403,'Owner or Admin access is required.');
-          const pass=await makePass(this.env.DESK_HANDOFF_KEY,passLifetime);
-          if (!pass) throw problem(503,'The coin production desk handoff is not configured.');
-          headers.append('Set-Cookie',passCookie+'='+pass+'; Path=/coin-review/; HttpOnly; Secure; SameSite=Strict; Max-Age='+passLifetime/1000);
+          headers.append('Set-Cookie',scoped(videoCookie,'/coin-review/',token));
+          for(const name of [passCookie,'__Secure-coin_review'])headers.append('Set-Cookie',scoped(name,'/coin-review/',''));
           headers.set('Location','/coin-review/');
           return new Response(null,{status:302,headers});
         }

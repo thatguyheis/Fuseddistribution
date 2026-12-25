@@ -1,0 +1,32 @@
+
+main{max-width:500px;padding-top:max(5vh,28px)}
+.brand{margin-bottom:24px}
+section{background:linear-gradient(150deg,#171714,#0e0f10 70%);border-radius:18px}
+h1{letter-spacing:-.025em;margin-bottom:22px}
+h1:focus{outline:none}
+#content,form,.options{display:grid;gap:16px;min-width:0}
+#content p,small{font-size:14px;line-height:1.55;color:#c5c3bc;overflow-wrap:anywhere}
+#content strong{font-size:17px;color:#f4f0e8}
+label{font-weight:600;font-size:14px;display:grid;gap:6px;min-width:0}
+input,select{display:block;width:100%;font:inherit;font-size:16px;line-height:1.35;min-width:0;padding:12px 13px;color:#f2f1ed;border:1px solid #514d44;border-radius:8px;background:#080909;min-height:46px;color-scheme:dark}
+input[type=file]{font-size:14px}
+input::file-selector-button{background:#e9dabc;border:0;border-radius:4px;margin-right:9px;padding:6px}
+.password{position:relative;display:flex}
+.password input{padding-right:68px}
+.password button{position:absolute;inset:0 4px 0 auto;min-width:56px}
+button,a.go{font:700 15px/1.35 "Trebuchet MS",system-ui,sans-serif;cursor:pointer;border:0}
+.go,.secondary{margin:0;min-height:48px;width:100%;border-radius:9px;display:flex;justify-content:center;align-items:center;text-decoration:none}
+.secondary{background:#191a19;border:1px solid #504e46;color:#f5efde}
+.secondary:hover{border-color:#f2c66d}
+button:disabled{opacity:.6;cursor:progress}
+.go:hover{background:#ffda8d}
+.text{background:none;color:#f2c66d;padding:5px 0;min-height:40px;font-size:14px}
+.text:hover{text-decoration:underline}
+.options{border-top:1px solid #34332e;gap:1px;padding-top:10px}
+.options .text{text-align:left}
+#error:not(:empty){margin-top:16px;padding:12px 14px;background:#391e19;color:#ffcbbf;border-radius:8px;font-size:15px}
+small{font-weight:400;font-size:13px}
+details{border-top:1px solid #34332e}
+summary{cursor:pointer;color:#f2c66d;font-weight:600;font-size:15px;padding:13px 0}
+details form+form{margin-top:18px}
+@media(max-width:480px){main{padding:24px 14px}.brand{font-size:19px}section{padding:24px 19px}.eyebrow{font-size:11px}}
