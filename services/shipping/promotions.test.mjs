@@ -187,6 +187,68 @@ test('a corrected settlement pulls the gift, restores its stock and holds the pa
   }
 });
 
+test('a named offer generates Fused links and matches a paid winner without a referral code', async () => {
+  const {owner, action, invite, call, state, join} = await fixture();
+  await action(owner,'stock.adjust',{sku:'holder',delta:2,ref:'extra',reason:'Additional supply'});
+  const data = campaign({name:'Gold & Silver — 12/26!', gifts:[{sku:'holder',qty:1}]});
+  delete data.id;
+  delete data.sources;
+  const {jar:office} = await invite('office');
+  await action(office,'campaign.create',data,403);
+  await action(owner,'campaign.create',{...data,approved:false},400);
+  const request = {'Idempotency-Key':crypto.randomUUID()};
+  const created = await action(owner,'campaign.create',data,200,promo,request);
+  assert.deepEqual(await action(owner,'campaign.create',data,200,promo,request),created);
+  const {id} = created;
+  assert.match(id,/^[a-z0-9][a-z0-9-]{1,39}$/);
+  const second = await action(owner,'campaign.create',{...data,extraLinks:'Facebook Live, Print flyer'});
+  assert.notEqual(second.id,id);
+  const results = await state();
+  const links = key => results.sources.filter(s=>s.campaign===key).map(s=>s.source);
+  assert.deepEqual(links(id),['reel-link','reel-qr']);
+  assert.deepEqual(links(second.id),['facebook-live','print-flyer','reel-link','reel-qr']);
+  assert.equal(results.campaigns.find(c=>c.id===id).name,data.name);
+  assert.equal((await call(landing)).status,200);
+  assert.equal((await call(promo+'qr/'+id+'/reel-qr.svg',owner('promotions'))).status,200);
+  const path = '/welcome/'+id+'/reel-link';
+  const offer = await (await call(path)).json();
+  assert.equal(offer.auctionUrl,data.auctionUrl);
+  const enrolled = await join({giftId:offer.gifts[0].id},path);
+  assert.equal(enrolled.status,200);
+  assert.equal((await enrolled.json()).auctionUrl,data.auctionUrl);
+  const [lead] = (await state()).queue;
+  assert.equal(lead.campaign,id);
+  assert.equal(lead.source,'reel-link');
+  assert.equal(lead.email,entry.email);
+  await action(owner,'order.save',sale);
+  await action(office,'campaign.winner',{id:lead.id,campaign:id,email:entry.email,buyer:sale.buyerRef,
+    ref:sale.ref,matched:true,paidAt:stamp(0),historyChecked:true,evidence:'Paid history report 1'});
+  const after = await state();
+  assert.equal(after.sources.find(s=>s.campaign===id&&s.source==='reel-link').paid,1);
+  assert.equal(after.sources.find(s=>s.campaign===id&&s.source==='reel-qr').paid,0);
+});
+
+test('link errors identify the right field and never reserve stock on failure', async () => {
+  const {owner, action, state} = await fixture();
+  await action(owner,'stock.adjust',{sku:'holder',delta:2,ref:'extra',reason:'Additional supply'});
+  const data = campaign({id:'different',gifts:[{sku:'holder',qty:1}]});
+  for(const [changes,message] of [
+    [{id:'Bad code'},/campaign code/i],
+    [{sources:['ok','bad value']},/placement 2/i],
+    [{sources:['qr','qr']},/duplicate placement/i],
+    [{sources:[]},/placements/i],
+    [{sources:undefined,extraLinks:'Facebook Live, facebook-live'},/duplicate placement/i],
+    [{sources:undefined,extraLinks:'!!!'},/extra link 1/i],
+    [{sources:undefined,extraLinks:'post,'.repeat(20)},/18 extra links/i],
+  ]){
+    const result = await action(owner,'campaign.create',{...data,...changes},400);
+    assert.match(result.error,message);
+  }
+  const unchanged = await state();
+  assert.equal(unchanged.campaigns.length,1);
+  assert.equal(unchanged.stock.find(s=>s.sku==='holder').available,2);
+});
+
 test('only approved, stocked offers for official auction destinations can open',async()=>{
   const {owner,action,state,info}=await fixture();
   await action(owner,'stock.adjust',{sku:'holder',delta:2,ref:'extra',reason:'Additional supply'});

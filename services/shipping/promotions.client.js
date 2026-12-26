@@ -4,6 +4,7 @@ const leadership=role=>role==='owner'||role==='admin';
 const displayDate=value=>new Date(value).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'});
 const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
 const stages={pending:'Match winner',bid:'Check payment',issued:'In packing',declined:'Declined',reversed:'Reversed'};
+const placementLabel=source=>source==='reel-qr'?'Video QR code':source==='reel-link'?'Clickable link':source;
 let selected='';
 function render(target,state,api,section){
   const {el,button,badge,table,panel,field,input,select,empty,openDialog,closeDialog,act,notify,fail}=api;
@@ -16,14 +17,25 @@ function render(target,state,api,section){
   function form(action,label,fields,build){
     const submit=el('button',{type:'submit',class:'button'},label);
     const f=el('form',{class:'form-grid'},fields,el('div',{class:'actions wide'},submit));
+    f.oninput=()=>{
+      const message=document.getElementById('dialog-error');
+      if(message)message.textContent='';
+    };
     f.onsubmit=async event=>{
       event.preventDefault();submit.disabled=true;
       try{
         const data=build(Object.fromEntries(new FormData(f)));
-        if(action==='campaign.create')selected=data.id;
-        await act(action,data);
+        const result=await act(action,data);
+        if(action==='campaign.create'){
+          selected=result.id;
+          if(location.hash==='#share')api.render();
+          else location.hash='share';
+        }
         closeDialog();notify('Saved. The dashboard is up to date.');
-      }catch(error){fail(error);}finally{submit.disabled=false;}
+      }catch(error){
+        fail(error);
+        document.getElementById('dialog-error')?.scrollIntoView({block:'nearest'});
+      }finally{submit.disabled=false;}
     };
     return f;
   }
@@ -34,20 +46,25 @@ function render(target,state,api,section){
         el('a',{class:'button',href:'/promotions/api/open/shipping'},'Go to Shipping'));return;
     }
     openDialog('New first purchase offer',el('div',{class:'stack'},
+      note('Fused creates a QR code and a clickable link. Customers sign up here with their name and email. After the auction, compare those details with paid winners. No referral code is needed on the auction site.'),
       note('Use the exact product name customers should see. For gold, include the weight and purity. For a Goldback, specify the denomination.'),
       form('campaign.create','Reserve stock and open offer',[
-        text('name','Public offer name',{maxLength:80}),text('id','Short code',{placeholder:'january-coins',maxLength:40}),
+        text('name','Public offer name',{maxLength:80}),
         field('Auction',select(Object.fromEntries(state.shows.map(s=>[s.id,s.name+' · '+s.id])),state.shows[0].id),'showId'),
         [1,2,3].flatMap(i=>[
           field('Gift '+i+(i===1?'':' (optional)'),select({'':'Choose stock',...Object.fromEntries(items.map(x=>[x.sku,x.name+' · '+x.available+' available']))},'',{required:i===1}),'sku'+i),
           field('Units for gift '+i,input('number',{min:1,max:1000,required:i===1}),'qty'+i)
         ]),
         date('deadline','Payment deadline (local time)'),
-        text('sources','Placement codes, separated by commas',{value:'reel-qr, reel-link',maxLength:800}),
         field('Official auction link',input('url',{required:true,value:'https://auctions.coinssince1994.com/',maxLength:350}),'auctionUrl'),
         field('Additional terms, shipping region and exclusions',el('textarea',{required:true,rows:3,maxLength:600}),'terms',true),
+        field('Extra link names (optional, separate with commas)',input('text',{placeholder:'Facebook Live, Printed flyer',maxLength:800}),'extraLinks',true),
         check('approved','The auction team approved the offer, dates, product, link and terms. Each eligible buyer gets one item.')
-      ],d=>({...d,approved:d.approved==='on',gifts:[1,2,3].filter(i=>d['sku'+i]||d['qty'+i]).map(i=>({sku:d['sku'+i],qty:Number(d['qty'+i])})),deadline:new Date(d.deadline).toISOString(),sources:d.sources.split(',').map(x=>x.trim())}))));
+      ],d=>({
+        name:d.name,showId:d.showId,approved:d.approved==='on',terms:d.terms,auctionUrl:d.auctionUrl,
+        gifts:[1,2,3].filter(i=>d['sku'+i]||d['qty'+i]).map(i=>({sku:d['sku'+i],qty:Number(d['qty'+i])})),
+        deadline:new Date(d.deadline).toISOString(),extraLinks:d.extraLinks.trim()
+      }))));
   }
   const tools=el('div',{class:'toolbar'});
   if(c){
@@ -74,7 +91,7 @@ function render(target,state,api,section){
         el('div',{},el('span',{},label),el('progress',{value:n,max:Math.max(1,joined),'aria-label':label}),el('strong',{},n)))),
         note('Each entry counts under its first signup link, including entries later declined. Only verified matches count as bidders. With a paid winners list alone, other bidders are unknown. Reversals reduce paid totals.')),
       panel('Giveaway stock',table(['Item','Set aside','Spots left','Held','Issued'],c.gifts.map(g=>[g.name,g.total,g.remaining,g.held,g.issued]))),
-      panel('Where signups came from',table(['Placement','Page loads','Signups','Bidders','Paid','Shipped','Paid / signups'],sources.map(s=>[s.source,s.visits,s.joined,s.bidders,s.paid,s.shipped,percent(s.paid,s.joined)])),
+      panel('Where signups came from',table(['Placement','Page loads','Signups','Bidders','Paid','Shipped','Paid / signups'],sources.map(s=>[placementLabel(s.source),s.visits,s.joined,s.bidders,s.paid,s.shipped,percent(s.paid,s.joined)])),
         note('Page loads can include repeat visits and shared links. They do not measure unique viewers or prove a video caused a purchase.')),
       note('Updated '+displayDate(state.asOf)+' · '+c.capacity+' reserved at launch · '+sum('reversed')+' reversals'));
     if(state.queue&&sum('waiting'))target.prepend(el('a',{href:'#review',class:'callout'},'Review '+sum('waiting')+' pending entries before packing →'));
@@ -93,12 +110,12 @@ function render(target,state,api,section){
     }
     target.append(panel('Offer details',note(offer.terms),el('a',{href:offer.auctionUrl,rel:'noreferrer',target:'_blank'},'Check auction destination ↗'),controls));
     if(!open||full){target.append(note('Links are available when enrollment is open and spots remain.'));return;}
-    target.append(note('Use a different placement for each video, caption or printed card. Pair every on-screen code with a clickable link.'));
+    target.append(note('Show the video QR code on screen and put the clickable link in the caption. Both open the Fused signup form. Match signups to paid winners in Review.'));
     for(const s of sources){
       const path=c.id+'/'+s.source,link=location.origin+'/welcome/'+path,qr='/promotions/api/qr/'+path+'.svg';
       const copy=button('Copy link',async()=>{try{await navigator.clipboard.writeText(link);notify('Link copied.');}catch{openDialog('Copy link',input('text',{readOnly:true,value:link}));}});
       target.append(el('section',{class:'panel qr-card'},el('img',{src:qr,alt:'QR code for '+s.source,width:150,height:150}),
-        el('div',{class:'stack'},el('h3',{},s.source),el('a',{href:link,target:'_blank',rel:'noreferrer'},link),
+        el('div',{class:'stack'},el('h3',{},placementLabel(s.source)),el('a',{href:link,target:'_blank',rel:'noreferrer'},link),
           el('div',{class:'actions'},copy,el('a',{href:qr,download:c.id+'-'+s.source+'.svg',class:'secondary'},'Download QR')))));
     }
     return;

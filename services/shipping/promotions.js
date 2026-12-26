@@ -96,8 +96,35 @@ export function enroll(sql,id,source,data){
   return {auctionUrl:offer.auctionUrl};
 }
 
+// Only Fused uses these URL segments. No code is sent to the auction site.
+function campaignLinks(d){
+  const id=d.id===undefined ? 'offer-'+crypto.randomUUID().replaceAll('-','').slice(0,16) : field(d.id,'campaign code',40);
+  if(!slug.test(id))fail(400,'Check the campaign code. Start with a letter or number and use 2 to 40 lowercase letters, numbers or dashes.');
+  // Preserve custom placements from older dashboards and existing integrations.
+  const sources=d.sources===undefined ? ['reel-qr','reel-link'] : d.sources;
+  if(!Array.isArray(sources)||!sources.length||sources.length>20)fail(400,'Choose 1 to 20 placements.');
+  const placements=new Set();
+  function add(value,label){
+    if(typeof value!=='string'||!slug.test(value))fail(400,'Check '+label+'. Use 2 to 40 letters, numbers or dashes, starting with a letter or number.');
+    if(placements.has(value))fail(400,'Duplicate placement at '+label+'. Give each link a different name. Reel QR and Reel Link are already included by default.');
+    placements.add(value);
+  }
+  sources.forEach((value,i)=>add(value,'placement '+(i+1)));
+  if(d.extraLinks!==undefined&&d.extraLinks!==''){
+    if(typeof d.extraLinks!=='string'||d.extraLinks.length>800)fail(400,'Check the extra link names.');
+    const extras=d.extraLinks.split(',').map(v=>v.trim()).filter(Boolean);
+    if(extras.length>20-sources.length)fail(400,'Use at most '+(20-sources.length)+' extra links.');
+    extras.forEach((name,i)=>{
+      const value=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      add(value,'extra link '+(i+1));
+    });
+  }
+  return {id,placements};
+}
+
 function create(sql,d,actor){
-  const id=field(d.id,'campaign code',40),name=field(d.name,'campaign name',80);
+  const {id,placements}=campaignLinks(d);
+  const name=field(d.name,'campaign name',80);
   const showId=field(d.showId,'auction ID');
   if(!Array.isArray(d.gifts)||d.gifts.length<1||d.gifts.length>3)fail(400,'Select one to three gifts.');
   const gifts=d.gifts.map(g=>{
@@ -110,9 +137,6 @@ function create(sql,d,actor){
   if(new Set(gifts.map(g=>g.sku)).size!==gifts.length)fail(400,'Use a different stock item for each choice.');
   const capacity=gifts.reduce((sum,g)=>sum+g.qty,0);
   const terms=field(typeof d.terms==='string'?d.terms.replace(/\r?\n/g,' '):d.terms,'offer terms',600),deadline=time(d.deadline);
-  if(!slug.test(id)||!Array.isArray(d.sources)||!d.sources.length||d.sources.length>20||
-    d.sources.some(s=>typeof s!=='string'||!slug.test(s))||new Set(d.sources).size!==d.sources.length)
-    fail(400,'Use unique lowercase codes of 2 to 40 letters, numbers or dashes.');
   if(!Number.isInteger(capacity)||capacity<1||capacity>1000||deadline<=now()||Date.parse(deadline)>Date.now()+day*180)
     fail(400,'Set 1 to 1,000 places and a future deadline within 180 days.');
   if(d.approved!==true)fail(400,'Confirm the auction team approved these terms and the gift.');
@@ -128,7 +152,7 @@ function create(sql,d,actor){
     sql.exec('INSERT INTO inventory_reserves(id,showId,sku,total,actor,at) VALUES(?,?,?,?,?,?)',reserveId,'welcome:'+reserveId,gift.sku,gift.qty,actor.name,created);
     sql.exec('INSERT INTO campaign_gifts(id,campaign,sku,name) VALUES(?,?,?,?)',reserveId,id,gift.sku,gift.name);
   }
-  for(const source of d.sources)sql.exec('INSERT INTO placements(campaign,source) VALUES(?,?)',id,source);
+  for(const source of placements)sql.exec('INSERT INTO placements(campaign,source) VALUES(?,?)',id,source);
   log(sql,id,'','Opened enrollment',actor);
   return {id};
 }
