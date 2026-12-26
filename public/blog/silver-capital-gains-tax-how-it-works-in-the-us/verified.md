@@ -99,7 +99,7 @@ If a receipt is missing or an amount is unclear, mark the issue for resolution. 
 
 ## Related
 
-- [Is Now A Good Time To Buy Silver 2026](/blog/is-now-a-good-time-to-buy-silver-2026/)
+- [Fused Reserve](/reserve/)
 - [Silver Price All-Time High When Will It Happen Again](/blog/silver-price-all-time-high-when-will-it-happen-again/)
 - [Selling Silver To A Dealer Vs Private Sale](/blog/selling-silver-to-a-dealer-vs-private-sale/)
 

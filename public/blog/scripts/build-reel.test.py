@@ -51,6 +51,11 @@ class BuildReelTests(unittest.TestCase):
     def test_ignores_bare_ordered_list_number(self):
         self.assertIsNone(MODULE.find_figure("Refine the response and ask a follow-up question. 5."))
 
+    def test_rejects_missing_unfinished_and_generic_questions(self):
+        for question in ("", "Which search result needs a clearer title", "What do you think?", "word " * 25 + "more?"):
+            with self.subTest(question=question), self.assertRaisesRegex(ValueError, "Editorial repair"):
+                MODULE.normalize_question(question, "tech")
+
     def test_builds_complete_timed_reel(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -69,7 +74,8 @@ class BuildReelTests(unittest.TestCase):
                 )
                 + "\n\n## Related\n\nRead next: [Unrelated Post](/blog/unrelated/)"
             )
-            hooks.write_text(json.dumps({"hook": "Most websites lose customers before the first click.", "discussion_question": "What would you fix first"}))
+            question = "Which search result needs a clearer title?"
+            hooks.write_text(json.dumps({"hook": "Most websites lose customers before the first click.", "discussion_question": question}))
             args = MODULE.argparse.Namespace(slug="test-post", input=str(article), hooks=str(hooks), output=str(output), brand="tech", keyword="website conversion")
 
             _, script_path, body_count, duration = MODULE.build(args)
@@ -80,11 +86,17 @@ class BuildReelTests(unittest.TestCase):
             self.assertGreaterEqual(duration, 110)
             self.assertLessEqual(duration, 130)
             self.assertIn("## STAT:", script)
-            self.assertIn("Text: What would you fix first?", script)
-            self.assertIn("Narration: What would you fix first?", script)
+            self.assertIn(f"Text: {question}\n", script)
+            self.assertIn(f"Narration: {question}\n", script)
             self.assertNotIn("Read next", script)
             reel_data = output.read_text()
-            self.assertEqual(reel_data.count("prefer: video"), 1)
+            queries = reel_data.split("## media_queries\n", 1)[1].split("- segment: ")[1:]
+            self.assertEqual(len(queries), body_count + 2)
+            # Opening clip plus two body clips. The question card uses a photo.
+            for index, query in enumerate(queries):
+                self.assertTrue(query.startswith(f"{index}\n"))
+                expected = "video" if index in (0, 2, 4) else "photo"
+                self.assertEqual(query.strip().splitlines()[-1].strip(), f"prefer: {expected}")
 
     def test_content_plan_limits_reel_to_selected_topic_cluster(self):
         paragraphs = {}

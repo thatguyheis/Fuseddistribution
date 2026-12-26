@@ -4,12 +4,13 @@
   "pass": true,
   "blockers": [],
   "mode": "codex-editorial",
-  "reviewed_at": "2026-09-07T21:47:42.632253+00:00",
+  "reviewed_at": "2026-12-26T08:40:31.518Z",
   "review_notes": [
     "Reviewed full existing article against IRS Topic 409, Publication 550 collectibles definition, Publication 551 basis and Form 8949 guidance.",
     "Clarified federal scope, possible NIIT and edition-specific instructions; added practical transaction worksheet guidance. Original August 1 publication date preserved.",
     "Replaced malformed 183-second script with complete synchronized 130-second estimated narration, removing out-of-context fragments and bibliography-as-statistics.",
-    "Hero and square artwork visually inspected; metadata and social copy reviewed. Deterministic QA passed. Rendered release remains separate."
+    "Hero and square artwork visually inspected; metadata and social copy reviewed. Deterministic QA passed. Rendered release remains separate.",
+    "Reviewed the three record groups against the existing worksheet and checked the IRS links. Rebuilt from metadata, corrected the retired related link and verified the checklist and menus at 320, 375 and 1280 pixels. The reviewed article body and original date are preserved. No video or social release is included."
   ],
   "sources": [
     "https://www.irs.gov/taxtopics/tc409",
@@ -17,15 +18,16 @@
     "https://www.irs.gov/publications/p551",
     "https://www.irs.gov/forms-pubs/about-form-8949"
   ],
-  "artifact_sha256": {
-    "verified.md": "824701dee373235df20d2b1a5483215026acf4e2eea1371eeab22515cc64b92c",
-    "index.html": "183495cd4e32f9267e7cde420b65bc27df11657091c389817956e39b1acb9e8c",
-    "meta.json": "b9410f13dca10519d5365e49ab05ebad191669122847d7bbef318eb13e7c52ea",
+  "previous_reviewed_at": "2026-09-07T21:47:42.632253+00:00",
+  "artifactSha256": {
+    "verified.md": "c9948319bfb713a8c3bd045e98a65b369b33ae0b081c826d7a8dd8055151fef9",
+    "index.html": "9bd992b87a209c6a57a30919c085b48dc5b8d3a9c8dfeadfd6afc0519a2d4fc3",
+    "meta.json": "d73cce5a1cdf067100dd505a09e0d50633fa1a7862460d88f9b7b0061ec38dff",
     "hooks.json": "966b1002581668212db4e5ff654751bdfd427fdf5098e721f6ff279f565f2567",
     "hero.jpg": "b779fd9cd67fd71b0d0212714011839df94e8c0b6f7ca29e59da822cf33a77ad",
     "photo-post.jpg": "f787c556315df79e639275bdef882ffec4a8a2fd2795592b4b54ee4b53b79329",
-    "reel-data.md": "11c80c29e7f7246a4ac731110d3a0ba3684dcf1162074bc60c0e192b7716e7bd",
-    "reel-script.md": "149487ced25f7da8fa50b296313cf4257309187cc41ad08e399b80ef0f8af899",
+    "reel-data.md": "0c0c551ae045becbb314bd9ade1937ed235be7e454e8a056068a961d46b81fcc",
+    "reel-script.md": "68e5b7c18e2feb6265e8384b649c03a53288ae0577b2f6a226078e81d8e0df9f",
     "social-copy.json": "367f24f7ea55685bb3e5628439f9984cdf1eb1b5d5a1ecf5d9643b3611f9fcb9",
     "research.json": "97af759e4790231225a766169b5b5b5072977f44bc40329e19c7973a5f0aa4f7"
   }

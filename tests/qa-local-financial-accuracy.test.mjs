@@ -1,15 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { resolve } from 'node:path';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 
 const repoRoot = resolve('.');
 
 function runQa(args) {
-  return spawnSync('node', ['public/blog/scripts/qa-local.mjs', ...args], {
-    cwd: repoRoot,
-    encoding: 'utf8',
-  });
+  // Never replace an article's editorial review with test output.
+  const temp = mkdtempSync(join(tmpdir(), 'financial-qa-'));
+  const out = join(temp, 'result.json');
+  const slug = args[0].replace(/^--slug=/, '');
+  const review = join(repoRoot, 'public/blog', slug, 'qa.json');
+  try {
+    const savedReview = readFileSync(review);
+    const result = spawnSync(process.execPath, ['public/blog/scripts/qa-local.mjs', ...args, '--out=' + out], {
+      cwd: repoRoot, encoding: 'utf8',
+    });
+    assert.ifError(result.error);
+    const report = JSON.parse(readFileSync(out, 'utf8'));
+    assert.deepEqual(readFileSync(review), savedReview, 'QA must leave the saved review intact');
+    assert.equal(report.slug, slug);
+    assert.equal(report.pass, result.status === 0);
+    return result;
+  } finally {
+    rmSync(temp, {recursive: true, force: true});
+  }
 }
 
 test('qa-local blocks unsupported IRS silver purchase reporting claims', () => {

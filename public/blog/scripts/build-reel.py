@@ -290,7 +290,7 @@ def has_figure(value: str) -> bool:
 def normalize_question(value: str, brand: str) -> str:
     question = scrub(value or "").strip('"\' ')
     if not question.endswith("?") or len(question.split()) > 25:
-        raise ValueError("Editorial repair required: topic-specific engagement question, at most25 words, ending in ?")
+        raise ValueError("Editorial repair required: topic-specific engagement question, at most 25 words, ending in ?")
     if re.search(r"what (?:did|do) you think|what(?:'s| is) your take|which page will you check", question, re.I):
         raise ValueError("Editorial repair required: generic engagement question")
     return question

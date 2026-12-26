@@ -33,5 +33,9 @@ test('caption review tolerates a short silent gap without accepting long uncover
   ];
   assert.equal(captionNearPoint(chunks, 3.39)?.chunk.text, 'earlier words');
   assert.ok(Math.abs(captionNearPoint(chunks, 3.39).distance - 0.05) < 0.000001);
-  assert.equal(captionNearPoint(chunks, 4.2), null);
+  // 4.2 is only 0.8 seconds from the next caption, within the 0.9s tolerance.
+  assert.equal(captionNearPoint(chunks, 4.2)?.chunk.text, 'next words');
+  assert.equal(captionNearPoint(chunks, 4.2, 0.75), null);
+  const longPause = [chunks[0], {...chunks[1], startSec: 5.5}];
+  assert.equal(captionNearPoint(longPause, 4.4), null);
 });

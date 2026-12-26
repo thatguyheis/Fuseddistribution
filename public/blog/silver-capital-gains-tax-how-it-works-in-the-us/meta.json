@@ -9,5 +9,22 @@
     "Tax"
   ],
   "brand": "silver",
-  "modifiedDate": "2026-09-07"
+  "modifiedDate": "2026-12-26",
+  "contentGraphic": {
+    "label": "Silver sale checklist. Identify the lot, document the purchase and record the sale.",
+    "rows": [
+      {
+        "condition": "Identify the lot",
+        "action": "Match the purchase date to the product and quantity sold."
+      },
+      {
+        "condition": "Document the purchase",
+        "action": "Find the invoice showing the price, premiums and other acquisition costs."
+      },
+      {
+        "condition": "Record the sale",
+        "action": "Pair the sale date and proceeds with the dealer confirmation and payment record."
+      }
+    ]
+  }
 }

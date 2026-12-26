@@ -27,7 +27,9 @@ test('unreviewed new drafts can proceed; invalid slugs cannot', () => {
 test('permanent blog redirects block generation and catalog registration', () => {
   const slug = 'silver-premiums-explained-for-beginners';
   assert.equal(isRetiredBlogSlug(slug), true);
-  assert.equal(isRetiredBlogSlug('silver-investment-for-beginners-complete-guide'), false);
+  // The original redirect destination has since been retired as well.
+  assert.equal(isRetiredBlogSlug('silver-investment-for-beginners-complete-guide'), true);
+  assert.equal(isRetiredBlogSlug('photo-to-moving-reel'), false);
   const repoRoot = fileURLToPath(new URL('..', import.meta.url));
   const generation = spawnSync(process.execPath, ['scripts/check-editorial-regeneration.mjs', slug],
     { cwd: repoRoot, encoding: 'utf8' });

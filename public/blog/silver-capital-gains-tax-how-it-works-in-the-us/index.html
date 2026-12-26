@@ -7,6 +7,7 @@
     <meta name="description" content="Understand US tax treatment of physical silver gains, the collectibles rate ceiling, purchase basis, holding periods, and records for Form 8949 and Schedule D." />
     <meta property="og:type" content="article" />
     <meta property="article:published_time" content="2026-08-01T00:00:00Z" />
+    <meta property="article:modified_time" content="2026-12-26T00:00:00Z" />
     <meta property="article:author" content="https://fuseddistribution.com/about/" />
     <meta property="og:url" content="https://fuseddistribution.com/blog/silver-capital-gains-tax-how-it-works-in-the-us/" />
     <meta property="og:title" content="Silver Capital Gains Tax: How It Works in the US" />
@@ -23,7 +24,7 @@
       "description": "Understand US tax treatment of physical silver gains, the collectibles rate ceiling, purchase basis, holding periods, and records for Form 8949 and Schedule D.",
       "url": "https://fuseddistribution.com/blog/silver-capital-gains-tax-how-it-works-in-the-us/",
       "datePublished": "2026-08-01",
-      "dateModified": "2026-11-04",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Person",
         "name": "Nick Hughes",
@@ -32,30 +33,17 @@
           "https://www.facebook.com/fuseddistribution",
           "https://www.instagram.com/fuseddistribution"
         ],
-        "knowsAbout": [
-          "coins",
-          "precious metals",
-          "numismatics"
-        ]
+        "knowsAbout": ["coins","precious metals","numismatics"]
       },
       "publisher": {
         "@type": "Organization",
         "name": "Fused Distribution",
         "@id": "https://fuseddistribution.com/#organization",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://fuseddistribution.com/og-image.png"
-        }
+        "logo": { "@type": "ImageObject", "url": "https://fuseddistribution.com/og-image.png" }
       },
+      "brand": {"@type": "Brand", "name": "Fused Reserve"},
       "image": "https://fuseddistribution.com/blog/silver-capital-gains-tax-how-it-works-in-the-us/hero.jpg",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://fuseddistribution.com/blog/silver-capital-gains-tax-how-it-works-in-the-us/"
-      },
-      "brand": {
-        "@type": "Brand",
-        "name": "Fused Reserve"
-      }
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://fuseddistribution.com/blog/silver-capital-gains-tax-how-it-works-in-the-us/" }
     }
     </script>
     <style>
@@ -171,7 +159,7 @@ h1 {
 .article-body ul, .article-body ol { margin: 0 0 20px; padding-left: 20px; }
 .article-body li { margin-bottom: 8px; }
 .article-body strong { color: var(--text); }
-.article-body a { color: var(--accent); text-decoration: underline; }
+.article-body a { color: var(--accent); text-decoration: underline; overflow-wrap: anywhere; }
 .chart-wrap { background: rgba(7, 20, 28, 0.8); border: 1px solid rgba(88, 214, 255, 0.14); border-radius: 16px; padding: 28px 20px 18px; margin: 36px 0; overflow: hidden; }
 .chart-title { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 18px; }
 .chart-note { font-size: 0.72rem; color: rgba(175, 198, 207, 0.45); text-align: center; margin-top: 10px; letter-spacing: 0.04em; overflow-wrap: anywhere; }
@@ -217,7 +205,12 @@ h1 {
 .nav-dropdown a:hover, .nav-dropdown a:focus-visible, .nav-dropdown a.active { background: rgba(97, 255, 215, 0.08); color: var(--accent); }
 .nav-dropdown-divider { height: 1px; background: rgba(255, 255, 255, 0.07); margin: 4px 6px; }
 @media (max-width: 1080px) { .topbar { flex-direction: column; align-items: flex-start; } .main { padding-left: 24px; padding-right: 24px; } }
-@media (max-width: 900px) { .nav-dropdown { left: 0; transform: translateY(-6px); } .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transform: translateY(0); } }
+@media (max-width: 900px) {
+  .nav-pages { position: relative; }
+  .nav-item { position: static; }
+  .nav-dropdown { top: 100%; left: 0; width: min(100%, 320px); min-width: 0; transform: translateY(-6px); }
+  .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { transform: translateY(0); }
+}
 @media (max-width: 680px) { .shell { width: calc(100% - 16px); margin: 8px auto 18px; border-radius: 22px; } .topbar { padding: 16px; } h1 { font-size: 2rem; } .stat-row { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] { grid-template-columns: 1fr !important; } .visual-type-before-after > [role="img"] > [aria-hidden="true"] { transform: rotate(90deg); } }
     </style>
   </head>
@@ -294,15 +287,15 @@ h1 {
           </div>
 
           <figure class="article-hero">
-            <img src="hero.jpg" alt="Physical Silver Capital Gains Tax Guide" width="1200" height="630" fetchpriority="high" />
+            <img src="/blog/silver-capital-gains-tax-how-it-works-in-the-us/hero.jpg" alt="Physical Silver Capital Gains Tax Guide" width="1200" height="630" fetchpriority="high" />
           </figure>
 
           <div class="article-divider"></div>
 
           <div class="article-body">
-            <p>If you sell physical silver for more than your cost, the profit is generally a capital gain. The part many silver buyers miss is that long term gains on investment silver are not usually taxed like long term stock gains. Under current IRS guidance, gains from collectibles such as silver bullion and many coins can be taxed at a maximum 28% federal rate when held more than one year. Short term gains are taxed at ordinary income rates.</p>
+            <div class="watch-list" role="group" aria-label="Silver sale checklist. Identify the lot, document the purchase and record the sale."><div class="watch-list-item"><strong>Identify the lot</strong><span>Match the purchase date to the product and quantity sold.</span></div><div class="watch-list-item"><strong>Document the purchase</strong><span>Find the invoice showing the price, premiums and other acquisition costs.</span></div><div class="watch-list-item"><strong>Record the sale</strong><span>Pair the sale date and proceeds with the dealer confirmation and payment record.</span></div></div><p>If you sell physical silver for more than your cost, the profit is generally a capital gain. The part many silver buyers miss is that long term gains on investment silver are not usually taxed like long term stock gains. Under current IRS guidance, gains from collectibles such as silver bullion and many coins can be taxed at a maximum 28% federal rate when held more than one year. Short term gains are taxed at ordinary income rates.</p>
             <!-- SOCIAL_VIDEO_START -->
-            <aside class="social-video" aria-label="Reel publication status"><h2>Video series coming soon</h2><p>This article is planned for one long form reel and three focused short topics. Published videos will appear here as they are released.</p><div class="social-video-pending" role="status" aria-live="polite">Pending publication</div></aside>
+            <aside class="social-video" aria-label="Reel publication status"><h2>Companion reel</h2><p>The companion reel will appear here after editorial review and release approval.</p><div class="social-video-pending" role="status" aria-live="polite">Pending editorial release</div></aside>
             <!-- SOCIAL_VIDEO_END -->
             <p>That distinction matters if you are comparing <a href="/blog/silver-etf-vs-physical-silver-tax-differences/">physical silver to silver ETFs</a> or planning when to sell. This guide focuses on physical silver held for investment in the US. It is a practical overview, not individual tax advice, and it is best used with your own records and a tax professional when the sale is meaningful.</p>
             <h2>Silver Capital Gains Tax: The Short Answer</h2>
@@ -372,10 +365,15 @@ h1 {
             </ul>
             <p><a href="https://www.irs.gov/forms-pubs/about-form-8949">https://www.irs.gov/forms-pubs/about-form-8949</a></p>
             <h2>Sources</h2>
-            <ul><li><a href="https://www.irs.gov/publications/p550">IRS Publication 550: Investment Income and Expenses</a></li><li><a href="https://www.irs.gov/publications/p551">IRS Publication 551: Basis of Assets</a></li><li><a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409: Capital Gains and Losses</a></li><li><a href="https://www.irs.gov/forms-pubs/about-form-8949">IRS: About Form 8949</a></li></ul>
+            <ul>
+            <li><a href="https://www.irs.gov/publications/p550">IRS Publication 550: Investment Income and Expenses</a></li>
+            <li><a href="https://www.irs.gov/publications/p551">IRS Publication 551: Basis of Assets</a></li>
+            <li><a href="https://www.irs.gov/taxtopics/tc409">IRS Topic 409: Capital Gains and Losses</a></li>
+            <li><a href="https://www.irs.gov/forms-pubs/about-form-8949">IRS: About Form 8949</a></li>
+            </ul>
             <h2>Related</h2>
             <ul>
-            <li><a href="/reserve/">Is Now A Good Time To Buy Silver 2026</a></li>
+            <li><a href="/reserve/">Fused Reserve</a></li>
             <li><a href="/blog/silver-price-all-time-high-when-will-it-happen-again/">Silver Price All-Time High When Will It Happen Again</a></li>
             <li><a href="/blog/selling-silver-to-a-dealer-vs-private-sale/">Selling Silver To A Dealer Vs Private Sale</a></li>
             </ul>

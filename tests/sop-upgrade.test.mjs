@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -38,11 +38,44 @@ a=m.inventory(pool,[{'slug':'one'}],[{'posts':[{'slug':'two'}]}]);assert len(a['
 chosen=m.select_topics(a['silver']);assert [t['slug'] for t in chosen]==['three','four']
 `],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);
 });
-test('render repairs touch staged JSON only; drifted approved source is rejected',()=>{
-const root=mkdtempSync(join(tmpdir(),'sop-source-'));const slug='source-test';const dir=join(root,'public/blog',slug),out=join(root,'video/out',slug);mkdirSync(dir,{recursive:true});mkdirSync(out,{recursive:true});
-const names=['verified.md','index.html','meta.json','research.json','hero.jpg','photo-post.jpg','reel-script.md','reel-data.md','social-copy.json'];const hashes={};for(const n of names){const value=`source — ${n}\n`;writeFileSync(join(dir,n),value);hashes[n]=createHash('sha256').update(value).digest('hex');}
-writeFileSync(join(dir,'qa.json'),JSON.stringify({pass:true,mode:'codex-editorial',score:90,artifactSha256:hashes}));writeFileSync(join(out,'script.json'),JSON.stringify({segments:[{type:'stat',text:'No figure',narration:'US customers need details',startSec:0,endSec:1}]}));
-const before=readFileSync(join(dir,'reel-script.md'),'utf8');const r=spawnSync(process.execPath,['video/scripts/repair-reel-scripts.mjs',`--root=${root}`,`--slug=${slug}`],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(readFileSync(join(out,'script.json'))).segments[0].type,'overlay');assert.equal(readFileSync(join(dir,'reel-script.md'),'utf8'),before);assert.doesNotThrow(()=>assertApprovedSources(root,slug));writeFileSync(join(dir,'reel-data.md'),'changed');assert.throws(()=>assertApprovedSources(root,slug),/Approved source changed/);
+test('render repairs touch staged JSON only; drifted approved source is rejected', (t) => {
+  const root = mkdtempSync(join(tmpdir(), 'sop-source-'));
+  t.after(() => rmSync(root, {recursive: true, force: true}));
+  const slug = 'source-test';
+  const dir = join(root, 'public/blog', slug);
+  const out = join(root, 'video/out', slug);
+  mkdirSync(dir, {recursive: true});
+  mkdirSync(out, {recursive: true});
+
+  const hashes = {};
+  for (const name of ['verified.md', 'index.html', 'meta.json', 'research.json', 'hero.jpg',
+      'photo-post.jpg', 'reel-script.md', 'reel-data.md', 'social-copy.json']) {
+    const value = `source — ${name}\n`;
+    writeFileSync(join(dir, name), value);
+    hashes[name] = createHash('sha256').update(value).digest('hex');
+  }
+  const record = {slug, pass: true, mode: 'codex-editorial', score: 90, blockers: [], artifactSha256: hashes};
+  const saveReview = () => writeFileSync(join(dir, 'qa.json'), JSON.stringify(record));
+  saveReview();
+  assert.throws(() => assertApprovedSources(root, slug), /reviewed_at/);
+  record.reviewed_at = '2026-10-01T12:00:00Z';
+  record.review_notes = ['Test fixture reviewed for the staged script repair.'];
+  saveReview();
+
+  const staged = join(out, 'script.json');
+  writeFileSync(staged, JSON.stringify({
+    segments: [{type: 'stat', text: 'No figure', narration: 'US customers need details', startSec: 0, endSec: 1}],
+  }));
+  const source = join(dir, 'reel-script.md');
+  const before = readFileSync(source, 'utf8');
+  const result = spawnSync(process.execPath, ['video/scripts/repair-reel-scripts.mjs',
+    `--root=${root}`, `--slug=${slug}`], {encoding: 'utf8'});
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(JSON.parse(readFileSync(staged)).segments[0].type, 'overlay');
+  assert.equal(readFileSync(source, 'utf8'), before);
+  assert.doesNotThrow(() => assertApprovedSources(root, slug));
+  writeFileSync(join(dir, 'reel-data.md'), 'changed');
+  assert.throws(() => assertApprovedSources(root, slug), /Approved source changed/);
 });
 test('largest channel deficit goes first and equal channels do not always favor YouTube',()=>{
 const channels={youtube:{deficit:0,scheduledToday:4},x:{deficit:1,scheduledToday:2},instagram:{deficit:3,scheduledToday:0}};assert.deepEqual(channelPriority({channels},29),['instagram','x','youtube']);assert.equal(channelPriority({channels:{}},29)[0],'instagram');
@@ -77,8 +110,18 @@ a=m.transition(a,'new','check');assert a['blocked']
 assert not m.transition(a,'new','success')['blocked']
 `],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);
 });
-test('narration timeouts cannot be disabled by a zero or invalid setting',async()=>{
-const {boundedTtsTimeout}=await import('../video/scripts/generate-audio.mjs');assert.equal(boundedTtsTimeout(1800000,true),300000);assert.equal(boundedTtsTimeout(1800000,false),600000);assert.throws(()=>boundedTtsTimeout(0),/Invalid/);assert.throws(()=>boundedTtsTimeout(NaN),/Invalid/);
+test('narration and preflight preserve shorter limits and enforce the shared batch ceiling', async () => {
+  const {boundedTtsTimeout}=await import('../video/scripts/generate-audio.mjs');
+  const minute = 60_000;
+  for (const preflight of [true, false]) {
+    for (const minutes of [5, 10, 30, 45]) {
+      assert.equal(boundedTtsTimeout(minutes * minute, preflight), minutes * minute);
+    }
+    assert.equal(boundedTtsTimeout(60 * minute, preflight), 45 * minute);
+    for (const invalid of [0, -1, NaN, Infinity]) {
+      assert.throws(() => boundedTtsTimeout(invalid, preflight), /Invalid/);
+    }
+  }
 });
 test('posting preflight leaves capacity for both creation and readback',async()=>{
 const {requireBufferRequestCapacity}=await import('../public/blog/scripts/lib/buffer-request-budget.mjs');const path=join(mkdtempSync(join(tmpdir(),'sop-two-requests-')),'budget.json');const now=1000000;

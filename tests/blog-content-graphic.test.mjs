@@ -16,7 +16,9 @@ function build(graphic){
 }
 test('source graphic renders escaped text, never executable markup',()=>{
  const {run,html}=build({label:'A "label"',rows:[{condition:'<script>unsafe</script>',action:'A & B'}]});
- assert.equal(run.status,0,run.stderr);assert.ok(html.includes('&lt;script&gt;unsafe&lt;/script&gt;'));assert.ok(!html.includes('<script>unsafe</script>'));assert.ok(html.includes('A &amp; B'));
+ assert.equal(run.status,0,run.stderr);
+ assert.match(html, /class="watch-list" role="group" aria-label="A &quot;label&quot;"/);
+ assert.ok(html.includes('&lt;script&gt;unsafe&lt;/script&gt;'));assert.ok(!html.includes('<script>unsafe</script>'));assert.ok(html.includes('A &amp; B'));
 });
 test('malformed graphic fails; existing packages without graphic still build',()=>{
  assert.notEqual(build({label:'invalid',rows:[]}).run.status,0);
